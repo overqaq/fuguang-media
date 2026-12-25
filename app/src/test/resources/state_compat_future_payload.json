@@ -1,0 +1,351 @@
+{
+ "version": 20300101,
+ "min_client_version": "0.4.3",
+ "generatedAt": 1796900000,
+ "expiresAt": 1796986400,
+ "futureField": {
+  "schema": 2,
+  "note": "server ahead of client"
+ },
+ "future_enum": "beta",
+ "region": {
+  "province": "广东",
+  "carrier": "电信",
+  "futureRegionField": true
+ },
+ "categories": {
+  "futureCategory": {
+   "enabled": true
+  },
+  "iptv": {
+   "url": "asset://iptv/cn_prefiltered.m3u",
+   "epg": "http://epg.example/e.xml",
+   "mirrors": [
+    "asset://iptv/mirror.m3u"
+   ],
+   "futureIptvField": 1,
+   "channels": [
+    {
+     "id": "future1",
+     "name": "Future-1",
+     "group": "未来",
+     "hot": true,
+     "logo": "http://logo.example/future1.png",
+     "futureChannelField": {
+      "x": 1
+     },
+     "urls": [
+      {
+       "rank": 1,
+       "url": "http://future1.example.com/live/1.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0,
+       "state": "zombie",
+       "futureUrlField": {
+        "beta": true
+       }
+      },
+      {
+       "rank": 2,
+       "url": "http://future2.example.com/live/2.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 900000,
+       "state": "degraded"
+      },
+      {
+       "rank": 3,
+       "url": "http://future3.example.com/live/3.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0,
+       "state": "hologram"
+      },
+      {
+       "rank": 4,
+       "url": "http://future4.example.com/live/4.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0,
+       "state": "alive"
+      },
+      {
+       "rank": 5,
+       "url": "http://future5.example.com/live/5.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0,
+       "futureUrlField2": "new-server-metadata"
+      },
+      {
+       "rank": 6,
+       "url": "http://future6.example.com/live/6.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 7,
+       "url": "http://future7.example.com/live/7.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 8,
+       "url": "http://future8.example.com/live/8.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 9,
+       "url": "http://future9.example.com/live/9.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 10,
+       "url": "http://future10.example.com/live/10.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 11,
+       "url": "http://future11.example.com/live/11.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 12,
+       "url": "http://future12.example.com/live/12.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 13,
+       "url": "http://future13.example.com/live/13.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 14,
+       "url": "http://future14.example.com/live/14.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 15,
+       "url": "http://future15.example.com/live/15.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 16,
+       "url": "http://future16.example.com/live/16.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 17,
+       "url": "http://future17.example.com/live/17.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 18,
+       "url": "http://future18.example.com/live/18.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 19,
+       "url": "http://future19.example.com/live/19.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 20,
+       "url": "http://future20.example.com/live/20.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 21,
+       "url": "http://future21.example.com/live/21.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 22,
+       "url": "http://future22.example.com/live/22.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 23,
+       "url": "http://future23.example.com/live/23.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 24,
+       "url": "http://future24.example.com/live/24.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 25,
+       "url": "http://future25.example.com/live/25.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 26,
+       "url": "http://future26.example.com/live/26.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 27,
+       "url": "http://future27.example.com/live/27.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 28,
+       "url": "http://future28.example.com/live/28.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 29,
+       "url": "http://future29.example.com/live/29.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 30,
+       "url": "http://future30.example.com/live/30.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 31,
+       "url": "http://future31.example.com/live/31.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 32,
+       "url": "http://future32.example.com/live/32.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 33,
+       "url": "http://future33.example.com/live/33.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 34,
+       "url": "http://future34.example.com/live/34.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 35,
+       "url": "http://future35.example.com/live/35.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 36,
+       "url": "http://future36.example.com/live/36.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 37,
+       "url": "http://future37.example.com/live/37.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 38,
+       "url": "http://future38.example.com/live/38.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 39,
+       "url": "http://future39.example.com/live/39.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 40,
+       "url": "http://future40.example.com/live/40.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 41,
+       "url": "http://future41.example.com/live/41.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 42,
+       "url": "http://future42.example.com/live/42.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 43,
+       "url": "http://future43.example.com/live/43.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 44,
+       "url": "http://future44.example.com/live/44.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 45,
+       "url": "http://future45.example.com/live/45.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 46,
+       "url": "http://future46.example.com/live/46.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 47,
+       "url": "http://future47.example.com/live/47.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 48,
+       "url": "http://future48.example.com/live/48.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 49,
+       "url": "http://future49.example.com/live/49.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      },
+      {
+       "rank": 50,
+       "url": "http://future50.example.com/live/50.m3u8",
+       "source": "future-cdn",
+       "retryAfterMs": 0
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

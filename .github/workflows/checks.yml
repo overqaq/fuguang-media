@@ -1,0 +1,25 @@
+# checks —— grep 级机检汇总门禁（不跑 gradle）
+#
+# 定位说明（主管 2026-12-09 拍板）：
+#   - 本 workflow 只跑 `bash checks/run_all_checks.sh`，即 checks 汇总入口：
+#     android-pitfalls / vod 文本安全 / spec 数值一致 / ui-craft / tv-token 字面量，
+#     全部 grep 级快检，实测本地 0.8s。
+#   - 不装 JDK、不装 Android SDK、不跑 gradle：单测与 lint 继续在本地跑
+#     （见 .github/workflows/android.yml，gradle 全量仍在那条线）。
+#   - 仓库尚未推到 GitHub，首次推送前本 workflow 不会运行；
+#     当前门禁 = 本地 `bash checks/run_all_checks.sh`（0.8s）。
+#     注：origin 已配置但本地 main 领先 origin/main 42 个提交，
+#     上述「未推送」状态在首次 push 之前一直成立。
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  grep-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: grep 级机检汇总（run_all_checks）
+        run: bash checks/run_all_checks.sh

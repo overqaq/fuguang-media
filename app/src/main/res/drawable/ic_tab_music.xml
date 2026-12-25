@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- music_：音乐 tab 图标，与 ic_tab_* 同一套线性描边口径（白描边 1.7、圆头）。 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4.8,17a2.4,2.4 0 1,0 4.8,0a2.4,2.4 0 1,0 -4.8,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14.4,14.6a2.4,2.4 0 1,0 4.8,0a2.4,2.4 0 1,0 -4.8,0" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M9.6,17V6.4M19.2,14.6V4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.7" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M9.6,6.4L19.2,4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.7" />
+</vector>

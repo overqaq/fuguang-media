@@ -1,0 +1,4302 @@
+{
+  "generated_at": "2026-12-23T00:28:02Z",
+  "probe_direct": true,
+  "targets": {
+    "min_channels": 1,
+    "min_urls_per_channel": 1,
+    "max_urls_per_channel": 5
+  },
+  "input_entries": 2431,
+  "usable_http_entries": 2401,
+  "groups": 1535,
+  "unique_urls": 2377,
+  "channels": 346,
+  "total_urls": 721,
+  "playable_urls": 543,
+  "segment_probe": {
+    "measured": 995,
+    "frames_ok": 689,
+    "frames_failed": 306,
+    "retried_urls": 1700,
+    "fail_reasons": {
+      "segment_small": 189,
+      "no_segment_in_playlist": 117
+    }
+  },
+  "stream_dedup": {
+    "duplicate_urls_dropped": 7,
+    "duplicate_channels_dropped": 4
+  },
+  "stream_duplicate_of": {
+    "陕西卫视咪咕": "陕西卫视",
+    "之江记录": "之江纪录",
+    "沐川综合": "汶川新闻综合",
+    "中天亞洲台": "中天亚洲台"
+  },
+  "pass_rate": 0.753,
+  "channels_with_alive": 312,
+  "channels_with_3_urls": 346,
+  "channels_with_3_hosts": 346,
+  "min_urls_per_channel": 1,
+  "max_urls_per_channel": 5,
+  "single_url_channels": [
+    "cgtnglobalbiz",
+    "cgtn英语",
+    "cgtn西语",
+    "cgtn8",
+    "cgtn俄语8",
+    "cgtn法语8",
+    "cgtn纪录8",
+    "cgtn西班牙语",
+    "cgtn西语8",
+    "cgtn阿拉伯语",
+    "cgtn阿语8",
+    "cctv164k",
+    "cctv4美洲8",
+    "cctv5+8",
+    "cctv兵器科技",
+    "cctv发现之旅",
+    "cctv央视购物",
+    "cctv文化精品",
+    "cctv第一剧场",
+    "cctv老故事",
+    "东森美洲卫视",
+    "内蒙古蒙语卫视",
+    "山东齐鲁卫视",
+    "南方卫视",
+    "吉林延边卫视",
+    "哈哈炫动卫视",
+    "四川康巴卫视",
+    "山东教育卫视",
+    "新疆兵团卫视",
+    "旅游卫视",
+    "星空卫视",
+    "海南三沙卫视",
+    "澳亚卫视",
+    "福建海峡卫视",
+    "陕西农林卫视",
+    "青海安多卫视",
+    "上虞文化影院",
+    "上虞新商都",
+    "上虞新闻综合",
+    "乐至综合",
+    "余杭综合",
+    "兵团五师双河新闻综合",
+    "南宁公共",
+    "南宁新闻综合",
+    "七彩戏剧",
+    "东森超视",
+    "东莞新闻综合",
+    "中天新闻台",
+    "之江纪录",
+    "余杭未来",
+    "南宁影娱乐",
+    "古县综合",
+    "固镇新闻",
+    "天水新闻综合",
+    "天祝综合",
+    "太谷新闻综合",
+    "广安公共",
+    "庆元综合",
+    "德惠综合",
+    "文成综合",
+    "新沂生活",
+    "新疆奎屯汉语综合",
+    "景泰综合",
+    "松潘新闻综合",
+    "柳河综合",
+    "武进生活",
+    "永嘉新闻综合",
+    "汪清综合",
+    "汾西综合",
+    "泸县新闻综合",
+    "洞头综合",
+    "浙江教科",
+    "浙江经济",
+    "海宁新闻综合",
+    "涟水电视台综合",
+    "涡阳新闻综合",
+    "湖南娱乐",
+    "玛纳斯综合",
+    "珲春新闻综合",
+    "璧山综合",
+    "缙云新闻综合",
+    "缙云综合",
+    "舒兰新闻综合",
+    "荥经综合",
+    "荥阳综合",
+    "萧山生活",
+    "萧山综合",
+    "西和综合",
+    "诸暨新闻综合",
+    "通渭综合",
+    "遂昌综合",
+    "abcnews",
+    "abnchina",
+    "angeltvchinese",
+    "anhuitv",
+    "anshuncomprehensivenewschannel",
+    "astroaod",
+    "babyfirst",
+    "beautifullifetv",
+    "bloombergoriginals",
+    "cgntvchinese",
+    "chaozhoupublicchannel",
+    "chifengcomprehensivenewschanel",
+    "chinaenvivo",
+    "chinatravel",
+    "chinemerveille",
+    "closeupchina",
+    "creatvchannel15",
+    "daaitv",
+    "discoveringchina",
+    "dongguancomprehensivenewschannel",
+    "fujianchildrenschannel",
+    "fujianstraitstv",
+    "godstandskidsclubtvchinese",
+    "godstandstvchinese",
+    "guizhoutv",
+    "hebeitv",
+    "hunaneconomychannel",
+    "hunanentertainmentchannel",
+    "jilincitychannel",
+    "jilinlifestylechannel",
+    "jilinmoviechannel",
+    "jilinruralchannel",
+    "jingmencomprehensivenewschannel",
+    "lanzhoucomprehensivenewschannel",
+    "lanzhouculture&tourismchannel",
+    "lotustv",
+    "neimonggoltv",
+    "ntdtv",
+    "ntdtvasiapacific",
+    "ntdtvcanada",
+    "ntdtvcanadawest",
+    "ntdtvchina",
+    "ntdtvwest",
+    "peacetvchinese",
+    "qtv2",
+    "qtv5",
+    "sipingtv",
+    "taiwanindigenoustv",
+    "tennischannel",
+    "tonghuatv",
+    "tvbricschinese",
+    "tvbsasia",
+    "tvb经典台",
+    "voatvchina",
+    "wxtv",
+    "xiamenstartvchina",
+    "xizangtvchinese",
+    "xizangtvtibetan",
+    "中华小当家",
+    "中天亚洲台"
+  ],
+  "shortfall_channels": [],
+  "excluded_below_target": 0,
+  "sources": [
+    {
+      "source": "ccsh-lite+ccsh-live",
+      "files": [
+        "ccsh-lite+ccsh-live"
+      ],
+      "entries": 286,
+      "unique_urls": 286,
+      "contributed_urls": 285,
+      "probed_urls": 285,
+      "alive_urls": 178,
+      "pass_rate": 0.625,
+      "selected_urls": 192,
+      "selected_channels": 98
+    },
+    {
+      "source": "ccsh-live",
+      "files": [
+        "ccsh-live"
+      ],
+      "entries": 579,
+      "unique_urls": 579,
+      "contributed_urls": 579,
+      "probed_urls": 576,
+      "alive_urls": 219,
+      "pass_rate": 0.38,
+      "selected_urls": 88,
+      "selected_channels": 76
+    },
+    {
+      "source": "guovin",
+      "files": [
+        "aptv-main+guovin",
+        "baseline+ccsh-lite+ccsh-live+guovin",
+        "baseline+ccsh-lite+ccsh-live+guovin+stonearro",
+        "baseline+ccsh-lite+ccsh-live+guovin+taizi-live",
+        "baseline+ccsh-lite+ccsh-live+guovin+wangjiayun",
+        "baseline+ccsh-live+guovin+stonearro+wangjiayun",
+        "baseline+ccsh-live+guovin-ipv6",
+        "baseline+ccsh-live+guovin-ipv6+iptvorg-cn+iptvorg-zho+wangjiayun",
+        "baseline+guovin",
+        "baseline+guovin+taizi-live",
+        "baseline+guovin-ipv6",
+        "baseline+guovin-ipv6+stonearro+taizi-live+taizi-tivplay",
+        "burningc4+guovin-ipv6",
+        "ccsh-lite+ccsh-live+guovin",
+        "ccsh-lite+ccsh-live+guovin-ipv6",
+        "ccsh-lite+ccsh-live+guovin-ipv6+taizi-live+taizi-tivplay",
+        "ccsh-live+guovin",
+        "ccsh-live+guovin+iptvorg-cn+iptvorg-zho",
+        "ccsh-live+guovin+stonearro+wangjiayun",
+        "ccsh-live+guovin+taizi-live",
+        "ccsh-live+guovin+wangjiayun",
+        "ccsh-live+guovin-ipv6",
+        "ccsh-live+guovin-ipv6+stonearro",
+        "ccsh-live+guovin-ipv6+stonearro+wangjiayun",
+        "ccsh-live+guovin-ipv6+taizi-live+taizi-tivplay",
+        "ccsh-live+guovin-ipv6+wangjiayun",
+        "chinaiptv-all+guovin-ipv6",
+        "chinaiptv-all+guovin-ipv6+wangjiayun",
+        "guovin",
+        "guovin+taizi-live",
+        "guovin-ipv6",
+        "guovin-ipv6+stonearro",
+        "guovin-ipv6+stonearro+wangjiayun",
+        "guovin-ipv6+wangjiayun"
+      ],
+      "entries": 194,
+      "unique_urls": 194,
+      "contributed_urls": 194,
+      "probed_urls": 193,
+      "alive_urls": 93,
+      "pass_rate": 0.482,
+      "selected_urls": 78,
+      "selected_channels": 70
+    },
+    {
+      "source": "baseline+ccsh-lite+ccsh-live",
+      "files": [
+        "baseline+ccsh-lite+ccsh-live"
+      ],
+      "entries": 66,
+      "unique_urls": 66,
+      "contributed_urls": 66,
+      "probed_urls": 66,
+      "alive_urls": 60,
+      "pass_rate": 0.909,
+      "selected_urls": 59,
+      "selected_channels": 50
+    },
+    {
+      "source": "baseline",
+      "files": [
+        "baseline"
+      ],
+      "entries": 53,
+      "unique_urls": 53,
+      "contributed_urls": 53,
+      "probed_urls": 53,
+      "alive_urls": 24,
+      "pass_rate": 0.453,
+      "selected_urls": 51,
+      "selected_channels": 47
+    },
+    {
+      "source": "aptv-main",
+      "files": [
+        "aptv-main"
+      ],
+      "entries": 51,
+      "unique_urls": 51,
+      "contributed_urls": 51,
+      "probed_urls": 51,
+      "alive_urls": 1,
+      "pass_rate": 0.02,
+      "selected_urls": 46,
+      "selected_channels": 46
+    },
+    {
+      "source": "vbskycn",
+      "files": [
+        "aptv-main+baseline+ccsh-live+vbskycn+wangjiayun",
+        "baseline+ccsh-live+chinaiptv-all+vbskycn+wangjiayun",
+        "baseline+ccsh-live+guovin+stonearro+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "baseline+ccsh-live+guovin+stonearro+taizi-live+vbskycn+wangjiayun",
+        "baseline+ccsh-live+guovin-ipv6+stonearro+vbskycn+wangjiayun",
+        "baseline+ccsh-live+stonearro+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "baseline+ccsh-live+stonearro+taizi-live+vbskycn+wangjiayun",
+        "baseline+ccsh-live+stonearro+vbskycn",
+        "baseline+ccsh-live+stonearro+vbskycn+wangjiayun",
+        "baseline+ccsh-live+vbskycn",
+        "baseline+ccsh-live+vbskycn+wangjiayun",
+        "baseline+chinaiptv-all+vbskycn+wangjiayun",
+        "baseline+guovin+stonearro+vbskycn",
+        "baseline+guovin-ipv6+stonearro+vbskycn+wangjiayun",
+        "baseline+guovin-ipv6+vbskycn",
+        "baseline+stonearro+taizi-live+taizi-tivplay+vbskycn",
+        "baseline+stonearro+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "baseline+stonearro+vbskycn",
+        "baseline+stonearro+vbskycn+wangjiayun",
+        "baseline+taizi-live+taizi-tivplay+vbskycn",
+        "baseline+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "baseline+vbskycn",
+        "baseline+vbskycn+wangjiayun",
+        "ccsh-lite+ccsh-live+vbskycn",
+        "ccsh-lite+ccsh-live+vbskycn+wangjiayun",
+        "ccsh-live+chinaiptv-all+guovin+stonearro+vbskycn+wangjiayun",
+        "ccsh-live+chinaiptv-all+guovin+taizi-live+vbskycn+wangjiayun",
+        "ccsh-live+chinaiptv-all+guovin-ipv6+vbskycn+wangjiayun",
+        "ccsh-live+chinaiptv-all+stonearro+vbskycn+wangjiayun",
+        "ccsh-live+chinaiptv-all+vbskycn+wangjiayun",
+        "ccsh-live+guovin+stonearro+vbskycn",
+        "ccsh-live+guovin+stonearro+vbskycn+wangjiayun",
+        "ccsh-live+guovin+vbskycn+wangjiayun",
+        "ccsh-live+guovin-ipv6+stonearro+vbskycn",
+        "ccsh-live+guovin-ipv6+stonearro+vbskycn+wangjiayun",
+        "ccsh-live+guovin-ipv6+vbskycn",
+        "ccsh-live+guovin-ipv6+vbskycn+wangjiayun",
+        "ccsh-live+stonearro+vbskycn",
+        "ccsh-live+stonearro+vbskycn+wangjiayun",
+        "ccsh-live+vbskycn",
+        "ccsh-live+vbskycn+wangjiayun",
+        "chinaiptv-all+stonearro+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "chinaiptv-all+stonearro+vbskycn+wangjiayun",
+        "chinaiptv-all+vbskycn+wangjiayun",
+        "guovin+stonearro+vbskycn+wangjiayun",
+        "guovin-ipv6+stonearro+vbskycn+wangjiayun",
+        "guovin-ipv6+vbskycn",
+        "stonearro+taizi-live+vbskycn",
+        "stonearro+vbskycn+wangjiayun",
+        "vbskycn",
+        "vbskycn+wangjiayun"
+      ],
+      "entries": 188,
+      "unique_urls": 188,
+      "contributed_urls": 188,
+      "probed_urls": 186,
+      "alive_urls": 181,
+      "pass_rate": 0.973,
+      "selected_urls": 36,
+      "selected_channels": 35
+    },
+    {
+      "source": "alantang-ipv4",
+      "files": [
+        "alantang-ipv4"
+      ],
+      "entries": 95,
+      "unique_urls": 95,
+      "contributed_urls": 77,
+      "probed_urls": 77,
+      "alive_urls": 21,
+      "pass_rate": 0.273,
+      "selected_urls": 28,
+      "selected_channels": 21
+    },
+    {
+      "source": "baseline+iptvorg-cn+iptvorg-zho",
+      "files": [
+        "baseline+iptvorg-cn+iptvorg-zho"
+      ],
+      "entries": 21,
+      "unique_urls": 21,
+      "contributed_urls": 21,
+      "probed_urls": 21,
+      "alive_urls": 21,
+      "pass_rate": 1.0,
+      "selected_urls": 21,
+      "selected_channels": 21
+    },
+    {
+      "source": "baseline+iptvorg-zho",
+      "files": [
+        "baseline+iptvorg-zho"
+      ],
+      "entries": 17,
+      "unique_urls": 17,
+      "contributed_urls": 17,
+      "probed_urls": 17,
+      "alive_urls": 17,
+      "pass_rate": 1.0,
+      "selected_urls": 17,
+      "selected_channels": 17
+    },
+    {
+      "source": "aptv-sdyd+baseline",
+      "files": [
+        "aptv-sdyd+baseline"
+      ],
+      "entries": 14,
+      "unique_urls": 14,
+      "contributed_urls": 14,
+      "probed_urls": 14,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 14,
+      "selected_channels": 14
+    },
+    {
+      "source": "alantang-ipv4+baseline",
+      "files": [
+        "alantang-ipv4+baseline"
+      ],
+      "entries": 15,
+      "unique_urls": 15,
+      "contributed_urls": 13,
+      "probed_urls": 13,
+      "alive_urls": 4,
+      "pass_rate": 0.308,
+      "selected_urls": 9,
+      "selected_channels": 9
+    },
+    {
+      "source": "baseline+ccsh-live",
+      "files": [
+        "baseline+ccsh-live"
+      ],
+      "entries": 45,
+      "unique_urls": 45,
+      "contributed_urls": 45,
+      "probed_urls": 45,
+      "alive_urls": 45,
+      "pass_rate": 1.0,
+      "selected_urls": 8,
+      "selected_channels": 8
+    },
+    {
+      "source": "fanmingming",
+      "files": [
+        "aptv-main+baseline+fanmingming+stonearro+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "aptv-main+baseline+fanmingming+wangjiayun",
+        "baseline+fanmingming+stonearro+vbskycn+wangjiayun",
+        "baseline+fanmingming+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "fanmingming+stonearro+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "fanmingming+taizi-live+taizi-tivplay+vbskycn+wangjiayun",
+        "fanmingming+taizi-live+taizi-tivplay+wangjiayun"
+      ],
+      "entries": 13,
+      "unique_urls": 13,
+      "contributed_urls": 13,
+      "probed_urls": 13,
+      "alive_urls": 13,
+      "pass_rate": 1.0,
+      "selected_urls": 8,
+      "selected_channels": 8
+    },
+    {
+      "source": "ccsh-live+wangjiayun",
+      "files": [
+        "ccsh-live+wangjiayun"
+      ],
+      "entries": 33,
+      "unique_urls": 33,
+      "contributed_urls": 33,
+      "probed_urls": 33,
+      "alive_urls": 18,
+      "pass_rate": 0.545,
+      "selected_urls": 6,
+      "selected_channels": 6
+    },
+    {
+      "source": "aptv-main+baseline",
+      "files": [
+        "aptv-main+baseline"
+      ],
+      "entries": 6,
+      "unique_urls": 6,
+      "contributed_urls": 6,
+      "probed_urls": 6,
+      "alive_urls": 1,
+      "pass_rate": 0.167,
+      "selected_urls": 6,
+      "selected_channels": 6
+    },
+    {
+      "source": "baseline+taizi-live+taizi-tivplay",
+      "files": [
+        "baseline+taizi-live+taizi-tivplay"
+      ],
+      "entries": 6,
+      "unique_urls": 6,
+      "contributed_urls": 6,
+      "probed_urls": 6,
+      "alive_urls": 6,
+      "pass_rate": 1.0,
+      "selected_urls": 6,
+      "selected_channels": 6
+    },
+    {
+      "source": "chinaiptv-all",
+      "files": [
+        "chinaiptv-all"
+      ],
+      "entries": 246,
+      "unique_urls": 246,
+      "contributed_urls": 246,
+      "probed_urls": 246,
+      "alive_urls": 20,
+      "pass_rate": 0.081,
+      "selected_urls": 5,
+      "selected_channels": 5
+    },
+    {
+      "source": "baseline+ccsh-live+iptvorg-cn+iptvorg-zh",
+      "files": [
+        "baseline+ccsh-live+iptvorg-cn+iptvorg-zho",
+        "baseline+ccsh-live+iptvorg-cn+iptvorg-zho+stonearro"
+      ],
+      "entries": 4,
+      "unique_urls": 4,
+      "contributed_urls": 4,
+      "probed_urls": 4,
+      "alive_urls": 4,
+      "pass_rate": 1.0,
+      "selected_urls": 4,
+      "selected_channels": 4
+    },
+    {
+      "source": "ccsh-live+stonearro",
+      "files": [
+        "ccsh-live+stonearro"
+      ],
+      "entries": 4,
+      "unique_urls": 4,
+      "contributed_urls": 4,
+      "probed_urls": 4,
+      "alive_urls": 4,
+      "pass_rate": 1.0,
+      "selected_urls": 3,
+      "selected_channels": 3
+    },
+    {
+      "source": "baseline+iptvorg-tw+iptvorg-zho",
+      "files": [
+        "baseline+iptvorg-tw+iptvorg-zho"
+      ],
+      "entries": 3,
+      "unique_urls": 3,
+      "contributed_urls": 3,
+      "probed_urls": 3,
+      "alive_urls": 3,
+      "pass_rate": 1.0,
+      "selected_urls": 3,
+      "selected_channels": 3
+    },
+    {
+      "source": "baseline+chinaiptv-all",
+      "files": [
+        "baseline+chinaiptv-all"
+      ],
+      "entries": 8,
+      "unique_urls": 8,
+      "contributed_urls": 8,
+      "probed_urls": 8,
+      "alive_urls": 6,
+      "pass_rate": 0.75,
+      "selected_urls": 2,
+      "selected_channels": 2
+    },
+    {
+      "source": "baseline+wangjiayun",
+      "files": [
+        "baseline+wangjiayun"
+      ],
+      "entries": 4,
+      "unique_urls": 4,
+      "contributed_urls": 4,
+      "probed_urls": 4,
+      "alive_urls": 4,
+      "pass_rate": 1.0,
+      "selected_urls": 2,
+      "selected_channels": 2
+    },
+    {
+      "source": "baseline+ccsh-lite+ccsh-live+iptvorg-cn+",
+      "files": [
+        "baseline+ccsh-lite+ccsh-live+iptvorg-cn+iptvorg-zho",
+        "baseline+ccsh-lite+ccsh-live+iptvorg-cn+iptvorg-zho+taizi-live"
+      ],
+      "entries": 2,
+      "unique_urls": 2,
+      "contributed_urls": 2,
+      "probed_urls": 2,
+      "alive_urls": 2,
+      "pass_rate": 1.0,
+      "selected_urls": 2,
+      "selected_channels": 2
+    },
+    {
+      "source": "baseline+iptvorg-cn+iptvorg-zho+taizi-li",
+      "files": [
+        "baseline+iptvorg-cn+iptvorg-zho+taizi-live+taizi-tivplay"
+      ],
+      "entries": 2,
+      "unique_urls": 2,
+      "contributed_urls": 2,
+      "probed_urls": 2,
+      "alive_urls": 2,
+      "pass_rate": 1.0,
+      "selected_urls": 2,
+      "selected_channels": 2
+    },
+    {
+      "source": "chinaiptv-all+chinaiptv-guonei",
+      "files": [
+        "chinaiptv-all+chinaiptv-guonei"
+      ],
+      "entries": 2,
+      "unique_urls": 2,
+      "contributed_urls": 2,
+      "probed_urls": 2,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 2,
+      "selected_channels": 2
+    },
+    {
+      "source": "wangjiayun",
+      "files": [
+        "wangjiayun"
+      ],
+      "entries": 123,
+      "unique_urls": 123,
+      "contributed_urls": 123,
+      "probed_urls": 122,
+      "alive_urls": 8,
+      "pass_rate": 0.066,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "chinaiptv-all+wangjiayun",
+      "files": [
+        "chinaiptv-all+wangjiayun"
+      ],
+      "entries": 4,
+      "unique_urls": 4,
+      "contributed_urls": 4,
+      "probed_urls": 4,
+      "alive_urls": 3,
+      "pass_rate": 0.75,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "ccsh-lite+ccsh-live+stonearro",
+      "files": [
+        "ccsh-lite+ccsh-live+stonearro"
+      ],
+      "entries": 3,
+      "unique_urls": 3,
+      "contributed_urls": 3,
+      "probed_urls": 3,
+      "alive_urls": 1,
+      "pass_rate": 0.333,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+stonearro",
+      "files": [
+        "baseline+stonearro"
+      ],
+      "entries": 2,
+      "unique_urls": 2,
+      "contributed_urls": 2,
+      "probed_urls": 2,
+      "alive_urls": 1,
+      "pass_rate": 0.5,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+taizi-live",
+      "files": [
+        "baseline+taizi-live"
+      ],
+      "entries": 2,
+      "unique_urls": 2,
+      "contributed_urls": 2,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "aptv-main+ccsh-live+taizi-live+wangjiayu",
+      "files": [
+        "aptv-main+ccsh-live+taizi-live+wangjiayun"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+ccsh-lite+ccsh-live+chinaiptv-g",
+      "files": [
+        "baseline+ccsh-lite+ccsh-live+chinaiptv-guonei+iptvorg-tw+iptvorg-zho"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 2
+    },
+    {
+      "source": "baseline+ccsh-lite+ccsh-live+wangjiayun",
+      "files": [
+        "baseline+ccsh-lite+ccsh-live+wangjiayun"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+chinaiptv-guonei+iptvorg-tw+ipt",
+      "files": [
+        "baseline+chinaiptv-guonei+iptvorg-tw+iptvorg-zho"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+iptvorg-cn",
+      "files": [
+        "baseline+iptvorg-cn"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+iptvorg-cn+taizi-live+taizi-tiv",
+      "files": [
+        "baseline+iptvorg-cn+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+iptvorg-mo+iptvorg-yue+iptvorg-",
+      "files": [
+        "baseline+iptvorg-mo+iptvorg-yue+iptvorg-zho"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+iptvorg-tw+iptvorg-zho+stonearr",
+      "files": [
+        "baseline+iptvorg-tw+iptvorg-zho+stonearro"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "baseline+stonearro+taizi-live+taizi-tivp",
+      "files": [
+        "baseline+stonearro+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "ccsh-lite+ccsh-live+manual",
+      "files": [
+        "ccsh-lite+ccsh-live+manual"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "ccsh-lite+ccsh-live+taizi-live+taizi-tiv",
+      "files": [
+        "ccsh-lite+ccsh-live+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "ccsh-lite+ccsh-live+wangjiayun",
+      "files": [
+        "ccsh-lite+ccsh-live+wangjiayun"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "chinaiptv-guonei+iptvorg-mo+iptvorg-zho",
+      "files": [
+        "chinaiptv-guonei+iptvorg-mo+iptvorg-zho"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "stonearro+taizi-live",
+      "files": [
+        "stonearro+taizi-live"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 1,
+      "selected_channels": 1
+    },
+    {
+      "source": "aptv-sdyd",
+      "files": [
+        "aptv-sdyd"
+      ],
+      "entries": 228,
+      "unique_urls": 228,
+      "contributed_urls": 228,
+      "probed_urls": 228,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "qist-itv",
+      "files": [
+        "qist-itv"
+      ],
+      "entries": 22,
+      "unique_urls": 22,
+      "contributed_urls": 22,
+      "probed_urls": 22,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "stonearro",
+      "files": [
+        "stonearro"
+      ],
+      "entries": 13,
+      "unique_urls": 13,
+      "contributed_urls": 13,
+      "probed_urls": 13,
+      "alive_urls": 4,
+      "pass_rate": 0.308,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "aptv-bjyd",
+      "files": [
+        "aptv-bjyd"
+      ],
+      "entries": 9,
+      "unique_urls": 9,
+      "contributed_urls": 9,
+      "probed_urls": 9,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "ccsh-live+chinaiptv-all",
+      "files": [
+        "ccsh-live+chinaiptv-all"
+      ],
+      "entries": 6,
+      "unique_urls": 6,
+      "contributed_urls": 6,
+      "probed_urls": 6,
+      "alive_urls": 4,
+      "pass_rate": 0.667,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "aptv-hbyd",
+      "files": [
+        "aptv-hbyd"
+      ],
+      "entries": 3,
+      "unique_urls": 3,
+      "contributed_urls": 3,
+      "probed_urls": 3,
+      "alive_urls": 0,
+      "pass_rate": 0.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "baseline+ccsh-live+wangjiayun",
+      "files": [
+        "baseline+ccsh-live+wangjiayun"
+      ],
+      "entries": 2,
+      "unique_urls": 2,
+      "contributed_urls": 2,
+      "probed_urls": 2,
+      "alive_urls": 2,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "taizi-live+taizi-tivplay",
+      "files": [
+        "taizi-live+taizi-tivplay"
+      ],
+      "entries": 2,
+      "unique_urls": 2,
+      "contributed_urls": 2,
+      "probed_urls": 2,
+      "alive_urls": 2,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "aptv-main+stonearro",
+      "files": [
+        "aptv-main+stonearro"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "baseline+ccsh-lite+ccsh-live+taizi-live+",
+      "files": [
+        "baseline+ccsh-lite+ccsh-live+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "baseline+taizi-tivplay",
+      "files": [
+        "baseline+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "ccsh-live+chinaiptv-all+stonearro",
+      "files": [
+        "ccsh-live+chinaiptv-all+stonearro"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "ccsh-live+chinaiptv-all+taizi-live+taizi",
+      "files": [
+        "ccsh-live+chinaiptv-all+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "ccsh-live+stonearro+taizi-live+taizi-tiv",
+      "files": [
+        "ccsh-live+stonearro+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "ccsh-live+stonearro+wangjiayun",
+      "files": [
+        "ccsh-live+stonearro+wangjiayun"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "ccsh-live+taizi-live+taizi-tivplay",
+      "files": [
+        "ccsh-live+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "ccsh-live+taizi-live+taizi-tivplay+wangj",
+      "files": [
+        "ccsh-live+taizi-live+taizi-tivplay+wangjiayun"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "stonearro+taizi-live+taizi-tivplay",
+      "files": [
+        "stonearro+taizi-live+taizi-tivplay"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 1,
+      "alive_urls": 1,
+      "pass_rate": 1.0,
+      "selected_urls": 0,
+      "selected_channels": 0
+    },
+    {
+      "source": "taizi-live",
+      "files": [
+        "taizi-live"
+      ],
+      "entries": 1,
+      "unique_urls": 1,
+      "contributed_urls": 1,
+      "probed_urls": 0,
+      "alive_urls": 0,
+      "pass_rate": null,
+      "selected_urls": 0,
+      "selected_channels": 0
+    }
+  ],
+  "channels_detail": [
+    {
+      "channel": "CCTV-1",
+      "norm": "cctv1",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 8,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "CCTV-6",
+      "norm": "cctv6",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 8,
+      "alive": 5,
+      "frames": 5
+    },
+    {
+      "channel": "CCTV-11",
+      "norm": "cctv11",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 4,
+      "frames": 4
+    },
+    {
+      "channel": "CCTV-14",
+      "norm": "cctv14",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 6,
+      "alive": 4,
+      "frames": 4
+    },
+    {
+      "channel": "CCTV-16",
+      "norm": "cctv16",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-17",
+      "norm": "cctv17",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-5",
+      "norm": "cctv5",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-5+",
+      "norm": "cctv5+",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 4,
+      "frames": 4
+    },
+    {
+      "channel": "CCTV-7",
+      "norm": "cctv7",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 7,
+      "alive": 4,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-8",
+      "norm": "cctv8",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "CCTV-10",
+      "norm": "cctv10",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 6,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-12",
+      "norm": "cctv12",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-13",
+      "norm": "cctv13",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-15",
+      "norm": "cctv15",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-2",
+      "norm": "cctv2",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 6,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-3",
+      "norm": "cctv3",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-9",
+      "norm": "cctv9",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV-4",
+      "norm": "cctv4",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "CGTN纪录",
+      "norm": "cgtn纪录",
+      "group": "央视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 2
+    },
+    {
+      "channel": "CGTN",
+      "norm": "cgtn",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "CGTN俄语",
+      "norm": "cgtn俄语",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "CGTN法语",
+      "norm": "cgtn法语",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "CGTN阿语",
+      "norm": "cgtn阿语",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "CGTN Global Biz (1080p)",
+      "norm": "cgtnglobalbiz",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN英语",
+      "norm": "cgtn英语",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CGTN西语",
+      "norm": "cgtn西语",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN 8M1080",
+      "norm": "cgtn8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN俄语 8M1080",
+      "norm": "cgtn俄语8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN法语 8M1080",
+      "norm": "cgtn法语8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN纪录 8M1080",
+      "norm": "cgtn纪录8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN西班牙语",
+      "norm": "cgtn西班牙语",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN西语 8M1080",
+      "norm": "cgtn西语8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN阿拉伯语",
+      "norm": "cgtn阿拉伯语",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CGTN阿语 8M1080",
+      "norm": "cgtn阿语8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV4K",
+      "norm": "cctv4k",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 6,
+      "alive": 5,
+      "frames": 3
+    },
+    {
+      "channel": "CCTV8K",
+      "norm": "cctv8k",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 4,
+      "frames": 4
+    },
+    {
+      "channel": "CCTV央视文化精品",
+      "norm": "cctv央视文化精品",
+      "group": "央视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "CCTV世界地理",
+      "norm": "cctv世界地理",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV央视台球",
+      "norm": "cctv央视台球",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV女性时尚",
+      "norm": "cctv女性时尚",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV怀旧剧场",
+      "norm": "cctv怀旧剧场",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV电视指南",
+      "norm": "cctv电视指南",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV风云剧场",
+      "norm": "cctv风云剧场",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV风云足球",
+      "norm": "cctv风云足球",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV风云音乐",
+      "norm": "cctv风云音乐",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV高尔夫网球",
+      "norm": "cctv高尔夫网球",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CCTV-16 4K",
+      "norm": "cctv164k",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV4欧洲咪咕",
+      "norm": "cctv4欧洲",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV4美洲咪咕",
+      "norm": "cctv4美洲",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV4美洲 8M1080",
+      "norm": "cctv4美洲8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV5+ 8M1080",
+      "norm": "cctv5+8",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV兵器科技",
+      "norm": "cctv兵器科技",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV发现之旅",
+      "norm": "cctv发现之旅",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV央视购物",
+      "norm": "cctv央视购物",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV文化精品",
+      "norm": "cctv文化精品",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV第一剧场",
+      "norm": "cctv第一剧场",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "CCTV老故事",
+      "norm": "cctv老故事",
+      "group": "央视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "三沙卫视",
+      "norm": "三沙卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 2
+    },
+    {
+      "channel": "东方卫视",
+      "norm": "东方卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "云南卫视",
+      "norm": "云南卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "兵团卫视",
+      "norm": "兵团卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "内蒙古卫视",
+      "norm": "内蒙古卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "北京卫视",
+      "norm": "北京卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "四川卫视",
+      "norm": "四川卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "大湾区卫视",
+      "norm": "大湾区卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 2
+    },
+    {
+      "channel": "山西卫视",
+      "norm": "山西卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "广东卫视",
+      "norm": "广东卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "广西卫视",
+      "norm": "广西卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "康巴卫视",
+      "norm": "康巴卫视",
+      "group": "卫视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "延边卫视",
+      "norm": "延边卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 2
+    },
+    {
+      "channel": "浙江卫视",
+      "norm": "浙江卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "海峡卫视",
+      "norm": "海峡卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 2
+    },
+    {
+      "channel": "深圳卫视",
+      "norm": "深圳卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "湖北卫视",
+      "norm": "湖北卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "湖南卫视",
+      "norm": "湖南卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "甘肃卫视",
+      "norm": "甘肃卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "贵州卫视",
+      "norm": "贵州卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "辽宁卫视",
+      "norm": "辽宁卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "重庆卫视",
+      "norm": "重庆卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "陕西卫视",
+      "norm": "陕西卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "青海卫视",
+      "norm": "青海卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "东南卫视",
+      "norm": "东南卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "东森美洲卫视",
+      "norm": "东森美洲卫视",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "人间卫视",
+      "norm": "人间卫视",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "厦门卫视",
+      "norm": "厦门卫视",
+      "group": "卫视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "吉林卫视",
+      "norm": "吉林卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "天津卫视",
+      "norm": "天津卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "宁夏卫视",
+      "norm": "宁夏卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "安多卫视",
+      "norm": "安多卫视",
+      "group": "卫视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "安徽卫视",
+      "norm": "安徽卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "山东卫视",
+      "norm": "山东卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "新疆卫视",
+      "norm": "新疆卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "江苏卫视",
+      "norm": "江苏卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "江西卫视",
+      "norm": "江西卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "河北卫视",
+      "norm": "河北卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "海南卫视",
+      "norm": "海南卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "黑龙江卫视",
+      "norm": "黑龙江卫视",
+      "group": "卫视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "内蒙古蒙语卫视",
+      "norm": "内蒙古蒙语卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "农林卫视",
+      "norm": "农林卫视",
+      "group": "卫视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "凤凰卫视",
+      "norm": "凤凰卫视",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "山东齐鲁卫视",
+      "norm": "山东齐鲁卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "河南卫视",
+      "norm": "河南卫视",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "西藏卫视",
+      "norm": "西藏卫视",
+      "group": "卫视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "南方卫视",
+      "norm": "南方卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "吉林延边卫视 576",
+      "norm": "吉林延边卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "哈哈炫动卫视",
+      "norm": "哈哈炫动卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "四川康巴卫视 576",
+      "norm": "四川康巴卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "山东教育卫视",
+      "norm": "山东教育卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "新疆兵团卫视",
+      "norm": "新疆兵团卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "旅游卫视",
+      "norm": "旅游卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "星空卫视",
+      "norm": "星空卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "海南三沙卫视",
+      "norm": "海南三沙卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "澳亚卫视",
+      "norm": "澳亚卫视",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "澳门卫视",
+      "norm": "澳门卫视",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "福建海峡卫视",
+      "norm": "福建海峡卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "陕西农林卫视",
+      "norm": "陕西农林卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "青海安多卫视 576",
+      "norm": "青海安多卫视",
+      "group": "卫视",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "香港卫视",
+      "norm": "香港卫视",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 0,
+      "frames": 0
+    },
+    {
+      "channel": "世界地理",
+      "norm": "世界地理",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "卫生健康",
+      "norm": "卫生健康",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 5,
+      "frames": 3
+    },
+    {
+      "channel": "女性时尚",
+      "norm": "女性时尚",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 6,
+      "alive": 5,
+      "frames": 5
+    },
+    {
+      "channel": "电视指南",
+      "norm": "电视指南",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 6,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "第一剧场",
+      "norm": "第一剧场",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "风云足球",
+      "norm": "风云足球",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "高尔夫网球",
+      "norm": "高尔夫网球",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "央视台球",
+      "norm": "央视台球",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 6,
+      "alive": 5,
+      "frames": 5
+    },
+    {
+      "channel": "怀旧剧场",
+      "norm": "怀旧剧场",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "风云剧场",
+      "norm": "风云剧场",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 5,
+      "frames": 4
+    },
+    {
+      "channel": "风云音乐",
+      "norm": "风云音乐",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 4,
+      "frames": 4
+    },
+    {
+      "channel": "CETV1",
+      "norm": "cetv1",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 4,
+      "frames": 4
+    },
+    {
+      "channel": "兵器科技",
+      "norm": "兵器科技",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 4,
+      "frames": 4
+    },
+    {
+      "channel": "央视文化精品",
+      "norm": "央视文化精品",
+      "group": "央视",
+      "urls": 5,
+      "hosts": 5,
+      "alive": 4,
+      "frames": 3
+    },
+    {
+      "channel": "CETV2",
+      "norm": "cetv2",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 1
+    },
+    {
+      "channel": "CETV4",
+      "norm": "cetv4",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 1
+    },
+    {
+      "channel": "上虞文化影院",
+      "norm": "上虞文化影院",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "上虞新商都",
+      "norm": "上虞新商都",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "上虞新闻综合",
+      "norm": "上虞新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "东丰综合",
+      "norm": "东丰综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "乐至综合",
+      "norm": "乐至综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "余杭综合",
+      "norm": "余杭综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "兵团五师双河新闻综合",
+      "norm": "兵团五师双河新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "南宁公共",
+      "norm": "南宁公共",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "南宁新闻综合",
+      "norm": "南宁新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "南宁都市生活",
+      "norm": "南宁都市生活",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "发现之旅",
+      "norm": "发现之旅",
+      "group": "央视",
+      "urls": 4,
+      "hosts": 4,
+      "alive": 3,
+      "frames": 2
+    },
+    {
+      "channel": "四川科教",
+      "norm": "四川科教",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "夹江新闻综合",
+      "norm": "夹江新闻综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "广东体育",
+      "norm": "广东体育",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "汶川新闻综合",
+      "norm": "汶川新闻综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "河北农民",
+      "norm": "河北农民",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 3,
+      "frames": 3
+    },
+    {
+      "channel": "浙江公共新闻",
+      "norm": "浙江公共新闻",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "浙江教育",
+      "norm": "浙江教育",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "苏州4K",
+      "norm": "苏州",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "金川乡村",
+      "norm": "金川乡村",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "CHC家庭影院",
+      "norm": "chc家庭影院",
+      "group": "央视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "HBO",
+      "norm": "hbo",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "Hoy 78",
+      "norm": "hoy78",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "TVBPlus",
+      "norm": "tvbplus",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "TVBS新闻",
+      "norm": "tvbs新闻",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "七彩戏剧",
+      "norm": "七彩戏剧",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "万载综合",
+      "norm": "万载综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "三明新闻综合",
+      "norm": "三明新闻综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "东森超视",
+      "norm": "东森超视",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "东莞新闻综合",
+      "norm": "东莞新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "中天娱乐台",
+      "norm": "中天娱乐台",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "中天新闻台",
+      "norm": "中天新闻台",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "之江纪录",
+      "norm": "之江纪录",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "云霄综合",
+      "norm": "云霄综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "余杭未来",
+      "norm": "余杭未来",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "凌云综合",
+      "norm": "凌云综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "北京生活",
+      "norm": "北京生活",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "北京财经",
+      "norm": "北京财经",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "南国都市",
+      "norm": "南国都市",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "南宁影娱乐",
+      "norm": "南宁影娱乐",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "双辽综合",
+      "norm": "双辽综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "古县综合",
+      "norm": "古县综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "吉林乡村",
+      "norm": "吉林乡村",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "吉林都市",
+      "norm": "吉林都市",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "名山综合",
+      "norm": "名山综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "嘉峪关综合",
+      "norm": "嘉峪关综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "固镇新闻",
+      "norm": "固镇新闻",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "天水新闻综合",
+      "norm": "天水新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "天祝综合",
+      "norm": "天祝综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "太谷新闻综合",
+      "norm": "太谷新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "安徽导视",
+      "norm": "安徽导视",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "广东新闻",
+      "norm": "广东新闻",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "广安公共",
+      "norm": "广安公共",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "广州南国都市频道",
+      "norm": "广州南国都市",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "庆元综合",
+      "norm": "庆元综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "延边2",
+      "norm": "延边2",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "德化新闻综合",
+      "norm": "德化新闻综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "德惠综合",
+      "norm": "德惠综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "文化精品",
+      "norm": "文化精品",
+      "group": "央视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "文成综合",
+      "norm": "文成综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "新沂生活",
+      "norm": "新沂生活",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "新疆奎屯汉语综合",
+      "norm": "新疆奎屯汉语综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "无线新闻",
+      "norm": "无线新闻",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "景泰综合",
+      "norm": "景泰综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "松潘新闻综合",
+      "norm": "松潘新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "柳河综合",
+      "norm": "柳河综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "武进生活频道",
+      "norm": "武进生活",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "民视综艺台",
+      "norm": "民视综艺台",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "永嘉新闻综合",
+      "norm": "永嘉新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "江西新闻",
+      "norm": "江西新闻",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "汪清综合",
+      "norm": "汪清综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "汾西综合",
+      "norm": "汾西综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "泸县新闻综合",
+      "norm": "泸县新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "洞头综合",
+      "norm": "洞头综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "浙江教科",
+      "norm": "浙江教科",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "浙江数码时代",
+      "norm": "浙江数码时代",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "浙江经济",
+      "norm": "浙江经济",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "浙江钱江都市",
+      "norm": "浙江钱江都市",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "海宁新闻综合",
+      "norm": "海宁新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "涟水电视台综合",
+      "norm": "涟水电视台综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "涡阳新闻综合",
+      "norm": "涡阳新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "湖北生活",
+      "norm": "湖北生活",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "湖南娱乐",
+      "norm": "湖南娱乐",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "湖南金鹰纪实",
+      "norm": "湖南金鹰纪实",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "滨海新闻综合",
+      "norm": "滨海新闻综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "玛纳斯综合",
+      "norm": "玛纳斯综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "珲春新闻综合",
+      "norm": "珲春新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "璧山综合",
+      "norm": "璧山综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "甘肃都市",
+      "norm": "甘肃都市",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "磐石综合",
+      "norm": "磐石综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "福州少儿",
+      "norm": "福州少儿",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "福州生活",
+      "norm": "福州生活",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 0
+    },
+    {
+      "channel": "福建新闻",
+      "norm": "福建新闻",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "福建电视剧",
+      "norm": "福建电视剧",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "福建经济",
+      "norm": "福建经济",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "第一财经",
+      "norm": "第一财经",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "绍兴新闻综合",
+      "norm": "绍兴新闻综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "缙云新闻综合",
+      "norm": "缙云新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "缙云综合",
+      "norm": "缙云综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "老故事",
+      "norm": "老故事",
+      "group": "央视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "舒兰新闻综合",
+      "norm": "舒兰新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "苏州文化生活",
+      "norm": "苏州文化生活",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "苏州社会经济",
+      "norm": "苏州社会经济",
+      "group": "地方",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "荥经综合",
+      "norm": "荥经综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "荥阳综合",
+      "norm": "荥阳综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "营山电视台",
+      "norm": "营山电视台",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "萧山生活",
+      "norm": "萧山生活",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "萧山综合",
+      "norm": "萧山综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "西和综合",
+      "norm": "西和综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "诸暨新闻综合",
+      "norm": "诸暨新闻综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "辽宁影视",
+      "norm": "辽宁影视",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "通化县综合",
+      "norm": "通化县综合",
+      "group": "地方",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "通渭综合",
+      "norm": "通渭综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "遂昌综合",
+      "norm": "遂昌综合",
+      "group": "地方",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "重温经典",
+      "norm": "重温经典",
+      "group": "卫视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 2
+    },
+    {
+      "channel": "龙华洋片",
+      "norm": "龙华洋片",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 2,
+      "frames": 1
+    },
+    {
+      "channel": "ABC News",
+      "norm": "abcnews",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "ABN China (720p)",
+      "norm": "abnchina",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Angel TV Chinese (720p)",
+      "norm": "angeltvchinese",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Anhui TV (1080p)",
+      "norm": "anhuitv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Anshun Comprehensive News Channel",
+      "norm": "anshuncomprehensivenewschannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Astro AOD",
+      "norm": "astroaod",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "BabyFirst (720p)",
+      "norm": "babyfirst",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Beautiful Life TV (720p)",
+      "norm": "beautifullifetv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Bloomberg Originals",
+      "norm": "bloombergoriginals",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "CETV3",
+      "norm": "cetv3",
+      "group": "央视",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CGNTV Chinese (1080p)",
+      "norm": "cgntvchinese",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Chaozhou Public Channel",
+      "norm": "chaozhoupublicchannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CHC动作电影",
+      "norm": "chc动作电影",
+      "group": "央视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Chifeng Comprehensive News Chanel",
+      "norm": "chifengcomprehensivenewschanel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "China en Vivo (1080p)",
+      "norm": "chinaenvivo",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "China Travel (1080p)",
+      "norm": "chinatravel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Chine Merveille (1080p)",
+      "norm": "chinemerveille",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Close-Up China (1080p)",
+      "norm": "closeupchina",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "CNN",
+      "norm": "cnn",
+      "group": "其他",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "CreaTV Channel 15 (720p)",
+      "norm": "creatvchannel15",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "DAAI TV",
+      "norm": "daaitv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Discovering China (1080p)",
+      "norm": "discoveringchina",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Dongguan Comprehensive News Channel",
+      "norm": "dongguancomprehensivenewschannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Fujian Children's Channel",
+      "norm": "fujianchildrenschannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Fujian Straits TV",
+      "norm": "fujianstraitstv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "God Stands Kids Club TV Chinese",
+      "norm": "godstandskidsclubtvchinese",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "God Stands TV Chinese",
+      "norm": "godstandstvchinese",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Guizhou TV (2160p)",
+      "norm": "guizhoutv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Hebei TV (540p)",
+      "norm": "hebeitv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Hunan Economy Channel",
+      "norm": "hunaneconomychannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Hunan Entertainment Channel",
+      "norm": "hunanentertainmentchannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Jilin City Channel",
+      "norm": "jilincitychannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Jilin Lifestyle Channel",
+      "norm": "jilinlifestylechannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Jilin Movie Channel",
+      "norm": "jilinmoviechannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Jilin Rural Channel",
+      "norm": "jilinruralchannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Jingmen Comprehensive News Channel",
+      "norm": "jingmencomprehensivenewschannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Lanzhou Comprehensive News Channel",
+      "norm": "lanzhoucomprehensivenewschannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Lanzhou Culture & Tourism Channel",
+      "norm": "lanzhouculture&tourismchannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Lotus TV (720p)",
+      "norm": "lotustv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Nei Monggol TV (960p)",
+      "norm": "neimonggoltv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "NTD TV (1080p)",
+      "norm": "ntdtv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "NTD TV Asia-Pacific",
+      "norm": "ntdtvasiapacific",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "NTD TV Canada",
+      "norm": "ntdtvcanada",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "NTD TV Canada West",
+      "norm": "ntdtvcanadawest",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "NTD TV China",
+      "norm": "ntdtvchina",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "NTD TV West (720p)",
+      "norm": "ntdtvwest",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Peace TV Chinese (1080p)",
+      "norm": "peacetvchinese",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "QTV-2",
+      "norm": "qtv2",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "QTV-5",
+      "norm": "qtv5",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Siping TV",
+      "norm": "sipingtv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Taiwan Indigenous TV (720p)",
+      "norm": "taiwanindigenoustv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Tennis Channel",
+      "norm": "tennischannel",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "Tonghua TV (1080p)",
+      "norm": "tonghuatv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "TVBdrama",
+      "norm": "tvbdrama",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "TVBJ2",
+      "norm": "tvbj2",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "TV BRICS Chinese (1080p)",
+      "norm": "tvbricschinese",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "TVBS-Asia (1080p)",
+      "norm": "tvbsasia",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "TVBS亚洲",
+      "norm": "tvbs亚洲",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "TVBS新闻台",
+      "norm": "tvbs新闻台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "TVBS欢乐",
+      "norm": "tvbs欢乐",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "TVB星河",
+      "norm": "tvb星河",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "TVB经典台",
+      "norm": "tvb经典台",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "TVB翡翠台",
+      "norm": "tvb翡翠台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "VoA TV China (1080p)",
+      "norm": "voatvchina",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "WXTV (480p)",
+      "norm": "wxtv",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Xiamen Star TV China",
+      "norm": "xiamenstartvchina",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Xizang TV Chinese",
+      "norm": "xizangtvchinese",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "Xizang TV Tibetan",
+      "norm": "xizangtvtibetan",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "三立新闻台",
+      "norm": "三立新闻台",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "东森洋片台",
+      "norm": "东森洋片台",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "东森电影台",
+      "norm": "东森电影台",
+      "group": "港澳台",
+      "urls": 3,
+      "hosts": 3,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "东森综合",
+      "norm": "东森综合",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "东森财经新闻台",
+      "norm": "东森财经新闻台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "中华小当家",
+      "norm": "中华小当家",
+      "group": "其他",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "中天亚洲台",
+      "norm": "中天亚洲台",
+      "group": "港澳台",
+      "urls": 1,
+      "hosts": 1,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "中天综合台",
+      "norm": "中天综合台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "中央新影-发现之旅",
+      "norm": "中央新影发现之旅",
+      "group": "卫视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "中央新影-老故事",
+      "norm": "中央新影老故事",
+      "group": "卫视",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "中视经典",
+      "norm": "中视经典",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "中视菁采台",
+      "norm": "中视菁采台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "凤凰中文",
+      "norm": "凤凰中文",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "凤凰资讯",
+      "norm": "凤凰资讯",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "华视新闻",
+      "norm": "华视新闻",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "台视",
+      "norm": "台视",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "民视",
+      "norm": "民视",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "民视新闻台",
+      "norm": "民视新闻台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "民视第一台",
+      "norm": "民视第一台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "纬来体育",
+      "norm": "纬来体育",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "纬来体育台",
+      "norm": "纬来体育台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "纬来电影台",
+      "norm": "纬来电影台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "翡翠台",
+      "norm": "翡翠台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 0
+    },
+    {
+      "channel": "靖天综合台",
+      "norm": "靖天综合台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "龙华偶像",
+      "norm": "龙华偶像",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "龙华戏剧",
+      "norm": "龙华戏剧",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "龍華日韓台",
+      "norm": "龙华日韓台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    },
+    {
+      "channel": "龍華電影台",
+      "norm": "龙华电影台",
+      "group": "港澳台",
+      "urls": 2,
+      "hosts": 2,
+      "alive": 1,
+      "frames": 1
+    }
+  ]
+}

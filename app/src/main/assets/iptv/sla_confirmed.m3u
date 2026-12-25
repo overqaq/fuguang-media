@@ -1,0 +1,102 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-1
+http://122.136.195.178:8085/hls/1/index.m3u8
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-14
+http://122.136.195.178:8085/hls/14/index.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-15
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
+
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-2
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",浙江卫视
+https://ali-vl.cztv.com/channels/lantian/channel001/360p.m3u8
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-9
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-9
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd
+#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-5
+http://107.150.60.122/live/cctv5hd.m3u8
+#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-5
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-4
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-17
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-13
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-11
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-12
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-10
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-10
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-16
+http://173.208.212.130:8181/720p/cctv16.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-4
+http://107.150.60.122/live/cctv4md.m3u8
+#EXTINF:-1 tvg-id="cctv5+" tvg-name="CCTV-5+" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-5+
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8
+#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-3
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-15
+http://107.150.60.122/live/cctv15hd.m3u8
+#EXTINF:-1 tvg-id="sdws" tvg-name="山东卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",山东卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8
+#EXTINF:-1 tvg-id="dfws" tvg-name="东方卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",东方卫视
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-6
+http://104.152.209.49:8181/720p/cctv6.m3u8
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-8
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
+# 38.75.136.137 的 cctv8hd 从 12-24 起持续 no_audio（可达但没声音），只可达产线不会退种子，
+# 人工退掉腾名额（雷820）；同主机 cctv8k 台标对不上 CCTV-8，不能拿来顶。
+
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",湖南卫视
+http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",湖南卫视
+https://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+#EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",安徽卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",深圳卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",江苏卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",江苏卫视
+http://173.208.212.130:8181/1080p/jswshd.m3u8
+#EXTINF:-1 tvg-id="cctv-8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-8
+http://107.150.60.122/live/cctv8hd.m3u8
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-2
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-15
+http://104.152.209.49:8181/720p/cctv15.m3u8
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-13
+http://104.152.209.49:8181/720p/cctv13.m3u8
+
+
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-17
+http://198.204.228.26/live/cctv17hd.m3u8
+
+
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-17
+http://122.136.195.178:8085/hls/17/index.m3u8
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-8
+http://104.152.209.49:8181/720p/cctv8.m3u8
+
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-8
+http://192.151.150.154/live/cctv8k.m3u8
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-6
+http://122.136.195.178:8085/hls/6/index.m3u8
+
+# ---- 12-25 源线专岗补源（hc:t38）：三道闸全过（可达 + verify_live_content 台标 confirmed + 音频 aac）----
+# 122.136.195.178:8085 是 hls/<台号>/index 编号族（hls/1、6、12、14、17 早就在用），
+# 按雷731 猜出的 hls/8、hls/15、hls/2 三条本轮 OCR 台标 CCTV8/CCTV15/CCTV2 全对上了。
+# 写在文件末尾是故意的：merge_confirmed_seed 按种子顺序逐条插到频道块最前，
+# 越靠后的条目最终排名越前，cap=5 砍的是尾巴——靠前的种子反而会被自己后面的种子挤掉（雷822）。
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-8
+http://122.136.195.178:8085/hls/8/index.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-15
+http://122.136.195.178:8085/hls/15/index.m3u8
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-2
+http://122.136.195.178:8085/hls/2/index.m3u8

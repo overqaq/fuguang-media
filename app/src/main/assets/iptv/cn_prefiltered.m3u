@@ -1,0 +1,233 @@
+#EXTM3U
+# generated_at=2026-12-23T23:06:59Z channels=27
+# dedupe_gate: extinf=724 -> channels=336 merges=388 dropped_urls=7 (tools/sources/dedupe_gate.py)
+# scope_pool: kept 123 lines for whitelist (tools/sources/scope_pool.py)
+# scope_pool: kept 129 lines for whitelist (tools/sources/scope_pool.py)
+#EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视" x-source="baseline+taizi-live+taizi-tivplay" x-rank="1",CCTV-1
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视" x-source="baseline" x-rank="2",CCTV-1
+http://122.136.195.178:8085/hls/1/index.m3u8
+#EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-1
+http://173.208.234.146/live/cctv1.m3u8
+#EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视" x-source="ccsh-lite+ccsh-live+manual" x-rank="4",CCTV-1
+http://107.150.60.122/live/cctv1hd.m3u8
+#EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视" x-source="alantang-ipv4+baseline" x-rank="5",CCTV-1
+http://14.145.187.183:4022/rtp/239.77.0.86:5146
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-6
+http://122.136.195.178:8085/hls/6/index.m3u8
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视" x-source="baseline+taizi-live+taizi-tivplay" x-rank="2",CCTV-6
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-6
+http://173.208.234.146/live/cctv6.m3u8
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-6
+http://107.150.60.122/live/cctv6hd.m3u8
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="5",CCTV-6
+http://104.152.209.49:8181/720p/cctv6.m3u8
+#EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视" x-source="sla_confirmed" x-rank="3",CCTV-11
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-11
+http://192.151.150.154/live/cctv11hd.m3u8
+#EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="5",CCTV-11
+http://173.208.234.146/live/cctv11.m3u8
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视" x-source="baseline" x-rank="1",CCTV-14
+http://122.136.195.178:8085/hls/14/index.m3u8
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视" x-source="baseline+ccsh-lite+ccsh-live" x-rank="2",CCTV-14
+http://107.150.60.122/live/cctv14hd.m3u8
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-14
+http://104.152.209.49:8181/720p/cctv14.m3u8
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视" x-source="guovin" x-rank="4",CCTV-14
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv14hd
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视" x-source="aptv-main" x-rank="5",CCTV-14
+http://101.35.240.114:88/live.php?id=CCTV14
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视" x-source="baseline" x-rank="2",CCTV-16
+http://47.97.252.137:8088/daili/cctv16hd.m3u8?line=1
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视" x-source="chinaiptv-all+chinaiptv-guonei" x-rank="3",CCTV-16
+http://39.134.24.162/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226921/index.m3u8
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-16
+http://107.150.60.122/live/cctv164k.m3u8
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="5",CCTV-16
+http://173.208.212.130:8181/1080p/cctv16.m3u8
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-17
+http://122.136.195.178:8085/hls/17/index.m3u8
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-17
+http://198.204.228.26/live/cctv17hd.m3u8
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-17
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="baseline" x-rank="2",CCTV-17
+http://173.208.212.130:8181/1080p/cctv17hd.m3u8
+#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视" x-source="sla_confirmed" x-rank="2",CCTV-5
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-5
+http://221.226.51.220:50081/newlive/live/hls/6/live.m3u8
+#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视" x-source="baseline+ccsh-lite+ccsh-live" x-rank="4",CCTV-5
+http://173.208.234.146/live/cctv5.m3u8
+#EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视" x-source="baseline" x-rank="5",CCTV-5
+http://107.150.60.122/live/cctv5md.m3u8
+#EXTINF:-1 tvg-id="cctv5+" tvg-name="CCTV-5+" group-title="央视" x-source="baseline+taizi-live" x-rank="1",CCTV-5+
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8
+#EXTINF:-1 tvg-id="cctv5+" tvg-name="CCTV-5+" group-title="央视" x-source="aptv-sdyd+baseline" x-rank="2",CCTV-5+
+http://ucdn-zte.sd.chinamobile.com:8089/shandong_cabletv.live.zte.com////CHANNEL00000316/index.m3u8
+#EXTINF:-1 tvg-id="cctv5+" tvg-name="CCTV-5+" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-5+
+http://173.208.234.146/live/cctv5p.m3u8
+#EXTINF:-1 tvg-id="cctv5+" tvg-name="CCTV-5+" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-5+
+http://107.150.60.122/live/cctv5p.m3u8
+#EXTINF:-1 tvg-id="cctv5+" tvg-name="CCTV-5+" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="5",CCTV-5+
+http://104.152.209.49:8181/720p/cctv5p.m3u8
+#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视" x-source="baseline+taizi-live+taizi-tivplay" x-rank="1",CCTV-7
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="2",CCTV-7
+http://173.208.234.146/live/cctv7.m3u8
+#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视" x-source="guovin" x-rank="3",CCTV-7
+http://107.150.60.122/live/cctv7hd.m3u8
+#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视" x-source="alantang-ipv4+baseline" x-rank="4",CCTV-7
+http://14.145.187.183:4022/rtp/239.77.0.138:5146
+#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视" x-source="aptv-main" x-rank="5",CCTV-7
+http://101.35.240.114:88/live.php?id=CCTV7
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-8
+http://122.136.195.178:8085/hls/8/index.m3u8
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-8
+http://192.151.150.154/live/cctv8k.m3u8
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-8
+http://104.152.209.49:8181/720p/cctv8.m3u8
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-8
+http://107.150.60.122/live/cctv8hd.m3u8
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视" x-source="sla_confirmed" x-rank="3",CCTV-8
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-10
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-10
+http://192.151.150.154/live/cctv10hd.m3u8
+#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-10
+http://173.208.234.146/live/cctv10.m3u8
+#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="5",CCTV-10
+http://107.150.60.122/live/cctv10hd.m3u8
+#EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-12
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视" x-source="baseline" x-rank="3",CCTV-12
+http://122.136.195.178:8085/hls/12/index.m3u8
+#EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-12
+http://173.208.234.146/live/cctv12.m3u8
+#EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="5",CCTV-12
+http://107.150.60.122/live/cctv12hd.m3u8
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-13
+http://104.152.209.49:8181/720p/cctv13.m3u8
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-13
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视" x-source="vbskycn" x-rank="2",CCTV-13
+https://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-13
+http://107.150.60.122/live/cctv13hd.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-15
+http://122.136.195.178:8085/hls/15/index.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-15
+http://104.152.209.49:8181/720p/cctv15.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="baseline+taizi-live+taizi-tivplay" x-rank="3",CCTV-15
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-15
+http://107.150.60.122/live/cctv15hd.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="guovin" x-rank="5",CCTV-15
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv15hd
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-2
+http://122.136.195.178:8085/hls/2/index.m3u8
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="aptv-main+ccsh-live+taizi-live+wangjiayu" x-rank="3",CCTV-2
+https://p2.bdstatic.com/rtmp.liveshow.lss-user.baidubce.com/live/stream_bduid_6488563992_8982723413/merged_1707497046297_88536_25144_41936.m3u8
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="baseline+taizi-live+taizi-tivplay" x-rank="4",CCTV-2
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视" x-source="sla_confirmed" x-rank="2",CCTV-3
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-3
+http://192.151.150.154/live/cctv3hd.m3u8
+#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="4",CCTV-3
+http://173.208.234.146/live/cctv3.m3u8
+#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视" x-source="guovin" x-rank="5",CCTV-3
+http://107.150.60.122/live/cctv3hd.m3u8
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-9
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视" x-source="sla_confirmed" x-rank="2",CCTV-9
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="3",CCTV-9
+http://173.208.234.146/live/cctv9.m3u8
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视" x-source="guovin" x-rank="4",CCTV-9
+http://192.151.150.154/live/cctv9hd.m3u8
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视" x-source="guovin" x-rank="5",CCTV-9
+http://107.150.60.122/live/cctv9hd.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="sla_confirmed" x-rank="0",CCTV-4
+http://107.150.60.122/live/cctv4md.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-4
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="ccsh-lite+ccsh-live" x-rank="2",CCTV-4
+http://173.208.234.146/live/cctv4.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="aptv-sdyd+baseline" x-rank="3",CCTV-4
+http://39.134.144.6:8089/PLTV/88888888/224/3221226318/index.m3u8
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",东方卫视
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" group-title="卫视" x-source="ccsh-lite+ccsh-live" x-rank="2",东方卫视
+http://107.150.60.122/live/dfws4k.m3u8
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" group-title="卫视" x-source="baseline+ccsh-lite+ccsh-live" x-rank="3",东方卫视
+http://173.208.212.130:8181/1080p/dfwshd.m3u8
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" group-title="卫视" x-source="aptv-main" x-rank="4",东方卫视
+http://101.35.240.114:88/live.php?id=东方卫视
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" group-title="卫视" x-source="ccsh-lite+ccsh-live" x-rank="1",北京卫视
+http://173.208.212.130:8181/720p/bjws.m3u8
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" group-title="卫视" x-source="ccsh-lite+ccsh-live" x-rank="2",北京卫视
+http://107.150.60.122/live/bjwshd.m3u8
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" group-title="卫视" x-source="guovin" x-rank="3",北京卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=bjwshd
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" group-title="卫视" x-source="aptv-main" x-rank="4",北京卫视
+http://101.35.240.114:88/live.php?id=北京卫视
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" group-title="卫视" x-source="baseline+ccsh-lite+ccsh-live" x-rank="1",广东卫视
+http://173.208.212.130:8181/1080p/gdws4k.m3u8
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" group-title="卫视" x-source="guovin" x-rank="2",广东卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" group-title="卫视" x-source="baseline+ccsh-lite+ccsh-live" x-rank="3",广东卫视
+http://107.150.60.122/live/gdwshd.m3u8
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" group-title="卫视" x-source="aptv-main" x-rank="4",广东卫视
+http://101.35.240.114:88/live.php?id=广东卫视
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",浙江卫视
+https://ali-vl.cztv.com/channels/lantian/channel001/360p.m3u8
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" group-title="卫视" x-source="ccsh-lite+ccsh-live" x-rank="2",浙江卫视
+http://173.208.212.130:8181/720p/zjws.m3u8
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" group-title="卫视" x-source="ccsh-lite+ccsh-live" x-rank="3",浙江卫视
+http://107.150.60.122/live/zjws4k.m3u8
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" group-title="卫视" x-source="aptv-main" x-rank="4",浙江卫视
+http://101.35.240.114:88/live.php?id=浙江卫视
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" group-title="卫视" x-source="sla_confirmed" x-rank="0",深圳卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" group-title="卫视" x-source="baseline+ccsh-lite+ccsh-live" x-rank="1",深圳卫视
+http://173.208.212.130:8181/1080p/szwshd.m3u8
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" group-title="卫视" x-source="guovin" x-rank="2",深圳卫视
+http://107.150.60.122/live/szwshd.m3u8
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" group-title="卫视" x-source="aptv-main" x-rank="3",深圳卫视
+http://101.35.240.114:88/live.php?id=深圳卫视
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" group-title="卫视" x-source="sla_confirmed" x-rank="0",湖南卫视
+http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" group-title="卫视" x-source="ccsh-lite+ccsh-live" x-rank="1",湖南卫视
+http://107.150.60.122/live/hnwshd.m3u8
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" group-title="卫视" x-source="guovin" x-rank="2",湖南卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" group-title="卫视" x-source="aptv-main" x-rank="3",湖南卫视
+http://101.35.240.114:88/live.php?id=湖南卫视
+#EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" group-title="卫视" x-source="sla_confirmed" x-rank="0",安徽卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8
+#EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" group-title="卫视" x-source="ccsh-lite+ccsh-live" x-rank="1",安徽卫视
+http://107.150.60.122/live/ahwshd.m3u8
+#EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" group-title="卫视" x-source="guovin" x-rank="2",安徽卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ahwshd
+#EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" group-title="卫视" x-source="aptv-main" x-rank="3",安徽卫视
+http://101.35.240.114:88/live.php?id=安徽卫视
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",山东卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" group-title="卫视" x-source="guovin" x-rank="3",山东卫视
+http://107.150.60.122/live/sdwshd.m3u8
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" group-title="卫视" x-source="guovin" x-rank="4",山东卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sdwshd
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" group-title="卫视" x-source="aptv-main" x-rank="5",山东卫视
+http://101.35.240.114:88/live.php?id=山东卫视
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" group-title="卫视" x-source="sla_confirmed" x-rank="0",江苏卫视
+http://173.208.212.130:8181/1080p/jswshd.m3u8
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" group-title="卫视" x-source="sla_confirmed" x-rank="0",江苏卫视
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" group-title="卫视" x-source="baseline" x-rank="1",江苏卫视
+http://120.40.39.246:352/newlive/live/hls/31/live.m3u8
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" group-title="卫视" x-source="guovin" x-rank="2",江苏卫视
+http://107.150.60.122/live/jswshd.m3u8

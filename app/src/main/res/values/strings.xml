@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">浮光</string>
+    <string name="brand_mark">浮</string>
+
+    <string name="loading_title">正在接入直播信号</string>
+    <string name="switching_channel">正在切换频道…</string>
+    <string name="switching_channel_to">%1$s</string>
+    <string name="loading_subtitle">为你自动选择最快的线路</string>
+    <string name="loading_channels">正在加载频道</string>
+    <string name="scan_progress">%1$d / %2$d</string>
+    <string name="switch_note">换了个源，能看了</string>
+
+    <string name="tab_live">直播</string>
+    <string name="subtitle_live">正在播放</string>
+    <string name="tab_movie">电影</string>
+    <string name="tab_series">剧集</string>
+    <string name="tab_anime">动漫</string>
+    <string name="tab_short_drama">短剧</string>
+    <string name="tab_jav">JAV</string>
+    <string name="tab_music">音乐</string>
+    <string name="tab_manga">漫画</string>
+    <string name="tab_profile">我的</string>
+
+    <!-- manga_：漫画板块文案（手机 + 平板，TV 不做）。 -->
+    <string name="placeholder_manga">漫画源正在接入</string>
+    <string name="manga_search_title">搜索漫画</string>
+
+    <!-- music_：音乐板块文案（首版界面，后续按主人看图意见改）。 -->
+    <string name="placeholder_music">音乐源正在接入，先去听听榜单吧</string>
+    <string name="music_search">搜索歌曲</string>
+    <string name="music_sources">音乐源</string>
+    <string name="music_charts">榜单</string>
+    <string name="music_favorites">收藏</string>
+    <string name="music_history">最近播放</string>
+    <string name="music_queue">播放队列</string>
+    <string name="music_lyric_on">歌词</string>
+    <string name="music_no_lyric">这首没词</string>
+    <string name="music_play">播放</string>
+    <string name="music_pause">暂停</string>
+    <string name="music_close">关闭播放</string>
+    <string name="music_next">下一首</string>
+    <string name="music_previous">上一首</string>
+    <string name="music_quality">音质</string>
+    <string name="music_mode">播放模式</string>
+    <string name="music_favorite_add">收藏</string>
+    <string name="music_favorite_remove">取消收藏</string>
+    <string name="music_add_source">添加音乐源</string>
+    <string name="music_source_name">源名称</string>
+    <string name="music_source_base">接口地址</string>
+    <string name="music_source_save">保存</string>
+    <string name="music_source_cancel">取消</string>
+    <string name="music_source_delete">删除</string>
+    <string name="music_source_unavailable">暂不可用</string>
+    <string name="music_empty_tracks">没听到内容，换个源或重试</string>
+    <string name="music_partial">部分源没返回结果</string>
+
+    <string name="search_channels">搜索频道</string>
+    <string name="back">返回</string>
+    <string name="clear_search">清除</string>
+    <string name="search_hint">搜索频道名或分组</string>
+    <string name="search_idle_title">搜索频道</string>
+    <string name="search_idle_subtitle">输入频道名或分组，快速找到想看的台</string>
+    <string name="search_no_result">没有找到「%1$s」</string>
+    <string name="search_result_count">找到 %1$d 个频道</string>
+
+    <string name="category_all">全部</string>
+    <string name="category_favorites">收藏</string>
+    <string name="category_cctv">央视</string>
+    <string name="category_satellite">卫视</string>
+    <string name="category_local">地方</string>
+    <string name="category_hk_tw">港台</string>
+    <string name="category_movie">影视</string>
+    <string name="category_sports">体育</string>
+    <string name="category_other">更多</string>
+
+    <string name="section_channels">频道</string>
+    <string name="channel_count">%1$d 台</string>
+    <string name="latency_ms">%1$d ms</string>
+    <string name="latency_pending">待测</string>
+    <string name="source_count">%1$d 条线路</string>
+    <string name="player_meta_line">%1$s · 线路 %2$d/%3$d</string>
+    <string name="compact_meta">%1$s · %2$d 条线路</string>
+    <string name="compact_meta_latency">%1$s · %2$d ms</string>
+    <string name="expand_player">展开</string>
+    <string name="player_play">播放</string>
+    <string name="player_pause">暂停</string>
+    <string name="fullscreen_enter">全屏</string>
+    <string name="fullscreen_exit">退出全屏</string>
+
+    <string name="live_now">直播中</string>
+    <string name="connecting">正在连接</string>
+    <string name="play_failed">播放失败</string>
+    <string name="playing">播放中</string>
+    <string name="play_channel">播放频道</string>
+    <string name="unavailable">暂不可用</string>
+    <string name="untested">未测速</string>
+    <string name="live_available">可用</string>
+
+    <string name="details_action">详情</string>
+    <string name="playback_details">播放详情</string>
+    <string name="detail_channel">频道</string>
+    <string name="detail_source">当前线路</string>
+    <string name="detail_source_value">线路 %1$d / %2$d</string>
+    <string name="detail_latency">延迟</string>
+    <string name="detail_address">线路地址</string>
+    <string name="detail_group">分组</string>
+    <string name="detail_ranking">线路排序</string>
+    <string name="detail_epg">节目单</string>
+    <string name="detail_epg_ready">节目单已就绪</string>
+    <string name="detail_epg_unavailable">节目单暂不可用</string>
+    <string name="detail_epg_loading">节目单加载中</string>
+    <string name="detail_scan">线路检测</string>
+    <string name="close">关闭</string>
+
+    <string name="coming_soon">敬请期待</string>
+    <string name="placeholder_movie">电影片库正在接入，先去看看直播吧</string>
+    <string name="placeholder_series">剧集内容正在整理，先去看看直播吧</string>
+    <string name="placeholder_anime">动漫内容正在整理，先去看看直播吧</string>
+    <string name="placeholder_short_drama">短剧源正在拉取，稍等一下再进来</string>
+    <string name="placeholder_jav">该分类正在筹备，先去看看直播吧</string>
+    <string name="placeholder_profile">个人中心正在建设，先去看看直播吧</string>
+    <string name="go_live">去看直播</string>
+
+    <string name="vod_sources_title">影视源池</string>
+    <string name="vod_sources_subtitle">管理影视采集线路开关与可用状态</string>
+    <string name="vod_pool_summary">候选 %1$d 条 · 熔断 %2$d · 可起播 %3$d 源</string>
+    <string name="vod_pool_probing">正在探测采集站…</string>
+    <string name="vod_pool_error">订阅加载失败</string>
+    <string name="vod_source_enabled">启用</string>
+    <string name="vod_source_disabled">停用</string>
+    <string name="vod_available">可用</string>
+    <string name="vod_unavailable">暂不可用</string>
+    <string name="vod_latency">延迟 %1$d ms</string>
+    <string name="vod_latency_pending">还没测</string>
+    <string name="vod_health">健康度 %1$s</string>
+    <string name="vod_probe_count">探针 %1$d/%2$d</string>
+    <string name="vod_start_count">起播 %1$d/%2$d</string>
+    <string name="vod_trip_breaker">模拟熔断</string>
+    <string name="vod_sources_entry">片源状态</string>
+
+    <string name="vod_movie_title">电影</string>
+    <string name="vod_tv_title">剧集</string>
+    <string name="vod_anime_title">动漫</string>
+    <string name="vod_short_title">短剧</string>
+    <string name="vod_home_subtitle">想看什么，挑一部</string>
+    <string name="vod_browse_entry">筛选</string>
+    <string name="vod_search_title">搜索影视</string>
+    <string name="vod_search_action">搜索</string>
+    <string name="vod_search_hint">搜索片名</string>
+    <string name="vod_section_count">%1$d 部</string>
+    <string name="vod_section_unavailable">本组内容暂时拉取失败</string>
+    <string name="vod_retry">重试</string>
+    <string name="vod_home_empty_title">暂时没有内容</string>
+    <string name="vod_home_empty_body">都没响应，过会儿再试</string>
+
+    <string name="vod_browse_title_movie">电影筛选</string>
+    <string name="vod_browse_title_tv">剧集筛选</string>
+    <string name="vod_browse_title_anime">动漫筛选</string>
+    <string name="vod_browse_title_short">短剧筛选</string>
+    <string name="vod_browse_count">共 %1$d 部</string>
+    <string name="vod_browse_end">已经到底了</string>
+    <string name="vod_browse_empty_title">没有符合条件的内容</string>
+    <string name="vod_browse_empty_body">试试放宽年份、地区或类型</string>
+    <string name="vod_clear_filters">清除筛选</string>
+    <string name="vod_browse_error_title">加载失败</string>
+    <string name="vod_browse_error_body">都没响应，过会儿再试</string>
+
+    <string name="vod_search_partial">%1$d 个源暂不可用，结果可能不完整</string>
+    <string name="vod_source_badge">%1$d 源</string>
+    <string name="vod_search_empty_title">没有找到「%1$s」</string>
+    <string name="vod_search_empty_body">换个片名再试，或稍后重试</string>
+    <string name="vod_search_idle_title">搜索影视</string>
+    <string name="vod_search_idle_body">想看什么，打几个字</string>
+    <string name="vod_search_recent">最近搜索</string>
+    <string name="vod_search_hot">热门搜索</string>
+    <string name="vod_search_clear">清空</string>
+
+    <string name="vod_play_action">播放</string>
+    <string name="vod_hero_play_hint">接着看</string>
+    <string name="vod_player_loading">正在从 %1$s 起播…</string>
+    <string name="vod_player_loading_source">最健康的源</string>
+    <string name="vod_player_error_title">起播失败</string>
+    <string name="vod_player_close">退出播放</string>
+
+    <string name="vod_detail_back">返回</string>
+    <string name="vod_detail_loading">正在获取详情…</string>
+    <string name="vod_detail_loading_source">%1$s</string>
+    <string name="vod_detail_error_body">详情暂时拉取不到，稍后重试</string>
+    <string name="vod_detail_play_episode">播放第 %1$d 集</string>
+    <string name="vod_detail_resume_episode">继续第 %1$d 集</string>
+    <string name="vod_detail_episodes">选集</string>
+    <string name="vod_detail_episode_count">共 %1$d 集</string>
+    <string name="vod_detail_episode_total">全 %1$d 集</string>
+    <string name="vod_detail_skipped">%1$d 个分集链接不可用，已跳过</string>
+    <string name="vod_detail_sources">可播线路</string>
+    <string name="vod_detail_source_current">当前线路</string>
+    <string name="vod_detail_no_source">暂无可播源</string>
+    <string name="vod_detail_no_source_body">这部暂时放不出来，稍后再试</string>
+    <string name="vod_detail_intro">简介</string>
+    <string name="vod_detail_expand">展开</string>
+    <string name="vod_detail_collapse">收起</string>
+    <string name="vod_detail_favorite_add">收藏</string>
+    <string name="vod_detail_favorite_on">已收藏</string>
+    <string name="vod_detail_rating">豆瓣 %1$s</string>
+    <string name="vod_detail_director">导演 %1$s</string>
+    <string name="vod_detail_actors">演员 %1$s</string>
+    <string name="vod_detail_partial">还有 %1$d 个源在找…</string>
+
+    <string name="vod_player_episodes">选集</string>
+    <string name="vod_player_episodes_close">收起选集</string>
+    <string name="vod_player_speed">倍速</string>
+    <string name="vod_auto_next_up_next">接下来播放</string>
+    <string name="vod_auto_next_in">%1$d 秒后</string>
+    <string name="vod_auto_next_now">立即播放</string>
+    <string name="vod_auto_next_cancel">取消</string>
+    <string name="vod_auto_next_switch">自动播下一集</string>
+    <string name="vod_player_switch_action">换源</string>
+    <string name="vod_player_switch_note">换了个源，能看了</string>
+    <string name="vod_player_all_fail_title">这条片子暂时播不了</string>
+    <string name="vod_player_all_fail_body">所有线路都没能起播，可以重试、换源或返回详情</string>
+
+    <string name="vod_profile_title">我的</string>
+    <string name="vod_profile_subtitle">看过的和收藏的，点一下接着看</string>
+    <string name="vod_profile_history">历史</string>
+    <string name="vod_profile_favorites">收藏</string>
+    <string name="vod_profile_history_empty">还没有观看记录</string>
+    <string name="vod_profile_history_empty_body">去电影或剧集里挑一部，看过的会自动记在这里</string>
+    <string name="vod_profile_favorites_empty">还没有收藏</string>
+    <string name="vod_profile_favorites_empty_body">在详情页点收藏，喜欢的片子会排在这里</string>
+    <string name="vod_profile_history_hint">按更新时间倒序</string>
+    <string name="vod_profile_move_up">上移收藏</string>
+    <string name="vod_profile_move_down">下移收藏</string>
+    <string name="vod_profile_remove">取消收藏</string>
+    <string name="vod_profile_favorite_order">第 %1$d 位</string>
+
+    <!-- 用户协议三件套 · 文案定稿 v2（docs/用户协议文案_20261207.md），逐字照抄，禁止改字 -->
+    <string name="agreement_dialog_title">用户协议告知</string>
+    <string name="agreement_dialog_body">本应用为影视聚合工具，展示内容由第三方采集站点提供，本应用不存储视频文件。为优化源选择，本应用默认上报所在地区、片源编号及播放延迟，不存储 IP，无需定位权限，可在设置中关闭。完整条款见设置页「用户协议」。同意即开始使用，不同意请退出。</string>
+    <string name="agreement_agree">同意并继续</string>
+    <string name="agreement_decline">不同意并退出</string>
+
+    <string name="agreement_title">浮光用户协议</string>
+    <string name="agreement_section_disclaimer">一、免责声明</string>
+    <string name="agreement_terms_1_1">1.1 本应用为影视聚合工具，自身不存储、不转码、不托管任何视频文件。应用内展示的影片内容均由第三方采集站点提供，本应用仅记录相关资源地址并提供跳转访问。</string>
+    <string name="agreement_terms_1_2">1.2 第三方采集站点的内容由其自行发布，本应用不进行内容审核，不对其合法性作出保证，亦不因其内容引发的版权争议承担责任。</string>
+    <string name="agreement_terms_1_3">1.3 第三方采集站点可能因下线、变更地址或访问限制等原因无法正常访问。本应用不保证服务全天候持续可用；个别影片暂时无法播放属于正常情况，不构成本应用的功能故障。</string>
+    <string name="agreement_terms_1_4">1.4 经本应用跳转至第三方采集站点后，该站点提供的服务、广告及其他展示内容均与本应用无关。</string>
+    <string name="agreement_terms_1_5">1.5 未成年人应在监护人指导下使用本应用。</string>
+    <string name="agreement_section_privacy">二、隐私说明</string>
+    <string name="agreement_terms_2_1">2.1 本应用不设账号体系，无需注册或登录，亦不申请通讯录、相册、定位等系统权限。</string>
+    <string name="agreement_terms_2_2">2.2 为向用户推荐播放速度较快的资源，本应用提供速度众包统计功能（默认开启，可随时关闭）。开启后，本应用仅上报以下 5 项信息：</string>
+    <string name="agreement_terms_2_2_1">1. 用户所在地区（仅省份粒度的粗粒度信息）；</string>
+    <string name="agreement_terms_2_2_2">2. 用户所属运营商（移动、电信、联通）；</string>
+    <string name="agreement_terms_2_2_3">3. 片源编号；</string>
+    <string name="agreement_terms_2_2_4">4. 该资源播放延迟（毫秒）；</string>
+    <string name="agreement_terms_2_2_5">5. 时间戳。</string>
+    <string name="agreement_terms_2_3">2.3 本应用仅收集改进速度排名所必需的最少信息，并承诺：</string>
+    <string name="agreement_terms_2_3_一">（一）不存储 IP 地址：服务器不记录用户 IP，访问日志处于关闭状态；</string>
+    <string name="agreement_terms_2_3_二">（二）不收集个人标识：上报信息中不含设备号或用户标识，无法据此定位到特定个人；</string>
+    <string name="agreement_terms_2_3_三">（三）不使用定位权限：地区信息为粗粒度的网络归属信息，不依赖设备定位功能；</string>
+    <string name="agreement_terms_2_3_四">（四）数据保留期为 30 天：上报数据保存 30 天，到期自动清除；</string>
+    <string name="agreement_terms_2_3_五">（五）不设账号体系：用户无需向本应用提供任何个人信息；</string>
+    <string name="agreement_terms_2_3_六">（六）可随时关闭：在设置页关闭「帮助改进速度排名」后，本应用不再上报上述信息。</string>
+    <string name="agreement_terms_2_4">2.4 上述数据仅用于统计各地区的资源播放速度排名，并将排名结果返回给同地区用户，用于优化资源推荐。</string>
+    <string name="agreement_section_source">三、源失效说明</string>
+    <string name="agreement_terms_3_1">3.1 第三方采集站点可能因服务终止、域名变更或访问限制等原因失效，属于聚合类应用的常见情况。</string>
+    <string name="agreement_terms_3_2">3.2 个别资源无法访问时，本应用将自动切换至其他可用资源，并向用户提示已切换至备用线路。</string>
+    <string name="agreement_terms_3_3">3.3 某部影片的全部资源均失效时，该影片暂时无法播放，本应用将明确提示当前所有源均不可用。用户可稍后重试、更换关键词搜索其他资源，或选择其他影片观看。该情况由第三方站点服务状态导致，通常可随上游服务恢复而自行恢复。</string>
+
+    <string name="settings_entry">设置</string>
+    <string name="settings_agreement_title">用户协议</string>
+    <string name="settings_agreement_subtitle">免责声明、隐私说明与源失效说明</string>
+    <string name="settings_crowd_title">帮助改进速度排名</string>
+    <string name="settings_crowd_subtitle">开启后，上报所在地区的粗粒度信息、片源编号及播放延迟，为同地区用户推荐更快的资源。关闭后不再上报任何信息。默认开启。</string>
+
+    <string name="settings_modules_title">你想看什么</string>
+    <string name="settings_privacy_title">协议与隐私</string>
+    <string name="settings_entry_title">打开就进</string>
+    <string name="settings_entry_follow">接着上次</string>
+    <string name="nav_keep">留在导航</string>
+    <string name="nav_hide">移出导航</string>
+    <string name="settings_details">详情</string>
+    <string name="settings_details_close">收起</string>
+</resources>

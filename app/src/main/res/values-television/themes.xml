@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S-A5 F1: television-qualifier overrides for the TV entry theme. The base definition
+     lives in res/values/themes.xml so the style always resolves; only the TV extras are
+     overridden here. -->
+<resources>
+    <style name="Theme.Fanqie.Tv" parent="Theme.Fanqie">
+        <item name="android:windowBackground">@color/fanqie_ink</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

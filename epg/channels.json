@@ -1,0 +1,32 @@
+{
+  "comment": "EPG 频道名单初版（主人可改）：27 台 = 央视 16 + 卫视 11。epg_channel_id 为 tv.cctv.com 官方 EPG 接口（api.cntv.cn getChannelProgram / getEpgInfoByChannelNew 通用代码）的 c= 参数。小台不凑数。注：接口无 CCTV-14 独立代码时用 cctvchild（少儿）、cctvjilu（纪录）；北京卫视代码为 btv1；cctv9 接口侧为 CCTV-News 空排期，纪录频道用 cctvjilu。",
+  "channels": [
+    {"epg_channel_id": "cctv1",     "name": "CCTV-1综合",       "cname": "cctv1",     "group": "央视"},
+    {"epg_channel_id": "cctv2",     "name": "CCTV-2财经",       "cname": "cctv2",     "group": "央视"},
+    {"epg_channel_id": "cctv3",     "name": "CCTV-3综艺",       "cname": "cctv3",     "group": "央视"},
+    {"epg_channel_id": "cctv4",     "name": "CCTV-4中文国际",   "cname": "cctv4",     "group": "央视"},
+    {"epg_channel_id": "cctv5",     "name": "CCTV-5体育",       "cname": "cctv5",     "group": "央视"},
+    {"epg_channel_id": "cctv5plus", "name": "CCTV-5+体育赛事",  "cname": "cctv5plus", "group": "央视"},
+    {"epg_channel_id": "cctv6",     "name": "CCTV-6电影",       "cname": "cctv6",     "group": "央视"},
+    {"epg_channel_id": "cctv7",     "name": "CCTV-7国防军事",   "cname": "cctv7",     "group": "央视"},
+    {"epg_channel_id": "cctv8",     "name": "CCTV-8电视剧",     "cname": "cctv8",     "group": "央视"},
+    {"epg_channel_id": "cctvjilu",  "name": "CCTV-9纪录",       "cname": "cctvjilu",  "group": "央视"},
+    {"epg_channel_id": "cctv10",    "name": "CCTV-10科教",      "cname": "cctv10",    "group": "央视"},
+    {"epg_channel_id": "cctv11",    "name": "CCTV-11戏曲",      "cname": "cctv11",    "group": "央视"},
+    {"epg_channel_id": "cctv12",    "name": "CCTV-12社会与法",  "cname": "cctv12",    "group": "央视"},
+    {"epg_channel_id": "cctv13",    "name": "CCTV-13新闻",      "cname": "cctv13",    "group": "央视"},
+    {"epg_channel_id": "cctvchild", "name": "CCTV-14少儿",      "cname": "cctvchild", "group": "央视"},
+    {"epg_channel_id": "cctv15",    "name": "CCTV-15音乐",      "cname": "cctv15",    "group": "央视"},
+    {"epg_channel_id": "anhui",     "name": "安徽卫视",  "cname": "anhui",     "group": "卫视"},
+    {"epg_channel_id": "dongfang",  "name": "东方卫视",  "cname": "dongfang",  "group": "卫视"},
+    {"epg_channel_id": "hunan",     "name": "湖南卫视",  "cname": "hunan",     "group": "卫视"},
+    {"epg_channel_id": "zhejiang",  "name": "浙江卫视",  "cname": "zhejiang",  "group": "卫视"},
+    {"epg_channel_id": "jiangsu",   "name": "江苏卫视",  "cname": "jiangsu",   "group": "卫视"},
+    {"epg_channel_id": "btv1",      "name": "北京卫视",  "cname": "btv1",      "group": "卫视"},
+    {"epg_channel_id": "shenzhen",  "name": "深圳卫视",  "cname": "shenzhen",  "group": "卫视"},
+    {"epg_channel_id": "guangdong", "name": "广东卫视",  "cname": "guangdong", "group": "卫视"},
+    {"epg_channel_id": "liaoning",  "name": "辽宁卫视",  "cname": "liaoning",  "group": "卫视"},
+    {"epg_channel_id": "sichuan",   "name": "四川卫视",  "cname": "sichuan",   "group": "卫视"},
+    {"epg_channel_id": "dongnan",   "name": "东南卫视",  "cname": "dongnan",   "group": "卫视"}
+  ]
+}

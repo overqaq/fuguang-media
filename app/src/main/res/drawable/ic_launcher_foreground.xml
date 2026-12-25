@@ -1,0 +1,65 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 光环背后的暖色辉光 -->
+    <path android:pathData="M54,45.18 m-29.4,0 a29.4,29.4 0 1 1 58.8,0 a29.4,29.4 0 1 1 -58.8,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="45.18"
+                android:gradientRadius="29.4">
+                <item android:offset="0" android:color="#22E6B08C" />
+                <item android:offset="1" android:color="#00E6B08C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 光环主体：开口朝下的弧 -->
+    <path
+        android:pathData="M35.52,54.42 A21,21 0 1 1 72.48,54.42"
+        android:fillColor="#00000000"
+        android:strokeColor="#E6B08C"
+        android:strokeWidth="5.46"
+        android:strokeLineCap="round" />
+
+    <!-- 悬浮光点 -->
+    <path
+        android:pathData="M54,30.9 m-3.15,0 a3.15,3.15 0 1 1 6.3,0 a3.15,3.15 0 1 1 -6.3,0 Z"
+        android:fillColor="#F6D9C6" />
+
+    <!-- 水平面 -->
+    <path
+        android:pathData="M28.8,62.82 L79.2,62.82"
+        android:fillColor="#00000000"
+        android:strokeColor="#3A4654"
+        android:strokeWidth="1.68"
+        android:strokeLineCap="round" />
+
+    <!-- 倒影：三段渐隐 -->
+    <path
+        android:pathData="M39.72,69.12 L68.28,69.12"
+        android:fillColor="#00000000"
+        android:strokeColor="#E6B08C"
+        android:strokeWidth="3.36"
+        android:strokeAlpha="0.55"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M44.76,74.58 L63.24,74.58"
+        android:fillColor="#00000000"
+        android:strokeColor="#E6B08C"
+        android:strokeWidth="2.52"
+        android:strokeAlpha="0.32"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M48.96,79.62 L59.04,79.62"
+        android:fillColor="#00000000"
+        android:strokeColor="#E6B08C"
+        android:strokeWidth="2.1"
+        android:strokeAlpha="0.16"
+        android:strokeLineCap="round" />
+</vector>

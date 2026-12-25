@@ -1,0 +1,217 @@
+package com.fanqie.media.ui.phone
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import com.fanqie.media.BuildConfig
+import com.fanqie.media.core.AppCacheStore
+import com.fanqie.media.ui.theme.FanqieColors
+import com.fanqie.media.ui.theme.Space
+import com.fanqie.media.update.AppUpdateInfo
+import com.fanqie.media.update.AppUpdateUiState
+
+@Composable
+fun AppUpdateDialog(
+    state: AppUpdateUiState,
+    onStartDownload: (AppUpdateInfo) -> Unit,
+    onSwitchRoute: () -> Unit = {},
+    onCancelDownload: () -> Unit,
+    onInstall: (android.content.Context) -> Unit,
+    onIgnore: (AppUpdateInfo) -> Unit,
+    onDismiss: () -> Unit,
+    onResumePermissionCheck: () -> Unit,
+) {
+    val context = LocalContext.current
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (state is AppUpdateUiState.ReadyToInstall) onResumePermissionCheck()
+    }
+
+    when (state) {
+        is AppUpdateUiState.Available -> {
+            val info = state.info
+            AlertDialog(
+                onDismissRequest = { if (!info.force) onDismiss() },
+                containerColor = FanqieColors.SurfaceContainer,
+                title = {
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+                        Text(text = "发现新版本 v${info.versionName}", style = MaterialTheme.typography.titleLarge, color = FanqieColors.OnSurface)
+                        val meta = buildList {
+                            add("当前 v${BuildConfig.VERSION_NAME}")
+                            if (info.sizeBytes > 0L) add(AppCacheStore.formatBytes(info.sizeBytes))
+                            add(info.source.label)
+                        }.joinToString(" · ")
+                        Text(text = meta, style = MaterialTheme.typography.labelMedium, color = FanqieColors.Primary)
+                    }
+                },
+                text = {
+                    Column(
+                        modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(Space.s),
+                    ) {
+                        Text(text = info.releaseNotes, style = MaterialTheme.typography.bodyMedium, color = FanqieColors.OnSurfaceVariant)
+                        if (info.force) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = FanqieColors.PrimaryContainer,
+                                border = BorderStroke(1.dp, FanqieColors.Primary),
+                            ) {
+                                Text(
+                                    text = "此版本包含重要修复，建议立即升级。",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = FanqieColors.Primary,
+                                    modifier = Modifier.padding(horizontal = Space.m, vertical = Space.s),
+                                )
+                            }
+                        }
+                    }
+                },
+                confirmButton = {
+                    Button(onClick = { onStartDownload(info) }, shape = RoundedCornerShape(50)) {
+                        Text("立即更新")
+                    }
+                },
+                dismissButton = if (info.force) null else ({
+                    Row(horizontalArrangement = Arrangement.spacedBy(Space.xs)) {
+                        TextButton(onClick = { onIgnore(info) }) {
+                            Text("忽略此版", color = FanqieColors.OnSurfaceVariant)
+                        }
+                        TextButton(onClick = onDismiss) {
+                            Text("稍后再说", color = FanqieColors.OnSurfaceVariant)
+                        }
+                    }
+                }),
+            )
+        }
+
+        is AppUpdateUiState.Downloading -> {
+            val pct = state.progress
+            AlertDialog(
+                onDismissRequest = {},
+                containerColor = FanqieColors.SurfaceContainer,
+                title = {
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.xxs)) {
+                        Text("正在下载 v${state.info.versionName}", color = FanqieColors.OnSurface)
+                        if (state.routeLabel.isNotBlank()) {
+                            Text(
+                                text = "当前线路：${state.routeLabel} (${state.routeIndex + 1}/${state.totalRoutes})",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = FanqieColors.Primary,
+                            )
+                        }
+                    }
+                },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.m)) {
+                        if (pct != null) {
+                            LinearProgressIndicator(
+                                progress = { pct },
+                                modifier = Modifier.fillMaxWidth().height(6.dp),
+                                color = FanqieColors.Primary,
+                                trackColor = FanqieColors.SurfaceHigh,
+                            )
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = "${AppCacheStore.formatBytes(state.downloadedBytes)} / ${AppCacheStore.formatBytes(state.totalBytes)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = FanqieColors.OnSurfaceVariant,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(
+                                    text = "${(pct * 100f).toInt()}%",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = FanqieColors.Primary,
+                                )
+                            }
+                        } else {
+                            LinearProgressIndicator(
+                                modifier = Modifier.fillMaxWidth().height(6.dp),
+                                color = FanqieColors.Primary,
+                                trackColor = FanqieColors.SurfaceHigh,
+                            )
+                            Text(
+                                text = "已下载 ${AppCacheStore.formatBytes(state.downloadedBytes)}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = FanqieColors.OnSurfaceVariant,
+                            )
+                        }
+                    }
+                },
+                confirmButton = {
+                    if (state.totalRoutes > 1) {
+                        TextButton(onClick = onSwitchRoute) {
+                            Text("切换加速线路", color = FanqieColors.Primary)
+                        }
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = onCancelDownload) {
+                        Text("取消下载", color = FanqieColors.OnSurfaceVariant)
+                    }
+                },
+            )
+        }
+
+        is AppUpdateUiState.ReadyToInstall -> {
+            AlertDialog(
+                onDismissRequest = { if (!state.info.force) onDismiss() },
+                containerColor = FanqieColors.SurfaceContainer,
+                title = { Text("新版本 v${state.info.versionName} 已就绪", color = FanqieColors.OnSurface) },
+                text = {
+                    Text(
+                        text = if (state.needsInstallPermission) {
+                            "安装包已下载并校验完成。首次覆盖安装需要在系统设置中开启「允许安装未知应用」，授权后返回再点立即安装即可。"
+                        } else {
+                            "安装包已下载并校验完成，点击立即安装即可覆盖升级，所有收藏与观看记录都会保留。"
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = FanqieColors.OnSurfaceVariant,
+                    )
+                },
+                confirmButton = {
+                    Button(onClick = { onInstall(context) }, shape = RoundedCornerShape(50)) {
+                        Text(if (state.needsInstallPermission) "去授权安装" else "立即安装")
+                    }
+                },
+                dismissButton = if (state.info.force) null else ({
+                    TextButton(onClick = onDismiss) {
+                        Text("稍后安装", color = FanqieColors.OnSurfaceVariant)
+                    }
+                }),
+            )
+        }
+
+        is AppUpdateUiState.Error -> {
+            val failedInfo = state.info ?: return
+            AlertDialog(
+                onDismissRequest = onDismiss,
+                containerColor = FanqieColors.SurfaceContainer,
+                title = { Text("更新下载失败", color = FanqieColors.OnSurface) },
+                text = { Text(state.message, style = MaterialTheme.typography.bodyMedium, color = FanqieColors.OnSurfaceVariant) },
+                confirmButton = {
+                    Button(onClick = { onStartDownload(failedInfo) }, shape = RoundedCornerShape(50)) {
+                        Text("重试下载")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = onDismiss) {
+                        Text("关闭", color = FanqieColors.OnSurfaceVariant)
+                    }
+                },
+            )
+        }
+
+        AppUpdateUiState.Idle,
+        AppUpdateUiState.Checking,
+        is AppUpdateUiState.UpToDate -> Unit
+    }
+}

@@ -1,0 +1,290 @@
+{
+  "min_client_version": "0.4.3",
+  "vod": {
+    "cache_hours": 6,
+    "home": {
+      "sections": [
+        {
+          "category": "movie",
+          "id": "latest-movie",
+          "n": 20,
+          "pg": 1,
+          "sort": "time",
+          "source": "src-modu",
+          "title": "最新电影"
+        },
+        {
+          "category": "movie",
+          "id": "hot-movie",
+          "n": 20,
+          "pg": 1,
+          "sort": "hits",
+          "source": "src-hongniu",
+          "title": "热门电影"
+        },
+        {
+          "category": "movie",
+          "id": "score-movie",
+          "n": 20,
+          "pg": 1,
+          "sort": "score",
+          "source": "src-wujin",
+          "title": "高分电影"
+        },
+        {
+          "category": "movie",
+          "id": "more-movie",
+          "n": 20,
+          "pg": 2,
+          "sort": "time",
+          "source": "src-hongniu",
+          "title": "更多电影"
+        },
+        {
+          "category": "tv",
+          "id": "latest-tv",
+          "n": 20,
+          "pg": 1,
+          "sort": "time",
+          "source": "src-modu",
+          "title": "最新剧集"
+        },
+        {
+          "category": "tv",
+          "id": "hot-tv",
+          "n": 20,
+          "pg": 1,
+          "sort": "hits",
+          "source": "src-hongniu",
+          "title": "热门剧集"
+        },
+        {
+          "category": "tv",
+          "id": "score-tv",
+          "n": 20,
+          "pg": 1,
+          "sort": "score",
+          "source": "src-wujin",
+          "title": "高分剧集"
+        },
+        {
+          "category": "tv",
+          "id": "more-tv",
+          "n": 20,
+          "pg": 2,
+          "sort": "time",
+          "source": "src-hongniu",
+          "title": "更多剧集"
+        },
+        {
+          "category": "anime",
+          "id": "latest-anime",
+          "n": 20,
+          "pg": 1,
+          "sort": "time",
+          "source": "src-jinying",
+          "title": "最新动漫"
+        },
+        {
+          "category": "anime",
+          "id": "hot-anime",
+          "n": 20,
+          "pg": 1,
+          "sort": "hits",
+          "source": "src-hongniu",
+          "title": "热门动漫"
+        },
+        {
+          "category": "anime",
+          "id": "score-anime",
+          "n": 20,
+          "pg": 1,
+          "sort": "score",
+          "source": "src-wujin",
+          "title": "高分动漫"
+        },
+        {
+          "category": "anime",
+          "id": "more-anime",
+          "n": 20,
+          "pg": 2,
+          "sort": "time",
+          "source": "src-baidu",
+          "title": "更多动漫"
+        },
+        {
+          "category": "shortdrama",
+          "id": "latest-short",
+          "n": 20,
+          "pg": 1,
+          "sort": "time",
+          "source": "src-modu",
+          "title": "最新短剧"
+        },
+        {
+          "category": "shortdrama",
+          "id": "hot-short",
+          "n": 20,
+          "pg": 1,
+          "sort": "hits",
+          "source": "src-jinying",
+          "title": "热门短剧"
+        },
+        {
+          "category": "shortdrama",
+          "id": "urban-short",
+          "n": 20,
+          "pg": 1,
+          "sort": "hits",
+          "source": "src-wujin",
+          "title": "都市短剧"
+        },
+        {
+          "category": "shortdrama",
+          "id": "score-short",
+          "n": 20,
+          "pg": 1,
+          "sort": "score",
+          "source": "src-hongniu",
+          "title": "高分短剧"
+        }
+      ]
+    },
+    "probe": {
+      "hit_probes": [
+        "狂飙",
+        "繁花",
+        "庆余年"
+      ]
+    },
+    "protocol": "maccms",
+    "search_fanout": "all_enabled",
+    "sources": [
+      {
+        "api_base": "https://www.mdzyapi.com/api.php/provide/vod/",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-modu",
+        "mirrors": [],
+        "name": "魔都资源",
+        "needs_referer": false,
+        "priority": 100,
+        "proxy_default": false,
+        "shortdrama_types": [
+          38
+        ],
+        "type_map": {
+          "anime": 1,
+          "movie": 10,
+          "shortdrama": 38,
+          "tv": 26
+        }
+      },
+      {
+        "api_base": "https://jinyingzy.com/api.php/provide/vod/",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-jinying",
+        "mirrors": [],
+        "name": "金鹰资源",
+        "needs_referer": false,
+        "priority": 95,
+        "proxy_default": false,
+        "shortdrama_types": [
+          41,
+          40,
+          43,
+          45,
+          46,
+          42,
+          44
+        ],
+        "type_map": {
+          "anime": 24,
+          "movie": 9,
+          "shortdrama": 41,
+          "tv": 3
+        }
+      },
+      {
+        "api_base": "https://www.hongniuzy2.com/api.php/provide/vod/",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-hongniu",
+        "mirrors": [],
+        "name": "红牛资源",
+        "needs_referer": false,
+        "priority": 90,
+        "proxy_default": false,
+        "shortdrama_types": [
+          44,
+          43,
+          46,
+          48,
+          49,
+          45,
+          47
+        ],
+        "type_map": {
+          "anime": 36,
+          "movie": 6,
+          "shortdrama": 44,
+          "tv": 12
+        }
+      },
+      {
+        "api_base": "https://api.wujinapi.com/api.php/provide/vod/",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-wujin",
+        "mirrors": [],
+        "name": "无尽资源",
+        "needs_referer": false,
+        "priority": 85,
+        "proxy_default": false,
+        "search": false,
+        "shortdrama_types": [
+          59,
+          54,
+          55,
+          58,
+          57,
+          56,
+          41
+        ],
+        "type_map": {
+          "anime": 30,
+          "movie": 7,
+          "shortdrama": 59,
+          "tv": 13
+        }
+      },
+      {
+        "api_base": "https://api.apibdzy.com/api.php/provide/vod/",
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-baidu",
+        "mirrors": [],
+        "name": "百度云资源",
+        "needs_referer": false,
+        "priority": 80,
+        "proxy_default": false,
+        "shortdrama_types": [
+          54
+        ],
+        "type_map": {
+          "anime": 29,
+          "movie": 11,
+          "shortdrama": 54,
+          "tv": 13
+        }
+      }
+    ]
+  },
+  "vod_version": 20270039
+}

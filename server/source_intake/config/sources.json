@@ -1,0 +1,897 @@
+{
+  "baseline": {
+    "id": "baseline",
+    "name": "现网内置清单",
+    "role": "baseline",
+    "path": "app/src/main/assets/iptv/cn_prefiltered.m3u",
+    "subscription": "app/src/main/assets/subscription.json",
+    "enabled": true
+  },
+  "manual_dir": "server/source_intake/manual",
+  "sources": [
+    {
+      "id": "vbskycn",
+      "name": "vbskycn/iptv",
+      "role": "primary",
+      "format": "m3u",
+      "url": "https://live.zbds.top/tv/iptv4.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"
+      ],
+      "min_bytes": 20000,
+      "stale_warn_days": 1,
+      "enabled": true,
+      "notes": [
+        "主源，每 6h 重建；国内实测可播率 66.7~68.3%",
+        "回落 raw.githubusercontent.com 同内容镜像（雷554：不碰匿名 API）",
+        "主源；live.zbds.top 主域 + raw 回落"
+      ],
+      "channel_kind": "guovin_mirror",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 290,
+        "net_new": 31,
+        "own_groups": 10,
+        "http": 200,
+        "bytes": 69020,
+        "upstream_updated": "2026-12-23 00:08:13",
+        "note": "沿用 2026-12-21/22 入池实测，本轮巡检会刷新"
+      }
+    },
+    {
+      "id": "guovin",
+      "name": "Guovin/iptv-api",
+      "role": "secondary",
+      "format": "tvbox",
+      "url": "https://guovin.github.io/iptv-api/ipv4.txt",
+      "fallbacks": [],
+      "min_bytes": 5000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "notes": [
+        "备源/补充池，不是活水：Pages 成品 Last-Modified 停在 2026-10-12（断更 >57 天）",
+        "tvbox #genre# 格式，与浮光解析器同构",
+        "Pages 成品，断更 >57 天，只当补充池"
+      ],
+      "channel_kind": "guovin_mirror",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 0,
+        "net_new": 0,
+        "own_groups": 0,
+        "http": 0,
+        "bytes": 0,
+        "upstream_updated": "",
+        "note": "沿用 2026-12-21/22 入池实测，本轮巡检会刷新"
+      }
+    },
+    {
+      "id": "iptvorg-cn",
+      "name": "iptv-org countries/cn",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "fallbacks": [],
+      "min_bytes": 8000,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "notes": [
+        "补充源（调研 §4 第 2 层补充线）：补国际/港台中文台，无央视/卫视分组",
+        "回落 = 上次快照：不跨口径回落仓库 streams 文件（endpoint 164 条 vs 仓库 streams 525 条含海外落地台，跨口径会让池子突变）",
+        "中国大陆台"
+      ],
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 0,
+        "net_new": 0,
+        "own_groups": 0,
+        "http": 0,
+        "bytes": 0,
+        "upstream_updated": "",
+        "note": "沿用 2026-12-21/22 入池实测，本轮巡检会刷新"
+      }
+    },
+    {
+      "id": "iptvorg-zho",
+      "name": "iptv-org languages/zho",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+      "fallbacks": [],
+      "min_bytes": 8000,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "notes": [
+        "补充源；chi/cmn/yue 都是 404，正确代码是 zho",
+        "回落 = 上次快照（同 cn：不跨口径回落仓库 streams 文件）",
+        "中文台（含港台新马）"
+      ],
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 0,
+        "net_new": 0,
+        "own_groups": 0,
+        "http": 0,
+        "bytes": 0,
+        "upstream_updated": "",
+        "note": "沿用 2026-12-21/22 入池实测，本轮巡检会刷新"
+      }
+    },
+    {
+      "id": "yang-gather",
+      "name": "YanG-1989/m3u Gather",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/YanG-1989/m3u@main/Gather.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u"
+      ],
+      "min_bytes": 8000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "notes": [
+        "2026-12-21 直播源现测补位：央视/卫视/咪咕为主，123 条全 IPv4 可路由 URL",
+        "主地址走 jsdelivr CDN，回落 raw.githubusercontent（两地址内容同源）",
+        "YanG-1989 Gather 总表"
+      ],
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 0,
+        "net_new": 0,
+        "own_groups": 0,
+        "http": 0,
+        "bytes": 0,
+        "upstream_updated": "",
+        "note": "沿用 2026-12-21/22 入池实测，本轮巡检会刷新"
+      }
+    },
+    {
+      "id": "burningc4",
+      "name": "BurningC4/Chinese-IPTV",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/BurningC4/Chinese-IPTV@master/TV-IPV4.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u"
+      ],
+      "min_bytes": 4000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "notes": [
+        "2026-12-21 直播源现测补位：58 条央视/卫视为主，量小但都是核心台",
+        "维护频率低（stale_warn_days=30），只作核心台补位不作活水",
+        "央视/卫视核心台"
+      ],
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 0,
+        "net_new": 0,
+        "own_groups": 0,
+        "http": 0,
+        "bytes": 0,
+        "upstream_updated": "",
+        "note": "沿用 2026-12-21/22 入池实测，本轮巡检会刷新"
+      }
+    },
+    {
+      "id": "fanmingming",
+      "name": "fanmingming/live ipv6",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u"
+      ],
+      "min_bytes": 8000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "notes": [
+        "2026-12-21 直播源现测补位：82 条，其中 27 条 IPv4 可路由（其余 IPv6 字面量，prefilter 会滤掉）",
+        "只取那批央视/卫视 IPv4 直连补位；live.fanmingming.com 域名在本网络不可达，故走 jsdelivr",
+        "IPv6 清单，取其中 IPv4 可路由部分"
+      ],
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 82,
+        "net_new": 13,
+        "own_groups": 4,
+        "http": 200,
+        "bytes": 25215,
+        "upstream_updated": "",
+        "note": "沿用 2026-12-21/22 入池实测，本轮巡检会刷新"
+      }
+    },
+    {
+      "id": "taizi-tivplay",
+      "name": "taizi123789/iptv-vod tivplay.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://raw.githubusercontent.com/taizi123789/iptv-vod/main/tivplay.m3u",
+      "fallbacks": [
+        "https://cdn.jsdelivr.net/gh/taizi123789/iptv-vod@main/tivplay.m3u"
+      ],
+      "min_bytes": 20000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 1062,
+        "net_new": 1022,
+        "own_groups": 21,
+        "http": 200,
+        "bytes": 179446,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "2026-12-22 t2p 报告建议入池（抽样可播率 65%，池内同口径基线 27.5%）",
+        "1000+ 条里一半是 vod 轮播域名，接进来靠 trim 的分组配额压掉"
+      ]
+    },
+    {
+      "id": "taizi-live",
+      "name": "taizi123789/iptv-vod live.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/taizi123789/iptv-vod@main/live.m3u",
+      "fallbacks": [
+        "https://fastly.jsdelivr.net/gh/taizi123789/iptv-vod@main/live.m3u",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/taizi123789/iptv-vod/main/live.m3u"
+      ],
+      "min_bytes": 8000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 0,
+        "net_new": 0,
+        "own_groups": 0,
+        "http": 0,
+        "bytes": 0,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "2026-12-22 t2p 报告建议入池（可播率 50%），价值在给现有台补备用线",
+        "回落 fastly.jsdelivr.net（jsdelivr 主域被限流时换边缘）"
+      ]
+    },
+    {
+      "id": "ccsh-live",
+      "name": "CCSH/IPTV live.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/CCSH/IPTV@main/live.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+        "https://gcore.jsdelivr.net/gh/CCSH/IPTV@main/live.m3u"
+      ],
+      "min_bytes": 50000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 5250,
+        "net_new": 4625,
+        "own_groups": 50,
+        "http": 200,
+        "bytes": 1496437,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "636★、2026-12-22 还在推；本轮净新增最大的单条渠道",
+        "带 assets/whitelist-blacklist，上游自己已经滤过一轮黑host"
+      ]
+    },
+    {
+      "id": "ccsh-lite",
+      "name": "CCSH/IPTV live_lite.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/CCSH/IPTV@main/live_lite.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/CCSH/IPTV/main/live_lite.m3u",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/main/live_lite.m3u"
+      ],
+      "min_bytes": 20000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 2734,
+        "net_new": 2470,
+        "own_groups": 12,
+        "http": 200,
+        "bytes": 735984,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "CCSH 精简版，条数是 live.m3u 的一半，留作 live.m3u 挂掉时的替补"
+      ]
+    },
+    {
+      "id": "alantang-ipv4",
+      "name": "alantang1977/iptv_api live_ipv4.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/alantang1977/iptv_api@main/output/live_ipv4.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/alantang1977/iptv_api/main/output/live_ipv4.m3u"
+      ],
+      "min_bytes": 20000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "api_assembled",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 1923,
+        "net_new": 1873,
+        "own_groups": 8,
+        "http": 200,
+        "bytes": 397243,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "接口现拼型：脚本现调各家接口拼出来的清单，2026-12-22 还在推",
+        "同仓库还有 output/live_ipv4.txt（tvbox 口径，内容同号，只算一条渠道）"
+      ]
+    },
+    {
+      "id": "aptv-main",
+      "name": "Kimentanm/aptv iptv.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
+      "fallbacks": [],
+      "min_bytes": 4000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 122,
+        "net_new": 94,
+        "own_groups": 4,
+        "http": 200,
+        "bytes": 22334,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "总表；分省清单见 aptv-bjyd / aptv-hbyd / aptv-sdyd"
+      ]
+    },
+    {
+      "id": "aptv-bjyd",
+      "name": "Kimentanm/aptv 北京移动",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/bjyd.m3u",
+      "fallbacks": [],
+      "min_bytes": 2000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 75,
+        "net_new": 75,
+        "own_groups": 4,
+        "http": 200,
+        "bytes": 22326,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "分省清单：北京移动落地台，池子里地方台的补线"
+      ]
+    },
+    {
+      "id": "aptv-hbyd",
+      "name": "Kimentanm/aptv 河北移动",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/hbyd.m3u",
+      "fallbacks": [],
+      "min_bytes": 2000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 80,
+        "net_new": 73,
+        "own_groups": 4,
+        "http": 200,
+        "bytes": 12937,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "分省清单：河北移动落地台"
+      ]
+    },
+    {
+      "id": "aptv-sdyd",
+      "name": "Kimentanm/aptv 山东移动",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/sdyd.m3u",
+      "fallbacks": [],
+      "min_bytes": 8000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 1179,
+        "net_new": 1179,
+        "own_groups": 6,
+        "http": 200,
+        "bytes": 171517,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "分省清单里量最大的一条（1179 条），山东移动落地台"
+      ]
+    },
+    {
+      "id": "qist-itv",
+      "name": "qist/tvbox ITV.txt",
+      "role": "supplement",
+      "format": "tvbox",
+      "url": "https://cdn.jsdelivr.net/gh/qist/tvbox@master/ITV.txt",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/qist/tvbox/master/ITV.txt"
+      ],
+      "min_bytes": 8000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "tvbox_site_table",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 636,
+        "net_new": 636,
+        "own_groups": 10,
+        "http": 200,
+        "bytes": 87569,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "tvbox 站点表里的直播段（14096★ 仓库，2026-12-22 还在推）",
+        "tvbox #genre# 口径，与浮光解析器同构"
+      ]
+    },
+    {
+      "id": "qist-fty",
+      "name": "qist/tvbox FTY/id.txt",
+      "role": "supplement",
+      "format": "tvbox",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/FTY/id.txt",
+      "fallbacks": [],
+      "min_bytes": 2000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "tvbox_site_table",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 59,
+        "net_new": 59,
+        "own_groups": 4,
+        "http": 200,
+        "bytes": 9549,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "qist 仓库另一份直播表，量小，只当补线"
+      ]
+    },
+    {
+      "id": "chinaiptv-all",
+      "name": "hujingguang/ChinaIPTV cnTV1_ALL",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV1_ALL.m3u8",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8"
+      ],
+      "min_bytes": 8000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 405,
+        "net_new": 368,
+        "own_groups": 35,
+        "http": 200,
+        "bytes": 90005,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "2200★、2026-12-22 还在推；t2p 报告抽样可播率只有 10%（live.dxhmt.cn 大量超时），但净新增 368 条，当补线池用，靠 S2 判活筛"
+      ]
+    },
+    {
+      "id": "chinaiptv-guonei",
+      "name": "hujingguang/ChinaIPTV cnTV2_GuoNei",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV2_GuoNei.m3u8",
+      "fallbacks": [],
+      "min_bytes": 2000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 87,
+        "net_new": 77,
+        "own_groups": 12,
+        "http": 200,
+        "bytes": 16692,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "t2p 报告实测 0%（移动 IPTV 内网段，电信家宽不可达）——登记为观察，VPS/移动出口探测点可能反而可用，先别删"
+      ]
+    },
+    {
+      "id": "wangjiayun",
+      "name": "wangjiayun110-art/iptv-web iptv4.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/wangjiayun110-art/iptv-web@master/iptv4.m3u",
+      "fallbacks": [
+        "https://raw.githubusercontent.com/wangjiayun110-art/iptv-web/master/iptv4.m3u"
+      ],
+      "min_bytes": 8000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 433,
+        "net_new": 323,
+        "own_groups": 11,
+        "http": 200,
+        "bytes": 3991016,
+        "upstream_updated": "2026-04-01 06:19:21"
+      },
+      "notes": [
+        "t2p 报告淘汰（可播率 22%，goodiptv.club 走 https 家宽连不上），但净新增 323 条独台，当补线池"
+      ]
+    },
+    {
+      "id": "stonearro",
+      "name": "stonearro/iptv-playlist all.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/stonearro/iptv-playlist@main/output/all.m3u",
+      "fallbacks": [],
+      "min_bytes": 4000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 269,
+        "net_new": 108,
+        "own_groups": 10,
+        "http": 200,
+        "bytes": 58783,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "t2p 报告淘汰（25%），净新增 108；含带 txSecret token 的腾讯线路，会过期（雷732 家族）"
+      ]
+    },
+    {
+      "id": "guovin-ipv6",
+      "name": "Guovin/iptv-api ipv6.txt",
+      "role": "supplement",
+      "format": "tvbox",
+      "url": "https://guovin.github.io/iptv-api/ipv6.txt",
+      "fallbacks": [],
+      "min_bytes": 4000,
+      "stale_warn_days": 30,
+      "enabled": true,
+      "channel_kind": "guovin_mirror",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 663,
+        "net_new": 465,
+        "own_groups": 37,
+        "http": 200,
+        "bytes": 68765,
+        "upstream_updated": "2026-10-12 11:25:50"
+      },
+      "notes": [
+        "现有 guovin 的 IPv6 兄弟产物；净新增 465 里一批是 IPv6 字面量，prefilter 在 IPv4 出口会滤掉，留着等 IPv6 探测点"
+      ]
+    },
+    {
+      "id": "iptvorg-tw",
+      "name": "iptv-org countries/tw",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
+      "fallbacks": [
+        "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/tw.m3u",
+        "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tw.m3u"
+      ],
+      "min_bytes": 800,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 32,
+        "net_new": 9,
+        "own_groups": 8,
+        "http": 200,
+        "bytes": 5778,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "台湾台，补港澳台分组",
+        "2026-12-23 首轮抓取被判 silent truncation（雷589 速率护栏，文件只有 5.8KB），加 jsdelivr/raw 回落"
+      ]
+    },
+    {
+      "id": "iptvorg-hk",
+      "name": "iptv-org countries/hk",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+      "fallbacks": [],
+      "min_bytes": 1000,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 18,
+        "net_new": 7,
+        "own_groups": 7,
+        "http": 200,
+        "bytes": 3736,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "香港台，补港澳台分组"
+      ]
+    },
+    {
+      "id": "iptvorg-mo",
+      "name": "iptv-org countries/mo",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
+      "fallbacks": [],
+      "min_bytes": 500,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 7,
+        "net_new": 1,
+        "own_groups": 4,
+        "http": 200,
+        "bytes": 1552,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "澳门台，量极小"
+      ]
+    },
+    {
+      "id": "iptvorg-sg",
+      "name": "iptv-org countries/sg",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/sg.m3u",
+      "fallbacks": [],
+      "min_bytes": 500,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 11,
+        "net_new": 6,
+        "own_groups": 7,
+        "http": 200,
+        "bytes": 2978,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "新加坡中文台"
+      ]
+    },
+    {
+      "id": "iptvorg-my",
+      "name": "iptv-org countries/my",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/my.m3u",
+      "fallbacks": [],
+      "min_bytes": 500,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 6,
+        "net_new": 2,
+        "own_groups": 3,
+        "http": 200,
+        "bytes": 1424,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "马来西亚中文台"
+      ]
+    },
+    {
+      "id": "iptvorg-yue",
+      "name": "iptv-org languages/yue",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/yue.m3u",
+      "fallbacks": [],
+      "min_bytes": 500,
+      "stale_warn_days": 2,
+      "enabled": true,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 10,
+        "net_new": 5,
+        "own_groups": 4,
+        "http": 200,
+        "bytes": 2216,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "粤语台；注意 chi/cmn/zhx 都是 404，只有 zho 和 yue 存在"
+      ]
+    },
+    {
+      "id": "yang-migu",
+      "name": "YanG-1989/m3u Migu.m3u",
+      "role": "supplement",
+      "format": "m3u",
+      "url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Migu.m3u",
+      "fallbacks": [],
+      "min_bytes": 1000,
+      "stale_warn_days": 7,
+      "enabled": true,
+      "channel_kind": "api_assembled",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 43,
+        "net_new": 1,
+        "own_groups": 2,
+        "http": 200,
+        "bytes": 13173,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "咪咕系聚合（仓库里就这一份 Migu.m3u）；净新增只有 1 条，留着当咪咕线路的哨兵",
+        "注意 jsdelivr 上同名文件返回 200 但解析不出条目，这条只能走 raw（雷748）"
+      ]
+    },
+    {
+      "id": "iptvorg-news",
+      "name": "iptv-org categories/news",
+      "role": "watch",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "fallbacks": [],
+      "min_bytes": 8000,
+      "stale_warn_days": 2,
+      "enabled": false,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 1088,
+        "net_new": 1058,
+        "own_groups": 33,
+        "http": 200,
+        "bytes": 253777,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "实测存活、净新增 1058，但绝大多数是外语新闻台，浮光是中文全年龄池 → 先挂 watch 不入池"
+      ]
+    },
+    {
+      "id": "iptvorg-sports",
+      "name": "iptv-org categories/sports",
+      "role": "watch",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
+      "fallbacks": [],
+      "min_bytes": 8000,
+      "stale_warn_days": 2,
+      "enabled": false,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 511,
+        "net_new": 485,
+        "own_groups": 13,
+        "http": 200,
+        "bytes": 135438,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "实测存活、净新增 485，同上：外语体育台为主，挂 watch"
+      ]
+    },
+    {
+      "id": "taizi-vod",
+      "name": "taizi123789/iptv-vod vod.m3u",
+      "role": "watch",
+      "format": "m3u",
+      "url": "https://cdn.jsdelivr.net/gh/taizi123789/iptv-vod@main/vod.m3u",
+      "fallbacks": [],
+      "min_bytes": 8000,
+      "stale_warn_days": 7,
+      "enabled": false,
+      "channel_kind": "github_repo",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 825,
+        "net_new": 825,
+        "own_groups": 14,
+        "http": 200,
+        "bytes": 106699,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "实测存活、净新增 825，但整份是影视轮播（vod 域名），当直播台推进池子会污染分组 → 挂 watch"
+      ]
+    },
+    {
+      "id": "iptvorg-index",
+      "name": "iptv-org index.m3u（全球）",
+      "role": "watch",
+      "format": "m3u",
+      "url": "https://iptv-org.github.io/iptv/index.m3u",
+      "fallbacks": [],
+      "min_bytes": 50000,
+      "stale_warn_days": 2,
+      "enabled": false,
+      "channel_kind": "iptv_org",
+      "measured": {
+        "measured_at": "2026-12-22T20:49:40Z",
+        "entries": 11597,
+        "net_new": 11370,
+        "own_groups": 195,
+        "http": 200,
+        "bytes": 2616910,
+        "upstream_updated": ""
+      },
+      "notes": [
+        "实测存活、11597 条净新增 11370，全球清单；入池会把池子撑爆 → 只当查全率对照"
+      ]
+    }
+  ],
+  "measured_at": "2026-12-22T20:49:40Z",
+  "channel_kinds": {
+    "github_repo": "GitHub 近期维护的 IPTV 仓库",
+    "iptv_org": "iptv-org 国家/语言/分类清单",
+    "guovin_mirror": "Guovin / vbskycn 及其镜像备用域",
+    "api_assembled": "接口现拼型（脚本现调接口拼清单）",
+    "tvbox_site_table": "tvbox 站点表里的直播段",
+    "jsdelivr_mirror": "jsdelivr / fastly / gcore / gh-proxy 加速 GitHub raw（备用取法）",
+    "forum_manual": "恩山/电视吧等论坛帖（拿不到稳定 raw 的记人工渠道）"
+  }
+}

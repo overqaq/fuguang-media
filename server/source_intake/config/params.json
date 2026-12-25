@@ -1,0 +1,40 @@
+{
+  "soft_cap": 2600,
+  "hard_cap": 3200,
+  "core_classes": [
+    "央视",
+    "卫视"
+  ],
+  "non_core_keep_ratio": {
+    "地方": 0.9,
+    "港澳台": 0.9
+  },
+  "class_floors": {
+    "央视": 420,
+    "卫视": 300,
+    "地方": 1150,
+    "港澳台": 160,
+    "其他": 120
+  },
+  "baseline_floor_classes": [
+    "地方",
+    "港澳台"
+  ],
+  "reason_if_cut_over": 0.5,
+  "quota_basis": "usable_lines",
+  "quota_basis_comment": "B 条：裁池配额按过闸后的可用线数算（闸门=check_source_sla.py --gate-out），不按原始候选数。机检 checks/check_trim_params.py 钉住。",
+  "lines_per_channel": {
+    "央视": 3,
+    "卫视": 3,
+    "地方": 1,
+    "港澳台": 1,
+    "其他": 1
+  },
+  "gate": {
+    "file": "server/source_intake/out/state/gate.json",
+    "usable_keep": 4,
+    "spare_unreachable": 1,
+    "spare_unprobed": 2,
+    "gate_max_age_hours": 30
+  }
+}

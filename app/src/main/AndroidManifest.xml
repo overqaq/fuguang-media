@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- music_：后台播放（规格 §5）。targetSdk 34 必须同时声明前台服务类型，
+         否则 MediaSessionService 起前台服务会直接崩溃。POST_NOTIFICATIONS 是 API 33+
+         运行时权限，没给也不影响播放，只是看不到控制条。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- S-A5 F1: TV form factor without making leanback mandatory (phones still install). -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <!-- A TV box has no touchscreen; declaring it optional keeps the phone install path. -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <application
+        android:name=".FanqieApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Fanqie"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".ui.phone.MainActivity"
+            android:exported="true"
+            android:supportsPictureInPicture="true"
+            android:screenOrientation="unspecified"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- F1: the TV surface is its own landscape activity, so the phone activity above
+             keeps portrait and the phone launcher entry is byte-identical. -->
+        <!-- dsja_ 批A 增补（计划员 msg_b2f779571f69）：MainActivity 方向锁 portrait→unspecified，
+             横屏盒子不再被竖屏锁压成窄条居中（设备段硬判据：app 窗口 bounds==display bounds）。
+             TvMainActivity 的 landscape 锁不动（TV 面本就是横屏）。 -->
+        <activity
+            android:name=".ui.tv.TvMainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Fanqie.Tv"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- F1: activity-alias carries the TV launcher entry. The alias is exported for the
+             TV launcher; TvMainActivity itself is not exported. -->
+        <activity-alias
+            android:name=".ui.tv.TvLauncherAlias"
+            android:targetActivity=".ui.tv.TvMainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:icon="@mipmap/ic_launcher"
+            android:banner="@drawable/tv_banner">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <!-- music_：后台播放会话。手机/平板/TV 三端共用这一个服务（规格 §5 硬线：
+             不在 UI 层各存一份播放态）。exported 是 media3 要求（外部控制器/媒体按钮可连）。 -->
+        <service
+            android:name=".music.MusicPlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/update_file_paths" />
+        </provider>
+    </application>
+</manifest>

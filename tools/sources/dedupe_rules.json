@@ -1,0 +1,44 @@
+{
+  "_comment": "推送前去重闸门规则（tools/sources/dedupe_gate.py 读这份）。改这里不用改代码；键缺失时脚本用内置默认值兜底。",
+  "live": {
+    "_comment": "直播下发清单口径已收窄为央视主频道 18 + 热门卫视 9（共 27 台，端上 LiveScope.kt 同名单；2026-12-23 老板拍板小电视台不再维护），min_channels 相应从 150 降到 20。直播下发清单闸门。dedupe_by 三种键：tvg_id=台标、name=频道名（归一化口径同端上 ChannelNormalizer）、url=流地址。合并而非丢弃：同名/同台标/同流地址的条目并成一个频道，线合并后按活线优先排序。",
+    "dedupe_by": [
+      "tvg_id",
+      "name",
+      "url"
+    ],
+    "drop_url_regex": [
+      "^https?://(127\\.0\\.0\\.1|localhost|0\\.0\\.0\\.0)",
+      "\\.(mp4|mkv|avi)$"
+    ],
+    "max_urls_per_channel": 5,
+    "one_url_per_host_per_channel": true,
+    "_comment_one_host": "同一个频道里一台主机只留一条线（雷787）：checks/check_iptv_pool.py 一直硬要求 distinct hosts，但产出端按 tvg_id/name/url 去重不看主机，两边口径不同等于产出端永远产出会被检查端判 FAIL 的清单。口径写在这份正本里，产出端执行。",
+    "drop_empty_channels": true,
+    "min_channels": 20,
+    "max_channels": 460,
+    "audit": {
+      "_comment": "推完之后回读 VPS /v1/sources 的口径。重复=0 是硬线；dead_urls / no_alive 只报不拦——判活是本地探线的口径，海外 VPS 自己测出来的 dead 对中国用户没代表性，拦了会把好源误杀。intra_channel_duplicate_urls = 同一个频道 urls[] 里同一条线被记两次（服务器状态叠加），不是重复频道，默认只报。",
+      "fail_on_duplicates": true,
+      "fail_on_dead_urls": false,
+      "fail_on_no_alive": false,
+      "fail_on_intra_channel_duplicates": false
+    },
+    "_comment_cap_sla": "每台上限从 3 提到 5：老板硬指标是央视/热门 >=3 条**可用**活源，上限=3 等于零冗余——任何一条抖一下这台就永久不达标（2026-12-23 SLA 补源轮）。"
+  },
+  "vod": {
+    "_comment": "点播下发体闸门：同名多站合并 urls[]/mirrors[]（不新建重复条目），稳定 id 不绑 URL/域名；实测死站剔除不进线上清单（种子仍在内置 subscription.json，下轮 6h 周期复活自动回池）；首页栏目随合并/剔除自愈重映射，避免悬空或重名刷行。",
+    "dedupe_by": [
+      "id",
+      "api_base",
+      "name"
+    ],
+    "merge_same_name_urls": true,
+    "max_urls_per_source": 5,
+    "dedupe_home_sections_by": [
+      "id"
+    ],
+    "drop_dead_sources": true,
+    "min_sources": 3
+  }
+}

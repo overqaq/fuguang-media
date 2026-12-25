@@ -1,0 +1,17 @@
+[Unit]
+Description=Crowd latency retention cleanup (drops reports older than 30 days)
+
+[Service]
+Type=oneshot
+User=crowdlatency
+Group=crowdlatency
+WorkingDirectory=/opt/crowd-latency
+Environment=CROWD_DB=/var/lib/crowd-latency/reports.db
+Environment=CROWD_RETENTION_DAYS=30
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/crowd-latency/venv/bin/python -m app.cleanup
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/crowd-latency

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "doubao",
+    "name": "豆包定制[聚合音源]",
+    "version": "11.11",
+    "path": "app/src/main/assets/lx/doubao.js"
+  },
+  {
+    "id": "jiexiang",
+    "name": "杰翔聚合音源",
+    "version": "2.4.8",
+    "path": "app/src/main/assets/lx/jiexiang.js"
+  },
+  {
+    "id": "qingliang",
+    "name": "轻量音源（四平台多源并行）",
+    "version": "2.1.0",
+    "path": "app/src/main/assets/lx/qingliang.js"
+  },
+  {
+    "id": "suyin",
+    "name": "溯音音源",
+    "version": "v1",
+    "path": "app/src/main/assets/lx/suyin.js"
+  },
+  {
+    "id": "hyw",
+    "name": "HYWmusic_公益版",
+    "version": "v1.3.2",
+    "path": "app/src/main/assets/lx/hyw.js"
+  },
+  {
+    "id": "juhe",
+    "name": "聚合API接口 (CF)",
+    "version": "3",
+    "path": "app/src/main/assets/lx/juhe.js"
+  },
+  {
+    "id": "xinghai",
+    "name": "星海音乐源",
+    "version": "v3.2.23",
+    "path": "app/src/main/assets/lx/xinghai.js"
+  },
+  {
+    "id": "xinglan",
+    "name": "星澜聚合音源 (StellarWave)",
+    "version": "v4.0.2",
+    "path": "app/src/main/assets/lx/xinglan.js"
+  }
+]

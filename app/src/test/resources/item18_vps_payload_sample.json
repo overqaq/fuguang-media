@@ -1,0 +1,77 @@
+{
+  "categories": {
+    "iptv": {
+      "url": "asset://iptv/cn_prefiltered.m3u",
+      "mirrors": [],
+      "epg": "https://api.example.com/epg/index.json",
+      "channels": [
+        {
+          "group": "央视",
+          "hot": true,
+          "id": "cctv4",
+          "name": "CCTV-4",
+          "urls": [
+            {
+              "rank": 1,
+              "retryAfterMs": 0,
+              "source": "tvbox-live",
+              "state": "alive",
+              "url": "http://221.226.51.220:50081/newlive/live/hls/4/live.m3u8"
+            },
+            {
+              "rank": 2,
+              "retryAfterMs": 0,
+              "source": "tvbox-live",
+              "state": "alive",
+              "url": "http://124.90.45.52:9901/tsfile/live/0004_1.m3u8?key=fixture-token"
+            },
+            {
+              "rank": 3,
+              "retryAfterMs": 0,
+              "source": "tvbox-live",
+              "state": "alive",
+              "url": "http://183.129.255.66:8480/hls/4/index.m3u8"
+            }
+          ]
+        },
+        {
+          "group": "央视",
+          "hot": false,
+          "id": "cctv16",
+          "logo": "https://i.imgur.com/ZzV6JQp.png",
+          "name": "CCTV-16",
+          "urls": [
+            {
+              "rank": 1,
+              "retryAfterMs": 0,
+              "source": "tvbox-live",
+              "state": "alive",
+              "url": "http://58.56.162.102:4466/newlive/live/hls/17/live.m3u8"
+            },
+            {
+              "rank": 2,
+              "retryAfterMs": 0,
+              "source": "tvbox-live",
+              "state": "alive",
+              "url": "http://219.147.245.238:25480/newlive/live/hls/17/live.m3u8"
+            },
+            {
+              "rank": 3,
+              "retryAfterMs": 0,
+              "source": "suxuang",
+              "state": "alive",
+              "url": "http://47.97.252.137:8088/daili/cctv16hd.m3u8?line=1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "generatedAt": 1796805427,
+  "min_client_version": "0.4.3",
+  "region": {
+    "carrier": "unknown",
+    "province": "unknown"
+  },
+  "version": 20260034
+}

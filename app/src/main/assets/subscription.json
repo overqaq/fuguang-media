@@ -1,0 +1,517 @@
+{
+  "version": 20261225,
+  "min_client": "0.5.0",
+  "categories": {
+    "iptv": {
+      "url": "asset://iptv/cn_prefiltered.m3u",
+      "mirrors": [],
+      "sources": [],
+      "epg": "",
+      "max_channels_per_group": 60
+    },
+    "vod": {
+      "protocol": "maccms",
+      "sources": [
+        {
+          "id": "src-modu",
+          "name": "魔都资源",
+          "has_ad": false,
+          "api_base": "https://www.mdzyapi.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 10, "tv": 26, "anime": 1, "shortdrama": 38 },
+          "shortdrama_types": [38],
+          "priority": 100,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-jinying",
+          "name": "金鹰资源",
+          "has_ad": true,
+          "api_base": "https://jinyingzy.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 9, "tv": 3, "anime": 24, "shortdrama": 41 },
+          "shortdrama_types": [41, 40, 43, 45, 46, 42, 44],
+          "priority": 95,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-hongniu",
+          "name": "红牛资源",
+          "has_ad": true,
+          "api_base": "https://www.hongniuzy2.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 6, "tv": 12, "anime": 36, "shortdrama": 44 },
+          "shortdrama_types": [44, 43, 46, 48, 49, 45, 47],
+          "priority": 90,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-wujin",
+          "name": "无尽资源",
+          "api_base": "https://api.wujinapi.com/api.php/provide/vod/",
+          "search": false,
+          "mirrors": [],
+          "type_map": { "movie": 7, "tv": 13, "anime": 30, "shortdrama": 59 },
+          "shortdrama_types": [59, 54, 55, 58, 57, 56, 41],
+          "priority": 85,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-baidu",
+          "name": "百度云资源",
+          "has_ad": false,
+          "api_base": "https://api.apibdzy.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 11, "tv": 13, "anime": 29, "shortdrama": 54 },
+          "shortdrama_types": [54],
+          "priority": 80,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-jisu",
+          "name": "极速资源",
+          "has_ad": false,
+          "api_base": "https://jisuzy.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 14, "tv": 20, "anime": 24, "shortdrama": 46 },
+          "shortdrama_types": [46, 45, 48, 50, 52, 47, 49],
+          "priority": 75,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-xigua",
+          "name": "西瓜资源",
+          "has_ad": false,
+          "api_base": "https://xgzy.tv/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 11, "tv": 13, "anime": 30, "shortdrama": 39 },
+          "shortdrama_types": [39, 43, 41, 44, 45, 42],
+          "priority": 70,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-baofeng",
+          "name": "暴风资源",
+          "has_ad": true,
+          "api_base": "https://bfzyapi.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 26, "tv": 31, "anime": 41, "shortdrama": 58 },
+          "shortdrama_types": [58, 61, 62, 66, 60, 65],
+          "priority": 65,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-guangsu",
+          "name": "光速资源",
+          "has_ad": true,
+          "api_base": "https://api.guangsuapi.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 10, "tv": 13, "anime": 41, "shortdrama": 45 },
+          "shortdrama_types": [45, 44, 47, 49, 50, 46, 48],
+          "priority": 60,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        }
+      ],
+      "probe": { "hit_probes": ["狂飙", "繁花", "庆余年"] },
+      "home": { "sections": [
+        { "id": "latest-movie", "title": "最新电影", "category": "movie", "source": "src-modu", "sort": "time", "pg": 1, "n": 20 },
+        { "id": "hot-movie", "title": "热门电影", "category": "movie", "source": "src-hongniu", "sort": "hits", "pg": 1, "n": 20 },
+        { "id": "score-movie", "title": "高分电影", "category": "movie", "source": "src-wujin", "sort": "score", "pg": 1, "n": 20 },
+        { "id": "more-movie", "title": "更多电影", "category": "movie", "source": "src-baidu", "sort": "time", "pg": 2, "n": 20 },
+        { "id": "latest-tv", "title": "最新剧集", "category": "tv", "source": "src-modu", "sort": "time", "pg": 1, "n": 20 },
+        { "id": "hot-tv", "title": "热门剧集", "category": "tv", "source": "src-hongniu", "sort": "hits", "pg": 1, "n": 20 },
+        { "id": "score-tv", "title": "高分剧集", "category": "tv", "source": "src-wujin", "sort": "score", "pg": 1, "n": 20 },
+        { "id": "more-tv", "title": "更多剧集", "category": "tv", "source": "src-baidu", "sort": "time", "pg": 2, "n": 20 },
+        { "id": "latest-anime", "title": "最新动漫", "category": "anime", "source": "src-jinying", "sort": "time", "pg": 1, "n": 20 },
+        { "id": "hot-anime", "title": "热门动漫", "category": "anime", "source": "src-hongniu", "sort": "hits", "pg": 1, "n": 20 },
+        { "id": "score-anime", "title": "高分动漫", "category": "anime", "source": "src-wujin", "sort": "score", "pg": 1, "n": 20 },
+        { "id": "more-anime", "title": "更多动漫", "category": "anime", "source": "src-baidu", "sort": "time", "pg": 2, "n": 20 },
+        { "id": "latest-short", "title": "最新短剧", "category": "shortdrama", "source": "src-modu", "sort": "time", "pg": 1, "n": 20 },
+        { "id": "hot-short", "title": "热门短剧", "category": "shortdrama", "source": "src-jinying", "sort": "hits", "pg": 1, "n": 20 },
+        { "id": "episode-short", "title": "分集短剧", "category": "shortdrama", "source": "src-xigua", "sort": "hits", "pg": 1, "n": 20 },
+        { "id": "urban-short", "title": "都市短剧", "category": "shortdrama", "source": "src-wujin", "sort": "hits", "pg": 1, "n": 20 },
+        { "id": "episode-bf-short", "title": "暴风短剧", "category": "shortdrama", "source": "src-baofeng", "sort": "hits", "pg": 1, "n": 20 }
+      ] },
+      "search_fanout": "all_enabled",
+      "cache_hours": 6
+    },
+    "music": {
+      "protocol": "fanqie_music_v1",
+      "version": 20261224,
+      "hit_probes": ["晴天", "孤勇者", "起风了"],
+      "sources": [
+        {
+          "id": "m-kugou",
+          "name": "酷狗音乐直连",
+          "base": "https://m.kugou.com",
+          "priority": 110,
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36",
+            "Referer": "https://m.kugou.com/"
+          },
+          "caps": ["search", "url", "lyric", "artist_search", "artist_songs", "artist_albums", "artist_info", "album_search", "album_detail", "album_info"],
+          "qualities": ["128k", "320k", "flac"],
+          "endpoints": {
+            "search": {
+              "path": "https://mobiles.kugou.com/api/v3/search/song",
+              "query": { "format": "json", "keyword": "{q}", "page": "1", "pagesize": "{limit}", "showtype": "1" },
+              "list": "data.info[]",
+              "fields": {
+                "id": "hash#lower",
+                "name": "songname",
+                "artist": "singername",
+                "album": "album_name",
+                "album_id": "album_id",
+                "duration": "duration",
+                "cover": "trans_param.union_cover"
+              }
+            },
+            "url": {
+              "path": "https://m.kugou.com/app/i/getSongInfo.php",
+              "query": { "cmd": "playInfo", "hash": "{id}" },
+              "fields": { "url": "url" }
+            },
+            "lyric": {
+              "path": "https://m.kugou.com/app/i/krc.php",
+              "query": { "cmd": "100", "hash": "{id}", "timelength": "{duration}" },
+              "fields": { "lyric": "lyric" }
+            },
+            "artist_search": {
+              "path": "https://mobiles.kugou.com/api/v3/search/singer",
+              "query": { "format": "json", "keyword": "{q}", "page": "1", "pagesize": "{limit}" },
+              "list": "data[]",
+              "fields": { "id": "singerid", "name": "singername" }
+            },
+            "artist_songs": {
+              "path": "https://mobiles.kugou.com/api/v3/singer/song",
+              "query": { "format": "json", "singerid": "{id}", "page": "1", "pagesize": "{limit}", "sorttype": "0", "showtype": "1" },
+              "list": "data.info[]",
+              "fields": {
+                "id": "hash#lower",
+                "name": "filename#title",
+                "artist": "filename#artist",
+                "album": "album_name",
+                "album_id": "album_id",
+                "duration": "duration",
+                "cover": "trans_param.union_cover"
+              }
+            },
+            "artist_albums": {
+              "path": "https://mobiles.kugou.com/api/v3/singer/album",
+              "query": { "format": "json", "singerid": "{id}", "page": "1", "pagesize": "{limit}" },
+              "list": "data.info[]",
+              "fields": {
+                "id": "albumid",
+                "name": "albumname",
+                "cover": "imgurl",
+                "artist": "singername",
+                "artist_id": "singerid",
+                "publishTime": "publishtime",
+                "songCount": "songcount"
+              },
+              "meta": { "albumCount": "data.total" }
+            },
+            "artist_info": {
+              "path": "https://mobiles.kugou.com/api/v3/singer/info",
+              "query": { "singerid": "{id}" },
+              "meta": {
+                "name": "data.singername",
+                "avatar": "data.imgurl",
+                "alias": "data.alias",
+                "songCount": "data.songcount",
+                "albumCount": "data.albumcount",
+                "description": "data.intro"
+              }
+            },
+            "album_search": {
+              "path": "https://mobiles.kugou.com/api/v3/search/album",
+              "query": { "format": "json", "keyword": "{q}", "page": "1", "pagesize": "{limit}" },
+              "list": "data.info[]",
+              "fields": {
+                "id": "albumid",
+                "name": "albumname",
+                "cover": "imgurl",
+                "artist": "singername",
+                "artist_id": "singerid",
+                "publishTime": "publishtime",
+                "songCount": "songcount"
+              }
+            },
+            "album_detail": {
+              "path": "https://mobiles.kugou.com/api/v3/album/song",
+              "query": { "format": "json", "albumid": "{id}", "page": "1", "pagesize": "{limit}", "version": "9108" },
+              "list": "data.info[]",
+              "fields": {
+                "id": "hash#lower",
+                "name": "filename#title",
+                "artist": "filename#artist",
+                "album_id": "album_id",
+                "duration": "duration",
+                "cover": "trans_param.union_cover"
+              }
+            },
+            "album_info": {
+              "path": "https://mobiles.kugou.com/api/v3/album/info",
+              "query": { "albumid": "{id}" },
+              "meta": {
+                "name": "data.albumname",
+                "cover": "data.imgurl",
+                "artist": "data.singername",
+                "artist_id": "data.singerid",
+                "publishTime": "data.publishtime",
+                "songCount": "data.songcount",
+                "description": "data.intro"
+              }
+            }
+          }
+        },
+        {
+          "id": "m-netease",
+          "name": "网易云直连",
+          "base": "https://music.163.com",
+          "priority": 100,
+          "headers": {
+            "Referer": "https://music.163.com",
+            "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+          },
+          "caps": ["search", "url", "lyric", "chart", "artist_search", "artist_songs", "artist_albums", "album_search", "album_detail"],
+          "qualities": ["128k", "320k"],
+          "endpoints": {
+            "search": {
+              "path": "/api/cloudsearch/pc",
+              "query": { "s": "{q}", "type": "1", "offset": "0", "limit": "{limit}" },
+              "list": "result.songs[]",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "artist": "ar[0].name",
+                "artist_id": "ar[0].id",
+                "album": "al.name",
+                "album_id": "al.id",
+                "duration": "dt",
+                "cover": "al.picUrl"
+              }
+            },
+            "url": {
+              "path": "/api/song/enhance/player/url",
+              "query": { "ids": "[{id}]", "br": "{br}" },
+              "fields": { "url": "data[0].url" }
+            },
+            "lyric": {
+              "path": "/api/song/lyric",
+              "query": { "id": "{id}", "lv": "1", "kv": "1", "tv": "-1" },
+              "fields": { "lyric": "lrc.lyric" }
+            },
+            "chart": {
+              "path": "/api/v6/playlist/detail",
+              "query": { "id": "{chart_id}", "n": "{limit}" },
+              "list": "playlist.tracks[]",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "artist": "ar[0].name",
+                "artist_id": "ar[0].id",
+                "album": "al.name",
+                "album_id": "al.id",
+                "duration": "dt",
+                "cover": "al.picUrl"
+              }
+            },
+            "artist_search": {
+              "path": "/api/cloudsearch/pc",
+              "query": { "s": "{q}", "type": "100", "offset": "0", "limit": "{limit}" },
+              "list": "result.artists[]",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "avatar": "picUrl",
+                "alias": "alias[0]",
+                "songCount": "musicSize",
+                "albumCount": "albumSize"
+              }
+            },
+            "artist_songs": {
+              "path": "/api/artist/top/song",
+              "query": { "id": "{id}" },
+              "list": "songs[]",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "artist": "ar[0].name",
+                "artist_id": "ar[0].id",
+                "album": "al.name",
+                "album_id": "al.id",
+                "duration": "dt",
+                "cover": "al.picUrl"
+              }
+            },
+            "artist_albums": {
+              "path": "/api/artist/albums/{id}",
+              "query": { "limit": "{limit}", "offset": "0" },
+              "list": "hotAlbums[]",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "cover": "picUrl",
+                "artist": "artists[0].name",
+                "artist_id": "artists[0].id",
+                "publishTime": "publishTime",
+                "songCount": "size"
+              },
+              "meta": {
+                "name": "artist.name",
+                "avatar": "artist.picUrl",
+                "alias": "artist.alias[0]",
+                "songCount": "artist.musicSize",
+                "albumCount": "artist.albumSize"
+              }
+            },
+            "album_search": {
+              "path": "/api/cloudsearch/pc",
+              "query": { "s": "{q}", "type": "10", "offset": "0", "limit": "{limit}" },
+              "list": "result.albums[]",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "cover": "picUrl",
+                "artist": "artists[0].name",
+                "artist_id": "artists[0].id",
+                "publishTime": "publishTime",
+                "songCount": "size"
+              }
+            },
+            "album_detail": {
+              "path": "/api/v1/album/{id}",
+              "query": {},
+              "list": "songs[]",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "artist": "ar[0].name",
+                "artist_id": "ar[0].id",
+                "album": "al.name",
+                "album_id": "al.id",
+                "duration": "dt",
+                "cover": "al.picUrl"
+              },
+              "meta": {
+                "name": "album.name",
+                "cover": "album.picUrl",
+                "artist": "album.artists[0].name",
+                "artist_id": "album.artists[0].id",
+                "publishTime": "album.publishTime",
+                "description": "album.description",
+                "songCount": "album.size"
+              }
+            }
+          }
+        },
+        {
+          "id": "m-gdstudio",
+          "name": "GD音乐台",
+          "base": "https://music-api.gdstudio.xyz/api.php",
+          "priority": 90,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "caps": ["search", "url", "lyric"],
+          "qualities": ["128k", "320k"],
+          "endpoints": {
+            "search": {
+              "query": { "types": "search", "source": "netease", "name": "{q}" },
+              "list": "",
+              "fields": {
+                "id": "id",
+                "name": "name",
+                "artist": "artist[0]",
+                "album": "album",
+                "duration": "duration"
+              }
+            },
+            "url": {
+              "query": { "types": "url", "source": "netease", "id": "{id}" },
+              "fields": { "url": "url" }
+            },
+            "lyric": {
+              "query": { "types": "lyric", "source": "netease", "id": "{id}" },
+              "fields": { "lyric": "lyric" }
+            }
+          }
+        },
+        {
+          "id": "m-meting-netease",
+          "name": "Meting聚合(网易)",
+          "base": "https://api.i-meto.com/meting/api",
+          "priority": 80,
+          "caps": ["search", "lyric"],
+          "qualities": ["128k", "320k"],
+          "endpoints": {
+            "search": {
+              "query": { "server": "netease", "type": "search", "id": "{q}" },
+              "list": "",
+              "fields": { "name": "title", "artist": "author", "cover": "pic", "lyric": "lrc" }
+            }
+          }
+        },
+        {
+          "id": "m-meting-kugou",
+          "name": "Meting聚合(酷狗)",
+          "base": "https://api.i-meto.com/meting/api",
+          "priority": 70,
+          "caps": ["search", "lyric"],
+          "qualities": ["128k"],
+          "endpoints": {
+            "search": {
+              "query": { "server": "kugou", "type": "search", "id": "{q}" },
+              "list": "",
+              "fields": { "name": "title", "artist": "author", "cover": "pic", "lyric": "lrc" }
+            }
+          }
+        }
+      ],
+      "charts": [
+        { "id": "hot", "name": "热歌榜", "source": "m-netease", "chart_id": "3778678" },
+        { "id": "new", "name": "新歌榜", "source": "m-netease", "chart_id": "3779629" },
+        { "id": "rise", "name": "飙升榜", "source": "m-netease", "chart_id": "19723756" },
+        { "id": "origin", "name": "原创榜", "source": "m-netease", "chart_id": "2884035" }
+      ]
+    },
+    "manga": {
+      "protocol": "fanqie_manga_v1",
+      "version": 1,
+      "cache_hours": 6,
+      "probe": { "title_probes": ["海贼", "咒术", "名侦探"] },
+      "sources": [
+        {
+          "id": "manga-copymanga",
+          "name": "拷贝漫画",
+          "protocol": "copymanga_v3",
+          "api_base": "https://api.mangacopy.com/api/v3",
+          "mirrors": ["api.mangacopy.com", "mapi.copy20.com", "api.copy4000.com", "api.copy3000.com", "api.2026copy.com"],
+          "headers": { "Version": "2026.08.21", "Origin": "https://2025copy.com", "Region": "0", "Webp": "0", "platform": "1" },
+          "rate_interval_ms": 600,
+          "image_resolution": "1500",
+          "priority": 100,
+          "nsfw": false,
+          "enabled_by_default": true
+        }
+      ]
+    }
+  }
+}

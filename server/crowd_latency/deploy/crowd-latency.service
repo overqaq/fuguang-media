@@ -1,0 +1,27 @@
+[Unit]
+Description=Crowd latency report service (FastAPI + uvicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=crowdlatency
+Group=crowdlatency
+WorkingDirectory=/opt/crowd-latency
+Environment=CROWD_DB=/var/lib/crowd-latency/reports.db
+Environment=CROWD_GEOIP_DB=/var/lib/crowd-latency/qqwry.dat
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/crowd-latency/venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 --port 8000 --workers 1 --no-access-log --log-level warning
+Restart=always
+RestartSec=2
+MemoryMax=200M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/crowd-latency
+
+[Install]
+WantedBy=multi-user.target

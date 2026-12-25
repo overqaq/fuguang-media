@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Fanqie" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fanqie_ink</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- S-A5 F1: TV entry theme. Defined in the base values so non-TV devices can still
+         resolve it (a values-television-only style would crash when the same activity is
+         launched on a phone/tablet or on an AVD with uiMode=normal). The television
+         qualifier only overrides the TV-only extras. -->
+    <style name="Theme.Fanqie.Tv" parent="Theme.Fanqie">
+        <item name="android:windowBackground">@color/fanqie_ink</item>
+        <item name="android:windowShowWallpaper">false</item>
+    </style>
+</resources>

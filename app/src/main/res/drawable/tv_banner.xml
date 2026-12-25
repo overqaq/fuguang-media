@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S-A5 F1: banner for the TV launcher card (Leanback expects 320x180). Flat placeholder,
+     no brand styling: phase one only needs the TV icon to exist and launch. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#0B0E12"
+        android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:fillColor="#E6B08C"
+        android:pathData="M28,46h64v88h-64z" />
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M104,46h56v88h-56z" />
+    <path
+        android:fillColor="#19212A"
+        android:pathData="M172,46h56v88h-56z" />
+    <path
+        android:fillColor="#F1F4F8"
+        android:pathData="M28,146h120v8h-120z" />
+</vector>

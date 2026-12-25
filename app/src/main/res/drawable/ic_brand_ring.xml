@@ -1,0 +1,68 @@
+<!-- 浮光之环：定稿品牌图标 brand/fuguang-icon.svg 的矢量移植（暗底、光环开口朝下、悬浮光点、水平面与三段渐隐倒影）。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- 暗夜底板 -->
+    <path
+        android:fillColor="#0B0E12"
+        android:pathData="M44,0 H156 A44,44 0 0 1 200,44 V156 A44,44 0 0 1 156,200 H44 A44,44 0 0 1 0,156 V44 A44,44 0 0 1 44,0 Z" />
+    <!-- 光晕 -->
+    <path android:pathData="M30,86 a70,70 0 1 0 140,0 a70,70 0 1 0 -140,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="100"
+                android:centerY="86"
+                android:gradientRadius="70"
+                android:startColor="#38E6B08C"
+                android:endColor="#00E6B08C" />
+        </aapt:attr>
+    </path>
+    <!-- 光环主体：开口朝下的弧 -->
+    <path
+        android:pathData="M56,108 A50,50 0 1 1 144,108"
+        android:fillColor="#00000000"
+        android:strokeWidth="13"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="56"
+                android:startY="108"
+                android:endX="144"
+                android:endY="58"
+                android:startColor="#F6D9C6"
+                android:centerColor="#E6B08C"
+                android:endColor="#C98A5E" />
+        </aapt:attr>
+    </path>
+    <!-- 悬浮光点 -->
+    <path
+        android:fillColor="#F6D9C6"
+        android:pathData="M92.5,52 a7.5,7.5 0 1 0 15,0 a7.5,7.5 0 1 0 -15,0" />
+    <!-- 水平面 -->
+    <path
+        android:pathData="M40,128 H160"
+        android:strokeColor="#3A4654"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <!-- 倒影：三段渐隐 -->
+    <path
+        android:pathData="M66,143 H134"
+        android:strokeColor="#8CE6B08C"
+        android:strokeWidth="8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M78,156 H122"
+        android:strokeColor="#52E6B08C"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M88,168 H112"
+        android:strokeColor="#29E6B08C"
+        android:strokeWidth="5"
+        android:strokeLineCap="round" />
+</vector>
