@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Fuguang Media, OU=Fuguang, O=Fuguang, L=Beijing, C=CN
+Signer #1 certificate SHA-256 digest: a840e549e3b141cd4e9c18a5f2d796f2cdab12928823d6f58923abf619289682
+Signer #1 certificate SHA-1 digest: 3e338c19da292686ca67dea4165df56bfb9f9664
+证书指纹 (SHA-256): A8:40:E5:49:E3:B1:41:CD:4E:9C:18:A5:F2:D7:96:F2:CD:AB:12:92:88:23:D6:F5:89:23:AB:F6:19:28:96:82

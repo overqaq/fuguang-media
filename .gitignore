@@ -70,3 +70,13 @@ outputs/evidence/release_v002_20261226/*
 !outputs/evidence/release_v002_20261226/app_弹更新_v0.0.2.png
 !outputs/evidence/release_v002_20261226/app_下载就绪_v0.0.2.png
 !outputs/evidence/release_v002_20261226/app_安装签名不符.png
+!outputs/evidence/release_keystore_20261226/
+outputs/evidence/release_keystore_20261226/*
+!outputs/evidence/release_keystore_20261226/更新logcat.txt
+!outputs/evidence/release_keystore_20261226/装机状态.txt
+!outputs/evidence/release_keystore_20261226/本地release包验签.txt
+!outputs/evidence/release_keystore_20261226/CI正式签名包验签.txt
+!outputs/evidence/release_keystore_20261226/1_弹更新_正式签名链.png
+!outputs/evidence/release_keystore_20261226/2_下载校验就绪.png
+!outputs/evidence/release_keystore_20261226/3_覆盖安装成功.png
+!outputs/evidence/release_keystore_20261226/4_新版0.0.2运行中.png

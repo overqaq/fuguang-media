@@ -1,0 +1,7 @@
+    versionCode=2 minSdk=23 targetSdk=34
+    versionName=0.0.2
+    signatures=PackageSignatures{9a3f626 version:2, signatures:[aea558], past signatures:[]}
+    signatures=PackageSignatures{9a3f626 version:2, signatures:[aea558], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    declared permissions:

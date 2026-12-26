@@ -135,6 +135,15 @@ if [ "$NO_PUSH" = "1" ]; then
     say "4) --no-push：不推远端，本地停在这"
 else
     say "4) 推 $PUSH_REF + tag"
+    # workflow 语法错会让 CI 秒挂且拿不到日志（雷881），推前自检一下
+    python3 - "$ROOT/.github/workflows/release.yml" <<'PY'
+import sys, yaml
+path = sys.argv[1]
+try:
+    yaml.safe_load(open(path, encoding="utf-8"))
+except Exception as exc:
+    sys.exit(f"workflow YAML 解析失败（雷881）：{exc}")
+PY
     run git push origin "$PUSH_REF"
     run git push origin "refs/tags/${TAG}"
 fi

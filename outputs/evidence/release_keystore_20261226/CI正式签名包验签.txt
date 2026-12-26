@@ -1,0 +1,5 @@
+CI 产物 fuguang-0.0.2.apk（GitHub Release 资产）
+sha256=2cf97146c2695ff4a5093a0cea92016c9902abc6f7e3eebdf8cda786badabc24  size=18435250
+Signer #1 certificate DN: CN=Fuguang Media, OU=Fuguang, O=Fuguang, L=Beijing, C=CN
+Signer #1 certificate SHA-256 digest: a840e549e3b141cd4e9c18a5f2d796f2cdab12928823d6f58923abf619289682
+Signer #1 certificate SHA-1 digest: 3e338c19da292686ca67dea4165df56bfb9f9664
