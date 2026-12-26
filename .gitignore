@@ -64,3 +64,9 @@ outputs/evidence/vod_pipeline_20261226/*
 !outputs/evidence/vod_pipeline_20261226/实测表_20261226.txt
 !outputs/evidence/vod_pipeline_20261226/新站播放直链_ffprobe.txt
 !docs/发版流程.md
+!outputs/evidence/release_v002_20261226/
+outputs/evidence/release_v002_20261226/*
+!outputs/evidence/release_v002_20261226/update_logcat.txt
+!outputs/evidence/release_v002_20261226/app_弹更新_v0.0.2.png
+!outputs/evidence/release_v002_20261226/app_下载就绪_v0.0.2.png
+!outputs/evidence/release_v002_20261226/app_安装签名不符.png

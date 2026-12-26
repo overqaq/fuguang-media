@@ -1,0 +1,4 @@
+12-26 09:29:41.062  5148  5148 I FanqieUpdate: UPDATE_AVAILABLE source=GITHUB remote=0.0.2(2)
+12-26 09:29:57.434  5148  5465 I FanqieUpdate: UPDATE_DOWNLOAD_TRY route=专属加速 1 idx=0/4 url=https://ghfast.top/https://github.com/overqaq/fuguang-media/releases/download/v0.0.2/fuguang-0.0.2.apk
+12-26 09:29:58.029  5148  5465 W FanqieUpdate: UPDATE_ROUTE_FAIL route=专属加速 1 err=connection closed
+12-26 09:29:58.030  5148  5465 I FanqieUpdate: UPDATE_DOWNLOAD_TRY route=专属加速 2 idx=1/4 url=https://gh-proxy.com/https://github.com/overqaq/fuguang-media/releases/download/v0.0.2/fuguang-0.0.2.apk
