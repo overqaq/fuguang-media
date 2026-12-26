@@ -74,6 +74,14 @@ class AppUpdateManager(
             .build()
     }
 
+    private val directDownloadClient: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(DirectRouteSpeedPolicy.DIRECT_CONNECT_TIMEOUT_SEC, TimeUnit.SECONDS)
+            .readTimeout(DirectRouteSpeedPolicy.DIRECT_READ_TIMEOUT_SEC, TimeUnit.SECONDS)
+            .followRedirects(true)
+            .build()
+    }
+
     private val downloadClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .connectTimeout(12, TimeUnit.SECONDS)
@@ -257,8 +265,10 @@ class AppUpdateManager(
             .header("User-Agent", "Fuguang/$currentVersionName")
             .build()
 
-        val call = downloadClient.newCall(request)
+        val activeClient = if (route.isDirect) directDownloadClient else downloadClient
+        val call = activeClient.newCall(request)
         activeDownloadCall.set(call)
+        val startedAt = System.currentTimeMillis()
         try {
             call.execute().use { resp ->
                 if (!resp.isSuccessful) error("${route.label}返回 HTTP ${resp.code}")
@@ -283,6 +293,10 @@ class AppUpdateManager(
                             digest?.update(buffer, 0, read)
                             downloaded += read
                             val now = System.currentTimeMillis()
+                            if (route.isDirect && DirectRouteSpeedPolicy.isDirectStalled(now - startedAt, downloaded, total)) {
+                                runCatching { partFile.delete() }
+                                error("${route.label}速度过慢，正在切换加速线路")
+                            }
                             if (now - lastEmitAt >= PROGRESS_THROTTLE_MS || (total > 0L && downloaded >= total)) {
                                 lastEmitAt = now
                                 onProgress(downloaded, total)

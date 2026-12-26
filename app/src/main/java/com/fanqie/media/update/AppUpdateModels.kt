@@ -11,7 +11,22 @@ enum class UpdateSource(val label: String) {
 data class UpdateDownloadRoute(
     val label: String,
     val url: String,
+    val isDirect: Boolean = false,
 )
+
+object DirectRouteSpeedPolicy {
+    /** Fast-fail budgets for the direct-first GitHub attempt before falling back to accelerator mirrors. */
+    const val DIRECT_CONNECT_TIMEOUT_SEC: Long = 8L
+    const val DIRECT_READ_TIMEOUT_SEC: Long = 9L
+    const val DIRECT_STALL_WINDOW_MS: Long = 9_000L
+    const val DIRECT_MIN_BYTES_IN_WINDOW: Long = 64L * 1024L
+
+    fun isDirectStalled(elapsedMs: Long, downloadedBytes: Long, totalBytes: Long): Boolean {
+        if (elapsedMs < DIRECT_STALL_WINDOW_MS) return false
+        if (totalBytes > 0L && downloadedBytes >= totalBytes) return false
+        return downloadedBytes < DIRECT_MIN_BYTES_IN_WINDOW
+    }
+}
 
 data class AppUpdateInfo(
     val versionCode: Int,
@@ -98,7 +113,8 @@ object GithubMirrorPool {
 
     /**
      * Builds ordered download routes for an APK URL.
-     * For GitHub URLs: dynamic mirrors (from VPS update.json) -> built-in mirror pool -> direct GitHub fallback.
+     * For GitHub URLs: direct GitHub first (Fastly CDN edge nodes are often fastest) ->
+     * dynamic mirrors (from VPS update.json) -> built-in mirror pool as fallback.
      * For non-GitHub URLs (e.g. direct CDN/VPS): uses the direct URL without wrapping GitHub mirrors.
      */
     fun buildDownloadRoutes(
@@ -109,17 +125,20 @@ object GithubMirrorPool {
         val target = downloadUrl.trim()
         if (target.isEmpty()) return emptyList()
         if (!isGithubAssetUrl(target)) {
-            return listOf(UpdateDownloadRoute(label = "直连线路", url = target))
+            return listOf(UpdateDownloadRoute(label = "直连线路", url = target, isDirect = true))
         }
         val seenUrls = LinkedHashSet<String>()
         val routes = mutableListOf<UpdateDownloadRoute>()
 
+        if (seenUrls.add(target)) {
+            routes += UpdateDownloadRoute(label = "GitHub 直连", url = target, isDirect = true)
+        }
         var customIdx = 0
         for (mirror in dynamicMirrors) {
             val wrapped = applyMirrorPrefix(mirror, target)
             if (wrapped.isNotEmpty() && seenUrls.add(wrapped)) {
                 customIdx++
-                routes += UpdateDownloadRoute(label = "专属加速 $customIdx", url = wrapped)
+                routes += UpdateDownloadRoute(label = "专属加速 $customIdx", url = wrapped, isDirect = false)
             }
         }
         var poolIdx = 0
@@ -127,11 +146,8 @@ object GithubMirrorPool {
             val wrapped = applyMirrorPrefix(mirror, target)
             if (wrapped.isNotEmpty() && seenUrls.add(wrapped)) {
                 poolIdx++
-                routes += UpdateDownloadRoute(label = "加速线路 $poolIdx", url = wrapped)
+                routes += UpdateDownloadRoute(label = "加速线路 $poolIdx", url = wrapped, isDirect = false)
             }
-        }
-        if (seenUrls.add(target)) {
-            routes += UpdateDownloadRoute(label = "GitHub 直连", url = target)
         }
         return routes
     }

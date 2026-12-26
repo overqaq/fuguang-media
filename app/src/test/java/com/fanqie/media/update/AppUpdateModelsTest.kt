@@ -114,24 +114,39 @@ class AppUpdateModelsTest {
     }
 
     @Test
-    fun mirrorPoolBuildsPrioritizedAcceleratedRoutesForGithubAndDirectForNonGithub() {
+    fun mirrorPoolPrioritizesGithubDirectFirstThenDynamicAndBuiltInMirrors() {
         val ghUrl = "https://github.com/overqaq/fuguang-media/releases/download/v0.5.0+8/fuguang-0.5.0.apk"
         val routes = GithubMirrorPool.buildDownloadRoutes(
             downloadUrl = ghUrl,
             dynamicMirrors = listOf("https://dl.example.com/", "https://ghfast.top/"),
         )
-        assertEquals("https://dl.example.com/$ghUrl", routes[0].url)
-        assertEquals("专属加速 1", routes[0].label)
-        // Duplicate ghfast.top between dynamic and built-in is deduplicated
+        // Official GitHub direct URL is always tried FIRST (even when update.json supplies mirrors)
+        assertEquals(ghUrl, routes[0].url)
+        assertEquals("GitHub 直连", routes[0].label)
+        assertTrue(routes[0].isDirect)
+
+        // Dynamic mirrors follow as primary fallback, then built-in mirrors (deduplicated)
+        assertEquals("https://dl.example.com/$ghUrl", routes[1].url)
+        assertEquals("专属加速 1", routes[1].label)
+        assertFalse(routes[1].isDirect)
+        assertEquals("https://ghfast.top/$ghUrl", routes[2].url)
+        assertEquals("专属加速 2", routes[2].label)
         assertEquals(routes.map { it.url }.distinct().size, routes.size)
-        // Official GitHub direct URL is always the last fallback
-        assertEquals(ghUrl, routes.last().url)
-        assertEquals("GitHub 直连", routes.last().label)
+        assertTrue(routes.drop(1).none { it.isDirect })
 
         // Non-GitHub URL stays single direct route
         val direct = GithubMirrorPool.buildDownloadRoutes("https://api.example.com/v1/app/fuguang.apk")
         assertEquals(1, direct.size)
         assertEquals("https://api.example.com/v1/app/fuguang.apk", direct[0].url)
+        assertTrue(direct[0].isDirect)
+    }
+
+    @Test
+    fun directRouteSpeedPolicyDetectsStallAfterShortWindow() {
+        assertFalse(DirectRouteSpeedPolicy.isDirectStalled(elapsedMs = 5_000L, downloadedBytes = 0L, totalBytes = 20_000_000L))
+        assertTrue(DirectRouteSpeedPolicy.isDirectStalled(elapsedMs = 9_500L, downloadedBytes = 16_384L, totalBytes = 20_000_000L))
+        assertFalse(DirectRouteSpeedPolicy.isDirectStalled(elapsedMs = 9_500L, downloadedBytes = 512_000L, totalBytes = 20_000_000L))
+        assertFalse(DirectRouteSpeedPolicy.isDirectStalled(elapsedMs = 9_500L, downloadedBytes = 32_768L, totalBytes = 32_768L))
     }
 
     @Test

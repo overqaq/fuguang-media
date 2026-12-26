@@ -57,7 +57,7 @@ class AppUpdateRouteSwitchTest {
             scope = scope,
             stateFlow = stateFlow,
             routeDownloader = { _, route, onConnected, onProgress ->
-                if (route.label == "专属加速 1") {
+                if (route.label == "GitHub 直连") {
                     onConnected(sampleInfo.sizeBytes)
                     onProgress(1_000_000L, sampleInfo.sizeBytes)
                     route0Started.complete(Unit)
@@ -78,11 +78,11 @@ class AppUpdateRouteSwitchTest {
             },
         )
 
-        // 1) Start download on route 0
+        // 1) Start download on route 0 (GitHub 直连 first)
         controller.startDownload(sampleInfo, startRouteIndex = 0)
         route0Started.await()
         val beforeSwitch = stateFlow.value as AppUpdateUiState.Downloading
-        assertEquals("专属加速 1", beforeSwitch.routeLabel)
+        assertEquals("GitHub 直连", beforeSwitch.routeLabel)
         assertFalse(beforeSwitch.switchingRoute)
 
         // 2) Tap "切换加速线路" -> immediately enters switchingRoute=true without EVER emitting Idle
@@ -94,7 +94,7 @@ class AppUpdateRouteSwitchTest {
         val duringSwitch = stateFlow.value as? AppUpdateUiState.Downloading
         assertNotNull("切线中必须仍处于 Downloading 状态，不许消失", duringSwitch)
         assertTrue("切线中必须标记 switchingRoute=true 显示「正在切换中…」", duringSwitch!!.switchingRoute)
-        assertEquals("专属加速 2", duringSwitch.routeLabel)
+        assertEquals("专属加速 1", duringSwitch.routeLabel)
         assertEquals(1, duringSwitch.routeIndex)
         assertTrue("切线全过程弹窗绝不能消失", history.all { it.isDialogVisible })
 
@@ -106,7 +106,7 @@ class AppUpdateRouteSwitchTest {
         }
         val afterConnect = stateFlow.value as AppUpdateUiState.Downloading
         assertFalse(afterConnect.switchingRoute)
-        assertEquals("专属加速 2", afterConnect.routeLabel)
+        assertEquals("专属加速 1", afterConnect.routeLabel)
         assertEquals(2_500_000L, afterConnect.downloadedBytes)
 
         // 4) Download finishes -> ReadyToInstall, dialog STILL mounted continuously
@@ -132,7 +132,7 @@ class AppUpdateRouteSwitchTest {
             scope = scope,
             stateFlow = stateFlow,
             routeDownloader = { _, route, onConnected, _ ->
-                if (route.label == "专属加速 1" && !route0Ready.isCompleted) {
+                if (route.label == "GitHub 直连" && !route0Ready.isCompleted) {
                     onConnected(sampleInfo.sizeBytes)
                     route0Ready.complete(Unit)
                     CompletableDeferred<Unit>().await()
