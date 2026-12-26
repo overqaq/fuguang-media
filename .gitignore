@@ -53,3 +53,13 @@ outputs/evidence/blackaudit_20261219/*
 !outputs/evidence/blackaudit_20261219/after_phone_vod.png
 !outputs/evidence/blackaudit_20261219/after_tablet_vod.png
 !outputs/evidence/blackaudit_20261219/falsepos_dark_hero_art.png
+!docs/网站打包成源指南_20261226.md
+!outputs/evidence/vod_pipeline_20261226/
+outputs/evidence/vod_pipeline_20261226/*
+!outputs/evidence/vod_pipeline_20261226/probe_sites.py
+!outputs/evidence/vod_pipeline_20261226/candidates_all.txt
+!outputs/evidence/vod_pipeline_20261226/site_probe.json
+!outputs/evidence/vod_pipeline_20261226/vod_probe.json
+!outputs/evidence/vod_pipeline_20261226/vod_sources_gated.json
+!outputs/evidence/vod_pipeline_20261226/实测表_20261226.txt
+!outputs/evidence/vod_pipeline_20261226/新站播放直链_ffprobe.txt

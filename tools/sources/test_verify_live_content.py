@@ -37,6 +37,44 @@ def _vod(total: float = 120.0, n: int = 12) -> str:
 
 # ------------------------------------------------------------- 播放列表判定
 
+
+def test_http_get_bypasses_system_proxy():
+    """雷833：macOS 上 urllib 会跟着**会话/系统代理**走（clash-verge 把系统代理指到
+    127.0.0.1:7897，launchd 轮里实测拉播放列表全绕本地代理，整轮从 7 分钟拖到 38 分钟）。
+    内容闸必须显式直连：opener 里不许带任何生效代理，且会话里塞了 http_proxy 也不受影响。"""
+    import http.server
+    import threading
+
+    assert all(getattr(h, "proxies", {}) == {} for h in v._NO_PROXY_OPENER.handlers), \
+        "内容闸的 opener 不能带生效代理（空 ProxyHandler 或干脆没装）"
+
+    class _H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/x-mpegURL")
+            self.end_headers()
+            self.wfile.write(b"#EXTM3U\n")
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), _H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/live.m3u8"
+    saved = {k: os.environ.get(k) for k in ("http_proxy", "no_proxy", "NO_PROXY")}
+    os.environ["http_proxy"] = "http://127.0.0.1:1"   # 没人监听的端口：走代理必挂
+    os.environ.pop("no_proxy", None)                  # 不然 127.0.0.1 被豁免，测不出差别
+    os.environ.pop("NO_PROXY", None)
+    try:
+        data, err = v.http_get(url, timeout=5)
+        assert data and b"#EXTM3U" in data, f"内容闸被会话代理劫了：{err}"
+    finally:
+        for k, val in saved.items():
+            if val is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = val
+        srv.shutdown()
 def test_live_playlist_advances_is_not_a_loop():
     pl = v.parse_playlist(_live())
     assert pl.ok and not pl.is_master

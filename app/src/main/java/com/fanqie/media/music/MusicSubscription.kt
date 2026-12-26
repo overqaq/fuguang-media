@@ -44,7 +44,10 @@ data class MusicSubscription(val version: Int, val sources: List<MusicSourceConf
         }
         fun parseSource(obj: JSONObject): MusicSourceConfig {
             val id = obj.optString("id").requireName("id")
-            val base = obj.optString("base").requireName("base")
+            val rawBase = obj.optString("base").ifBlank {
+                obj.optJSONArray("urls")?.optJSONObject(0)?.optString("url").orEmpty()
+            }
+            val base = rawBase.requireName("base")
             val caps = obj.optJSONArray("caps").orEmpty().let { array ->
                 (0 until array.length()).mapNotNull { index ->
                     array.optString(index)?.uppercase()?.let { name ->

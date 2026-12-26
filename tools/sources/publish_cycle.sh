@@ -24,6 +24,8 @@ VPS="${FUGUANG_VPS:-your-vps}"
 VPS_HTTP="${FUGUANG_VPS_HTTP:-https://api.example.com}"
 VPS_VOD_DOC="/opt/crowd-latency/data/vod_sources.json"
 VPS_MUSIC_DOC="${FUGUANG_VPS_MUSIC_DOC:-/opt/crowd-latency/data/music_sources.json}"
+VPS_MANGA_DOC="${FUGUANG_VPS_MANGA_DOC:-/opt/crowd-latency/data/manga_sources.json}"
+MUSIC_BASE_URL="${FUGUANG_MUSIC_BASE_URL:-${VPS_HTTP%/}/music}"
 # 下发体签名 key：跟 VPS 上 CROWD_SOURCES_SIGN_KEY、app 里 SOURCES_HMAC_KEY 同一把。
 # 自检时用它本地复算 HMAC，确认「推上去的那份客户端能验过」。缺文件只降级不拦轮。
 SIGN_KEY_FILE="${FUGUANG_SIGN_KEY_FILE:-$HOME/fanqie-source-cycle/sources_sign.key}"
@@ -35,6 +37,7 @@ mkdir -p "$OUT"
 
 SKIP_LIVE=0
 SKIP_MUSIC=0
+SKIP_MANGA=0
 DRY=0
 GATE=1
 # 雷776：`--no-gate` 把 1.5 去重闸门和 1.7 内容闸一起跳，而**直播白名单收窄就在 1.5 里**
@@ -46,6 +49,7 @@ for arg in "$@"; do
   case "$arg" in
     --skip-live) SKIP_LIVE=1 ;;
     --skip-music) SKIP_MUSIC=1 ;;
+    --skip-manga) SKIP_MANGA=1 ;;
     --dry-run) DRY=1 ;;
     --no-gate) GATE=0 ;;
     --skip-content-gate) GATE_CONTENT=0 ;;
@@ -140,13 +144,22 @@ fi
 echo "--- 2) 点播采集源实测 ---"
 python3 tools/sources/probe_vod_round.py --out "$OUT" || echo "WARN 点播探测有源判死"
 
-# ---------- 2.5) 音乐洛雪脚本实测（定向检测员）----------
+# ---------- 2.5) 音乐实测（L1 聚合API源 + L2 洛雪脚本）----------
 if [ "$SKIP_MUSIC" = "1" ]; then
-  echo "--- 2.5) 音乐脚本检测：--skip-music 跳过 ---"
+  echo "--- 2.5) 音乐检测：--skip-music 跳过 ---"
 else
-  echo "--- 2.5) 音乐洛雪脚本实测 ---"
+  echo "--- 2.5) 音乐 L1 聚合API源 + L2 洛雪脚本实测 ---"
+  python3 tools/sources/probe_music_round.py --out "$OUT" || echo "WARN 音乐 L1 源探测有挂的"
   # 检测员用 Node 跑脚本（宿主契约跟手机端 LxRuntime 对齐），测「装得上/声明平台/给得出整首」。
-  python3 tools/sources/probe_lx_sources.py || echo "WARN 音乐脚本检测有挂的（不影响直播/点播推送）"
+  python3 tools/sources/probe_lx_sources.py || echo "WARN 音乐 L2 脚本检测有挂的（不影响 L1 推送）"
+fi
+
+# ---------- 2.6) 漫画实测（拷贝漫画多镜像 + 仓内已采集中文漫画源）----------
+if [ "$SKIP_MANGA" = "1" ]; then
+  echo "--- 2.6) 漫画检测：--skip-manga 跳过 ---"
+else
+  echo "--- 2.6) 漫画源实测 ---"
+  python3 tools/sources/probe_manga_round.py --out "$OUT" || echo "WARN 漫画探测有源判死"
 fi
 
 # ---------- 3) 合并进服务器清单 ----------
@@ -169,15 +182,54 @@ else
   echo "--- 3.5) 点播去重闸门：--no-gate 跳过 ---"
 fi
 
-# ---------- 3.6) 音乐下发清单 ----------
-MUSIC_DOC="$OUT/music_sources_${STAMP}.json"
+# ---------- 3.6) 音乐下发清单（L1+L2 合并 + 去重/死站剔除闸门）----------
+STAGED_MUSIC="$OUT/music_sources_${STAMP}.json"
 MUSIC_PUBLISH="outputs/evidence/lx_probe/publish"
 MUSIC_DOC_OK=0
-if [ "$SKIP_MUSIC" != "1" ] && python3 tools/sources/build_lx_doc.py; then
-  MUSIC_DOC="outputs/evidence/lx_probe/music_sources.json"
-  MUSIC_DOC_OK=1
+MUSIC_SCRIPTS_OK=0
+if [ "$SKIP_MUSIC" != "1" ] && [ -s "$OUT/music_probe.json" ]; then
+  echo "--- 3.6) 音乐合并 + 去重闸门 ---"
+  if python3 tools/sources/build_lx_doc.py --base-url "$MUSIC_BASE_URL"; then
+    MUSIC_SCRIPTS_OK=1
+  else
+    echo "WARN 本轮 L2 洛雪脚本无可用产物，仍下发 L1 聚合音乐源"
+  fi
+  SERVER_MUSIC_VERSION=$(curl -s --noproxy '*' --max-time 15 "$VPS_HTTP/v1/music/sources" \
+    | python3 -c "import json,sys;print(json.load(sys.stdin).get('music_version') or 0)" 2>/dev/null || echo 0)
+  python3 tools/sources/build_music_doc.py \
+    --probe "$OUT/music_probe.json" \
+    --lx-doc outputs/evidence/lx_probe/music_sources.json \
+    --server-version "$SERVER_MUSIC_VERSION" \
+    --out "$STAGED_MUSIC"
+  if [ "$GATE" = "1" ]; then
+    python3 tools/sources/dedupe_gate.py --mode music-doc --in "$STAGED_MUSIC" --out "$STAGED_MUSIC" \
+      --report "$OUT/dedupe_music_${STAMP}.json" && MUSIC_DOC_OK=1
+  else
+    MUSIC_DOC_OK=1
+  fi
 else
-  echo "WARN 本轮没产出音乐下发清单（检测全挂就保持线上那份）"
+  echo "WARN 本轮跳过或无音乐探测结果，保持线上音乐清单"
+fi
+
+# ---------- 3.7) 漫画下发清单（合并 + 去重/死站剔除闸门）----------
+STAGED_MANGA="$OUT/manga_sources_${STAMP}.json"
+MANGA_DOC_OK=0
+if [ "$SKIP_MANGA" != "1" ] && [ -s "$OUT/manga_probe.json" ]; then
+  echo "--- 3.7) 漫画合并 + 去重闸门 ---"
+  SERVER_MANGA_VERSION=$(curl -s --noproxy '*' --max-time 15 "$VPS_HTTP/v1/manga/sources" \
+    | python3 -c "import json,sys;print(json.load(sys.stdin).get('manga_version') or 0)" 2>/dev/null || echo 0)
+  python3 tools/sources/build_manga_doc.py \
+    --probe "$OUT/manga_probe.json" \
+    --server-version "$SERVER_MANGA_VERSION" \
+    --out "$STAGED_MANGA"
+  if [ "$GATE" = "1" ]; then
+    python3 tools/sources/dedupe_gate.py --mode manga-doc --in "$STAGED_MANGA" --out "$STAGED_MANGA" \
+      --report "$OUT/dedupe_manga_${STAMP}.json" && MANGA_DOC_OK=1
+  else
+    MANGA_DOC_OK=1
+  fi
+else
+  echo "WARN 本轮跳过或无漫画探测结果，保持线上漫画清单"
 fi
 
 if [ "$DRY" = "1" ]; then
@@ -192,13 +244,22 @@ scp -q "$STAGED" "$VPS:/tmp/vod_sources_${STAMP}.json"
 ssh "$VPS" "install -o crowdlatency -g crowdlatency -m 0644 /tmp/vod_sources_${STAMP}.json $VPS_VOD_DOC && rm -f /tmp/vod_sources_${STAMP}.json"
 echo "点播清单已就位 $VPS_VOD_DOC"
 
-# 音乐：脚本正文进静态目录，清单进下发口。先 .new 再 mv，同点播。
+# 音乐：L2 脚本正文进静态目录，统一清单进下发口。先传临时文件再 install 原子覆盖。
 if [ "$MUSIC_DOC_OK" = "1" ]; then
-  scp -q -r "$MUSIC_PUBLISH" "$VPS:/tmp/lx_publish_${STAMP}"
-  ssh "$VPS" "install -d -m 0755 /var/www/html/music && install -m 0644 /tmp/lx_publish_${STAMP}/*.js /var/www/html/music/ && rm -rf /tmp/lx_publish_${STAMP}"
-  scp -q "$MUSIC_DOC" "$VPS:/tmp/music_sources_${STAMP}.json"
+  if [ "$MUSIC_SCRIPTS_OK" = "1" ] && [ -d "$MUSIC_PUBLISH" ] && ls "$MUSIC_PUBLISH"/*.js >/dev/null 2>&1; then
+    scp -q -r "$MUSIC_PUBLISH" "$VPS:/tmp/lx_publish_${STAMP}"
+    ssh "$VPS" "install -d -m 0755 /var/www/html/music && install -m 0644 /tmp/lx_publish_${STAMP}/*.js /var/www/html/music/ && rm -rf /tmp/lx_publish_${STAMP}"
+  fi
+  scp -q "$STAGED_MUSIC" "$VPS:/tmp/music_sources_${STAMP}.json"
   ssh "$VPS" "install -o crowdlatency -g crowdlatency -m 0644 /tmp/music_sources_${STAMP}.json $VPS_MUSIC_DOC && rm -f /tmp/music_sources_${STAMP}.json"
-  echo "音乐脚本池已就位 $VPS_MUSIC_DOC"
+  echo "音乐清单已就位 $VPS_MUSIC_DOC"
+fi
+
+# 漫画：先传临时文件再 install 原子覆盖，同时驱动 /v1/sources (categories.manga) 与 /v1/manga/sources。
+if [ "$MANGA_DOC_OK" = "1" ]; then
+  scp -q "$STAGED_MANGA" "$VPS:/tmp/manga_sources_${STAMP}.json"
+  ssh "$VPS" "install -o crowdlatency -g crowdlatency -m 0644 /tmp/manga_sources_${STAMP}.json $VPS_MANGA_DOC && rm -f /tmp/manga_sources_${STAMP}.json"
+  echo "漫画清单已就位 $VPS_MANGA_DOC"
 fi
 
 # 直播：走 import_m3u.py（幂等，按 m3u 的 sha256 判重，同清单重复导入是 no-op）。
@@ -222,21 +283,36 @@ print(len(((d.get('categories') or {}).get('iptv') or {}).get('channels') or [])
 UNIFIED_VOD_SOURCES=$(python3 -c "
 import json;d=json.load(open('/tmp/live_check.json'))
 print(len(((d.get('categories') or {}).get('vod') or {}).get('sources') or []))" 2>/dev/null || echo "?")
+UNIFIED_MUSIC_SOURCES=$(python3 -c "
+import json;d=json.load(open('/tmp/live_check.json'))
+print(len(((d.get('categories') or {}).get('music') or {}).get('sources') or []))" 2>/dev/null || echo "?")
+UNIFIED_MANGA_SOURCES=$(python3 -c "
+import json;d=json.load(open('/tmp/live_check.json'))
+print(len(((d.get('categories') or {}).get('manga') or {}).get('sources') or []))" 2>/dev/null || echo "?")
 UNIFIED_CATS=$(python3 -c "
 import json;d=json.load(open('/tmp/live_check.json'))
 print(','.join(sorted((d.get('categories') or {}).keys())))" 2>/dev/null || echo "?")
 echo "GET /v1/vod/sources -> $VOD_CODE  vod_version=$NEW_VERSION"
-echo "GET /v1/sources     -> $LIVE_CODE  categories=[$UNIFIED_CATS] 频道数=$LIVE_CHANNELS 影视源数=$UNIFIED_VOD_SOURCES"
+echo "GET /v1/sources     -> $LIVE_CODE  categories=[$UNIFIED_CATS] 频道数=$LIVE_CHANNELS 影视=$UNIFIED_VOD_SOURCES 音乐=$UNIFIED_MUSIC_SOURCES 漫画=$UNIFIED_MANGA_SOURCES"
 [ "$VOD_CODE" = "200" ] && [ "$LIVE_CODE" = "200" ] || { echo "FATAL 下发口没通"; exit 1; }
 [ "${UNIFIED_VOD_SOURCES:-0}" -ge 1 ] 2>/dev/null || { echo "FATAL 统一清单 /v1/sources 缺少 categories.vod（影视源数=$UNIFIED_VOD_SOURCES）"; exit 1; }
+[ "${UNIFIED_MUSIC_SOURCES:-0}" -ge 1 ] 2>/dev/null || { echo "FATAL 统一清单 /v1/sources 缺少 categories.music（音乐源数=$UNIFIED_MUSIC_SOURCES）"; exit 1; }
+[ "${UNIFIED_MANGA_SOURCES:-0}" -ge 1 ] 2>/dev/null || { echo "FATAL 统一清单 /v1/sources 缺少 categories.manga（漫画源数=$UNIFIED_MANGA_SOURCES）"; exit 1; }
 
-# 音乐下发口：本轮推了就必须 200 且版本号变了；本轮没推（检测全挂）就不拦轮。
+# 音乐/漫画独立下发口兼容自检
 if [ "$MUSIC_DOC_OK" = "1" ]; then
   MUSIC_CODE=$(curl -s -o /tmp/music_check.json -w '%{http_code}' --noproxy '*' --max-time 15 "$VPS_HTTP/v1/music/sources")
   MUSIC_VERSION=$(python3 -c "import json;print(json.load(open('/tmp/music_check.json')).get('music_version'))" 2>/dev/null || echo "?")
   MUSIC_SCRIPTS=$(python3 -c "import json;print(len(json.load(open('/tmp/music_check.json')).get('scripts') or []))" 2>/dev/null || echo "?")
   echo "GET /v1/music/sources -> $MUSIC_CODE  music_version=$MUSIC_VERSION scripts=$MUSIC_SCRIPTS"
   [ "$MUSIC_CODE" = "200" ] || { echo "FATAL 音乐下发口没通"; exit 1; }
+fi
+if [ "$MANGA_DOC_OK" = "1" ]; then
+  MANGA_CODE=$(curl -s -o /tmp/manga_check.json -w '%{http_code}' --noproxy '*' --max-time 15 "$VPS_HTTP/v1/manga/sources")
+  MANGA_VERSION=$(python3 -c "import json;print(json.load(open('/tmp/manga_check.json')).get('manga_version'))" 2>/dev/null || echo "?")
+  MANGA_SRCS=$(python3 -c "import json;print(len((((json.load(open('/tmp/manga_check.json')).get('categories') or {}).get('manga') or {}).get('sources')) or []))" 2>/dev/null || echo "?")
+  echo "GET /v1/manga/sources -> $MANGA_CODE  manga_version=$MANGA_VERSION sources=$MANGA_SRCS"
+  [ "$MANGA_CODE" = "200" ] || { echo "FATAL 漫画下发口没通"; exit 1; }
 fi
 
 # 频道数必须等于白名单台数（雷776/780）：第六轮 `--no-gate` 把清单退回 336 台，
@@ -282,7 +358,9 @@ PY
 else
   echo "WARN 没有 $SIGN_KEY_FILE，跳过签名复算（下发体照样带签名，只是本地没复算）"
 fi
-python3 tools/sources/dedupe_gate.py --mode unified-json-audit --in "$LIVE_BODY" \
-  --report "$OUT/audit_live_${STAMP}.json" || { echo "FATAL 线上统一清单（直播/影视）审计不过，闸门不放行"; exit 1; }
+python3 tools/sources/dedupe_gate.py --mode unified-json-audit \
+  --require-categories iptv,vod,music,manga \
+  --in "$LIVE_BODY" \
+  --report "$OUT/audit_live_${STAMP}.json" || { echo "FATAL 线上统一清单（直播/影视/音乐/漫画）审计不过，闸门不放行"; exit 1; }
 
 echo "=== 本轮完成 $STAMP ==="

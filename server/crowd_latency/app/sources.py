@@ -89,16 +89,20 @@ from . import s4_regions, store
 SIGNATURE_HEADER = "X-Fuguang-Signature"
 SIGNATURE_PREFIX = "hmac-sha256="
 
-# Unified multi-category source pipeline (Phase 1, 2026-12-25):
+# Unified multi-category source pipeline (Phase 2, 2026-12-26):
 # Parallel category slots under top-level `categories`:
 #   - iptv:  required base category (SQLite registry)
-#   - vod:   active in Phase 1 (reads CROWD_VOD_SOURCES_PATH, single source of truth with /v1/vod/sources)
-#   - music: reserved parallel slot for Phase 2 (not enabled in Phase 1)
-#   - manga: reserved parallel slot for Phase 3 (not enabled in Phase 1)
+#   - vod:   active since Phase 1 (CROWD_VOD_SOURCES_PATH)
+#   - music: active since Phase 2 (CROWD_MUSIC_SOURCES_PATH)
+#   - manga: active since Phase 2 (CROWD_MANGA_SOURCES_PATH)
 CATEGORY_SLOTS: Tuple[str, ...] = ("iptv", "vod", "music", "manga")
-ENABLED_EXTRA_CATEGORIES: Tuple[str, ...] = ("vod",)
+ENABLED_EXTRA_CATEGORIES: Tuple[str, ...] = ("vod", "music", "manga")
 VOD_SOURCES_PATH_DEFAULT = "/opt/crowd-latency/data/vod_sources.json"
+MUSIC_SOURCES_PATH_DEFAULT = "/opt/crowd-latency/data/music_sources.json"
+MANGA_SOURCES_PATH_DEFAULT = "/opt/crowd-latency/data/manga_sources.json"
 _VOD_META_KEYS = frozenset(("vod_version", "min_client_version", "generated_at"))
+_MUSIC_META_KEYS = frozenset(("music_version", "min_client_version", "generated_at", "generatedAt"))
+_MANGA_META_KEYS = frozenset(("manga_version", "min_client_version", "generated_at"))
 
 # Client build that ships the item 18 loader.  The gate compares dotted
 # versions, so a build with 0.4.3 accepts this document.
@@ -424,12 +428,93 @@ def _load_vod_category() -> Tuple[Optional[Dict[str, Any]], int]:
         return None, 0
 
 
+def _load_music_category() -> Tuple[Optional[Dict[str, Any]], int]:
+    """Load the `categories.music` block from the shared music manifest."""
+    path = os.environ.get("CROWD_MUSIC_SOURCES_PATH", MUSIC_SOURCES_PATH_DEFAULT)
+    if not path or not os.path.isfile(path):
+        return None, 0
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            config = json.load(handle)
+        if not isinstance(config, dict):
+            raise ValueError("music config must be a JSON object")
+        raw_music = config.get("music")
+        if raw_music is None:
+            raw_music = (config.get("categories") or {}).get("music")
+        if raw_music is None:
+            raw_music = {
+                key: value for key, value in config.items() if key not in _MUSIC_META_KEYS
+            }
+        if not isinstance(raw_music, dict) or not raw_music.get("sources"):
+            raise ValueError("music sources missing or empty")
+        music = json.loads(json.dumps(raw_music))
+        if config.get("music_version") is not None:
+            try:
+                music["music_version"] = int(config["music_version"])
+            except (TypeError, ValueError):
+                music["music_version"] = str(config["music_version"])
+        gen_raw = config.get("generated_at") or config.get("generatedAt")
+        if isinstance(gen_raw, (int, float)) and gen_raw > 0:
+            generated_at = int(gen_raw)
+        else:
+            generated_at = int(os.path.getmtime(path))
+        return music, generated_at
+    except Exception as exc:  # noqa: BLE001 - degrade gracefully, never break iptv/vod
+        print(
+            f"MUSIC_CATEGORY_SKIP path={path} err={exc.__class__.__name__}: {exc}",
+            file=sys.stderr,
+            flush=True,
+        )
+        return None, 0
+
+
+def _load_manga_category() -> Tuple[Optional[Dict[str, Any]], int]:
+    """Load the `categories.manga` block from the shared manga manifest."""
+    path = os.environ.get("CROWD_MANGA_SOURCES_PATH", MANGA_SOURCES_PATH_DEFAULT)
+    if not path or not os.path.isfile(path):
+        return None, 0
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            config = json.load(handle)
+        if not isinstance(config, dict):
+            raise ValueError("manga config must be a JSON object")
+        raw_manga = config.get("manga")
+        if raw_manga is None:
+            raw_manga = (config.get("categories") or {}).get("manga")
+        if raw_manga is None:
+            raw_manga = {
+                key: value for key, value in config.items() if key not in _MANGA_META_KEYS
+            }
+        if not isinstance(raw_manga, dict) or not raw_manga.get("sources"):
+            raise ValueError("manga sources missing or empty")
+        manga = json.loads(json.dumps(raw_manga))
+        if config.get("manga_version") is not None:
+            try:
+                manga["manga_version"] = int(config["manga_version"])
+            except (TypeError, ValueError):
+                manga["manga_version"] = str(config["manga_version"])
+        gen_raw = config.get("generated_at") or config.get("generatedAt")
+        if isinstance(gen_raw, (int, float)) and gen_raw > 0:
+            generated_at = int(gen_raw)
+        else:
+            generated_at = int(os.path.getmtime(path))
+        return manga, generated_at
+    except Exception as exc:  # noqa: BLE001 - degrade gracefully, never break iptv/vod
+        print(
+            f"MANGA_CATEGORY_SKIP path={path} err={exc.__class__.__name__}: {exc}",
+            file=sys.stderr,
+            flush=True,
+        )
+        return None, 0
+
+
 # Extensible registry of non-IPTV parallel category loaders.
-# Phase 2/3 (`music`, `manga`) plug into this map without touching endpoint code.
 _EXTRA_CATEGORY_LOADERS: Dict[
     str, Callable[[], Tuple[Optional[Dict[str, Any]], int]]
 ] = {
     "vod": _load_vod_category,
+    "music": _load_music_category,
+    "manga": _load_manga_category,
 }
 
 
@@ -449,10 +534,12 @@ def _load_extra_categories() -> Tuple[Dict[str, Dict[str, Any]], int]:
     return extra, max_generated_at
 
 
-def _version_projection_vod(vod: Dict[str, Any]) -> Dict[str, Any]:
-    """Timestamp-free VOD projection so quiet timestamp refreshes do not churn version."""
-    projected = json.loads(json.dumps(vod))
+def _version_projection_category(block: Dict[str, Any]) -> Dict[str, Any]:
+    """Timestamp-free projection for vod/music/manga so quiet refreshes do not churn version."""
+    projected = json.loads(json.dumps(block))
     projected.pop("generated_at", None)
+    projected.pop("generatedAt", None)
+    projected.pop("probed_at", None)
     for src in projected.get("sources") or []:
         if not isinstance(src, dict):
             continue
@@ -470,11 +557,7 @@ def version_for_channels(
     if extra_categories:
         proj: Dict[str, Any] = {"iptv": _version_projection(channels)}
         for cat_name in sorted(extra_categories):
-            cat_block = extra_categories[cat_name]
-            if cat_name == "vod":
-                proj["vod"] = _version_projection_vod(cat_block)
-            else:
-                proj[cat_name] = cat_block
+            proj[cat_name] = _version_projection_category(extra_categories[cat_name])
         raw = canonical_json(proj).encode("utf-8")
     else:
         raw = canonical_json(_version_projection(channels)).encode("utf-8")
@@ -670,6 +753,48 @@ def validate_wire_document(document: Dict[str, Any]) -> None:
             urls = src.get("urls")
             if not api_base and not (isinstance(urls, list) and urls):
                 raise ValueError(f"wire vod source {sid!r} missing api_base/urls")
+    if "music" in categories:
+        music = categories["music"]
+        if not isinstance(music, dict):
+            raise ValueError("wire categories.music must be an object")
+        music_sources = music.get("sources")
+        if not isinstance(music_sources, list) or not music_sources:
+            raise ValueError("wire categories.music.sources must be a non-empty list")
+        seen_music_ids: set = set()
+        for src in music_sources:
+            if not isinstance(src, dict):
+                raise ValueError("wire music source is not an object")
+            sid = str(src.get("id") or "").strip()
+            if not sid:
+                raise ValueError("wire music source missing id")
+            if sid.lower() in seen_music_ids:
+                raise ValueError(f"wire music duplicate source id: {sid!r}")
+            seen_music_ids.add(sid.lower())
+            base = str(src.get("base") or "").strip()
+            urls = src.get("urls")
+            if not base and not (isinstance(urls, list) and urls):
+                raise ValueError(f"wire music source {sid!r} missing base/urls")
+    if "manga" in categories:
+        manga = categories["manga"]
+        if not isinstance(manga, dict):
+            raise ValueError("wire categories.manga must be an object")
+        manga_sources = manga.get("sources")
+        if not isinstance(manga_sources, list) or not manga_sources:
+            raise ValueError("wire categories.manga.sources must be a non-empty list")
+        seen_manga_ids: set = set()
+        for src in manga_sources:
+            if not isinstance(src, dict):
+                raise ValueError("wire manga source is not an object")
+            sid = str(src.get("id") or "").strip()
+            if not sid:
+                raise ValueError("wire manga source missing id")
+            if sid.lower() in seen_manga_ids:
+                raise ValueError(f"wire manga duplicate source id: {sid!r}")
+            seen_manga_ids.add(sid.lower())
+            api_base = str(src.get("api_base") or "").strip()
+            urls = src.get("urls")
+            if not api_base and not (isinstance(urls, list) and urls):
+                raise ValueError(f"wire manga source {sid!r} missing api_base/urls")
 
 
 def build_payload_with_meta(
@@ -715,6 +840,9 @@ def build_payload_with_meta(
     meta: Dict[str, Any] = {
         "categories": list(categories.keys()),
         "vod_sources": len((categories.get("vod") or {}).get("sources") or []),
+        "music_sources": len((categories.get("music") or {}).get("sources") or []),
+        "music_scripts": len((categories.get("music") or {}).get("scripts") or []),
+        "manga_sources": len((categories.get("manga") or {}).get("sources") or []),
     }
     return body, version, len(channels), meta
 

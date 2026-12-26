@@ -1,6 +1,18 @@
 package com.fanqie.media.manga
 import android.util.Log
 import org.json.*
+object MangaSourceIds {
+    /**
+     * 规范化漫画进度/书架/历史的存储 sourceId：
+     * - 绑定稳定源 ID，绝不绑定域名或镜像 URL；
+     * - 将统一清单新稳定 ID `src-manga-copymanga` 与存量 `manga-copymanga` 映射到同一存储键，
+     *   确保切源、换域名或从旧版升级后用户书架与阅读进度 100% 不丢失。
+     */
+    fun storageId(sourceId: String): String = when (sourceId.trim().lowercase()) {
+        "src-manga-copymanga", "manga-copymanga" -> CopyMangaSource.ID
+        else -> sourceId.trim()
+    }
+}
 data class MangaSourceConfig(
     val id: String, val name: String, val protocol: String, val apiBase: String, val mirrors: List<String>, val headers: Map<String, String>,
     val rateIntervalMs: Long, val imageResolution: String, val priority: Int, val nsfw: Boolean, val enabledByDefault: Boolean) {
@@ -53,10 +65,19 @@ data class MangaSubscription(val version: Int, val sources: List<MangaSourceConf
             val protocol = obj.optString("protocol").requireNotBlank("protocol")
             val apiBase = obj.optString("api_base").requireNotBlank("api_base")
             require(apiBase.startsWith("https://") || apiBase.startsWith("http://")) { "api_base 必须是 http(s) 绝对地址: $apiBase" }
-            val mirrors = obj.optJSONArray("mirrors").orEmpty().let { array -> (0 until array.length())
+            val rawMirrors = obj.optJSONArray("mirrors").orEmpty().let { array -> (0 until array.length())
                     .mapNotNull { array.optString(it)?.trim()?.removePrefix("https://")?.removePrefix("http://")?.trimEnd('/') }
                     .filter { it.isNotBlank() }
-            }.ifEmpty {
+            }
+            val urlMirrors = obj.optJSONArray("urls").orEmpty().let { array ->
+                (0 until array.length()).mapNotNull { idx ->
+                    val item = array.optJSONObject(idx) ?: return@mapNotNull null
+                    if (item.optString("state").equals("dead", ignoreCase = true)) return@mapNotNull null
+                    item.optString("url").trim().takeIf { it.contains("://") }
+                        ?.substringAfter("://")?.substringBefore("/")?.trim()?.takeIf { it.isNotBlank() }
+                }
+            }
+            val mirrors = (rawMirrors + urlMirrors).distinct().ifEmpty {
                 listOf(apiBase.substringAfter("://").substringBefore("/"))
             }
             val headers = obj.optJSONObject("headers")?.let { o ->

@@ -150,6 +150,14 @@ def pick_variant(master_text: str, base_url: str) -> str:
     return ""
 
 
+# 雷833：探测必须直连，不挂代理（工单坑条款同雷727）。
+# macOS 上 `urllib.request.urlopen` 会自动读**系统代理**（`getproxies()` → `_scproxy`），
+# clash-verge 把系统代理指到 127.0.0.1:7897 后，国内 CDN 全绕本地代理：
+# 实测内容闸一轮从 7 分钟拖到 35+ 分钟，还多出 `RemoteDisconnected` 误判（unverified 变多）。
+# 同一个坑在 curl 那边早就用 `--noproxy '*'` 隔开了，urllib 这边一直裸奔。
+_NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def http_get(url: str, timeout: float, retries: int = 1, gap: float = 2.0) -> Tuple[Optional[bytes], str]:
     """拉一次播放列表。
 
@@ -161,7 +169,7 @@ def http_get(url: str, timeout: float, retries: int = 1, gap: float = 2.0) -> Tu
     for attempt in range(attempts):
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+            with _NO_PROXY_OPENER.open(req, timeout=timeout) as resp:  # noqa: S310
                 return resp.read(), ""
         except Exception as exc:  # noqa: BLE001 网络层什么都可能抛，统一成错误串
             last_err = f"{type(exc).__name__}:{getattr(exc, 'reason', '') or exc}"[:160]

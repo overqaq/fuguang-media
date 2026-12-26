@@ -90,6 +90,43 @@ class SubscriptionTypeMapTest {
             MediaType.ANIME to setOf(41, 42),
             MediaType.SHORT to setOf(45, 44, 47, 49, 50, 46, 48),
         ),
+        // 2026-12-26 网站打包成源一期：360/非凡/量子 + 网站 API 化网关（独播库/可可影视/努努影院）
+        "src-360" to mapOf(
+            MediaType.MOVIE to setOf(6),
+            MediaType.TV to setOf(13),
+            MediaType.ANIME to setOf(29),
+            MediaType.SHORT to setOf(46, 28),
+        ),
+        "src-ffzy" to mapOf(
+            MediaType.MOVIE to setOf(6),
+            MediaType.TV to setOf(13),
+            MediaType.ANIME to setOf(25),
+            MediaType.SHORT to setOf(36),
+        ),
+        "src-liangzi" to mapOf(
+            MediaType.MOVIE to setOf(6),
+            MediaType.TV to setOf(13),
+            MediaType.ANIME to setOf(25),
+            MediaType.SHORT to setOf(46, 49, 52),
+        ),
+        "src-duboku" to mapOf(
+            MediaType.MOVIE to setOf(1),
+            MediaType.TV to setOf(2),
+            MediaType.ANIME to setOf(4),
+            MediaType.SHORT to setOf(6),
+        ),
+        "src-keke" to mapOf(
+            MediaType.MOVIE to setOf(1),
+            MediaType.TV to setOf(2),
+            MediaType.ANIME to setOf(4),
+            MediaType.SHORT to setOf(6),
+        ),
+        "src-nnyy" to mapOf(
+            MediaType.MOVIE to setOf(1),
+            MediaType.TV to setOf(2),
+            MediaType.ANIME to setOf(4),
+            MediaType.SHORT to setOf(6),
+        ),
     )
 
     /** 实测返回 0 条（或近乎 0）的父分类，指过去就是死映射。 */
@@ -105,6 +142,12 @@ class SubscriptionTypeMapTest {
         // 光速的电影 1 条 / 电视剧 0 条 / 动漫 0 条同理。
         "src-baofeng" to setOf(20, 30, 39),
         "src-guangsu" to setOf(1, 2, 4),
+        "src-360" to setOf(1, 2, 4),
+        "src-ffzy" to setOf(1, 2, 4),
+        "src-liangzi" to setOf(1, 2, 4),
+        "src-duboku" to emptySet(),
+        "src-keke" to emptySet(),
+        "src-nnyy" to emptySet(),
     )
 
     @Test

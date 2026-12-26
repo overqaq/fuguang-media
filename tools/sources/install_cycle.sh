@@ -31,8 +31,11 @@ sync_out() {
   # tools/prefilter 必须一起同步：refresh_live_list.sh 靠它探线，dedupe_gate.py 也
   # import 它的 normalize_channel（跟端上 ChannelNormalizer 同一口径）。少了它
   # 直播轮会默默 WARN 后继续用旧清单（set -e 被 `|| echo WARN` 吃了）。
-  for path in tools/sources tools/liveaudit tools/vod tools/prefilter server/source_intake server/crowd_latency/app checks app/src/main/assets/iptv app/src/main/assets/subscription.json; do
+  # app/src/main/assets/lx 必须一起同步（雷850）：否则镜像里 probe_lx_sources.py
+  # 8/8 全部报「取不到脚本正文」，音乐脚本周期永远产不出新清单。
+  for path in tools/sources tools/liveaudit tools/vod tools/prefilter server/source_intake server/crowd_latency/app checks app/src/main/assets/iptv app/src/main/assets/lx app/src/main/assets/subscription.json; do
     [ -e "$ROOT/$path" ] || continue
+    mkdir -p "$MIRROR/$(dirname "$path")"
     rsync -a --delete --exclude '__pycache__' --exclude '*.pyc' --exclude 'out/' \
       "$ROOT/$path" "$MIRROR/$(dirname "$path")/"
   done

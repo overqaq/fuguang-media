@@ -34,8 +34,13 @@ SUBSCRIPTION = os.path.join(REPO_ROOT, "app/src/main/assets/subscription.json")
 DOH = "https://dns.alidns.com/resolve"
 
 
-def doh_ip(host: str) -> str | None:
-    """DoH 拿真 IP，绕开本机 TUN 的 fake-ip 劫持。"""
+def doh_ips(host: str, limit: int = 3) -> list[str]:
+    """DoH 拿真 IP 列表，绕开本机 TUN 的 fake-ip 劫持。
+
+    必须拿全部：很多采集站 GSLB 轮转回一堆 IP，此中夹着死节点（360zy.com
+    同时发 222.167.34.131（通）和 66.11.117.122（不通）），只取第一条会把好站误杀。
+    """
+    ips: list[str] = []
     try:
         out = subprocess.run(
             ["curl", "-s", "--noproxy", "*", "--max-time", "5",
@@ -46,11 +51,17 @@ def doh_ip(host: str) -> str | None:
         answers = data.get("Answer") or []
         for a in answers:
             ip = a.get("data", "")
-            if re.fullmatch(r"\d+(\.\d+){3}", ip):
-                return ip
+            if re.fullmatch(r"\d+(\.\d+){3}", ip) and ip not in ips:
+                ips.append(ip)
     except Exception:  # noqa: BLE001 - 探测脚本，任何失败都当拿不到 IP
-        return None
-    return None
+        return []
+    return ips[:limit]
+
+
+def doh_ip(host: str) -> str | None:
+    """第一条真 IP（兼容旧调用；探测请用 doh_ips 全试）。"""
+    ips = doh_ips(host, limit=1)
+    return ips[0] if ips else None
 
 
 def curl_json(url: str, ip: str, timeout: int) -> tuple[int, float, str]:
@@ -97,14 +108,20 @@ def probe_source(source: dict, timeout: int) -> dict:
         "playable_sample": False,
         "note": "",
     }
-    ip = doh_ip(host)
-    if not ip:
+    ips = doh_ips(host)
+    if not ips:
         row["note"] = "DoH 拿不到 IP"
         return row
-    row["ip"] = ip
+    row["ips_seen"] = len(ips)
 
-    # ① 列表接口活着吗 + ② 有没有内容
-    code, ttfb, body = curl_json(f"{api.rstrip('/')}/?ac=list{suffix}&pg=1", ip, timeout)
+    # ① 列表接口活着吗 + ② 有没有内容（GSLB 轮转里夹死节点，逐 IP 试到通为止）
+    code, ttfb, body = 0, 0, ""
+    for ip in ips:
+        row["ip"] = ip
+        code, ttfb, body = curl_json(f"{api.rstrip('/')}/?ac=list{suffix}&pg=1", ip, timeout)
+        if code // 100 == 2:
+            break
+        row["note"] = f"列表接口 HTTP {code}"
     row["http_code"], row["ttfb_ms"] = code, ttfb
     if code // 100 != 2:
         row["note"] = f"列表接口 HTTP {code}"
@@ -121,7 +138,7 @@ def probe_source(source: dict, timeout: int) -> dict:
 
     # ③ 能不能给出可播直链（跟 app 首页同口径：ac=detail&t=<分类>&by=score）
     code2, _, body2 = curl_json(
-        f"{api.rstrip('/')}/?ac=detail{suffix}&pg=1&by=score", ip, timeout,
+        f"{api.rstrip('/')}/?ac=detail{suffix}&pg=1&by=score", row["ip"], timeout,
     )
     if code2 // 100 != 2:
         row["note"] = f"detail 接口 HTTP {code2}"
@@ -142,10 +159,35 @@ def probe_source(source: dict, timeout: int) -> dict:
     return row
 
 
+def probe_with_rescue(source: dict, timeout: int, retries: int = 1, pause: float = 1.5) -> dict:
+    """一轮探不到不等于站死了：对失败的源再探 N 轮（雷775b 同源坑）。
+
+    maccms 站经常偶发挂（GSLB 死节点、瞬时限流、360zy 这种隔一次空一次），
+    单轮失败会被 build_vod_doc 写成 state=dead 并被闸门剔除，好站就这么从线上掉下去。
+    只要任一轮活了就算活，并记下重试次数和首轮失败原因。
+    """
+    row = probe_source(source, timeout)
+    for attempt in range(1, retries + 1):
+        if row["alive"]:
+            break
+        time.sleep(pause)
+        again = probe_source(source, timeout)
+        if again["alive"]:
+            again["retries"] = attempt
+            again["first_note"] = row.get("note") or ""
+            row = again
+        elif attempt == retries:
+            again["retries"] = attempt
+            again["first_note"] = row.get("note") or ""
+            row = again
+    return row
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(REPO_ROOT, "outputs/evidence/source_cycle"))
     ap.add_argument("--timeout", type=int, default=8)
+    ap.add_argument("--retries", type=int, default=1, help="判死源补探轮数（默认 1 轮）")
     args = ap.parse_args()
 
     with open(SUBSCRIPTION, encoding="utf-8") as fh:
@@ -157,12 +199,13 @@ def main() -> int:
 
     os.makedirs(args.out, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        rows = list(pool.map(lambda s: probe_source(s, args.timeout), sources))
+        rows = list(pool.map(lambda s: probe_with_rescue(s, args.timeout, args.retries), sources))
 
     doc = {
         "generated_at": int(time.time()),
         "generated_at_human": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "method": "DoH + curl --resolve 直连（绕本机 TUN fake-ip）",
+        "method": "DoH + curl --resolve 直连（绕本机 TUN fake-ip）；判死源补探 "
+                  f"{args.retries} 轮（瞬时挂不算死）",
         "subscription_version": sub.get("version"),
         "sources": rows,
     }
@@ -171,12 +214,15 @@ def main() -> int:
         json.dump(doc, fh, ensure_ascii=False, indent=2)
 
     alive = [r for r in rows if r["alive"]]
+    rescued = [r for r in rows if r.get("retries") and r["alive"]]
     print(f"{'源':12} {'活':3} {'HTTP':5} {'TTFB':>7} {'total':>7} {'可播链':5} 备注")
     for r in rows:
         print(f"{r['name']:12} {'是' if r['alive'] else '否':3} {r['http_code']:>5} "
               f"{str(r['ttfb_ms']) + 'ms':>7} {r['total']:>7} "
-              f"{'有' if r['playable_sample'] else '无':5} {r['note']}")
-    print(f"\n合计 {len(rows)} 条，可播 {len(alive)} 条 -> {out_path}")
+              f"{'有' if r['playable_sample'] else '无':5} {r['note']}"
+              + (f"（补探第{r['retries']}轮才活，首轮：{r.get('first_note')}）"
+                 if r.get("retries") and r["alive"] else ""))
+    print(f"\n合计 {len(rows)} 条，可播 {len(alive)} 条（其中补探救回 {len(rescued)} 条）-> {out_path}")
     return 0 if alive else 2
 
 

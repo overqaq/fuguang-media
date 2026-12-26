@@ -9,14 +9,20 @@ import com.fanqie.media.source.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
 data class MusicScriptEntry(val url: String, val name: String, val version: String, val sha256: String, val platforms: List<String>, val qualities: List<String>, val health: Double)
-data class MusicRemotePayload(override val version: String, override val minClientVersion: String, val scripts: List<MusicScriptEntry>, override val generatedAt: Long = 0L) : TieredDocument {
-    override val entryCount: Int get() = scripts.size
+data class MusicRemotePayload(
+    override val version: String, override val minClientVersion: String, val scripts: List<MusicScriptEntry>,
+    override val generatedAt: Long = 0L, val subscription: MusicSubscription? = null,
+) : TieredDocument {
+    override val entryCount: Int get() = scripts.size + (subscription?.sources?.size ?: 0)
 }
 object MusicWireParser : TieredWireParser<MusicRemotePayload> {
     override fun parseNetwork(json: String): Result<MusicRemotePayload> = runCatching {
         val root = JSONObject(json)
-        val array = root.optJSONArray(FIELD_SCRIPTS) ?: error("缺 $FIELD_SCRIPTS")
-        val scripts = (0 until array.length()).mapNotNull { i -> val obj = array.optJSONObject(i) ?: return@mapNotNull null
+        val musicBlock = root.optJSONObject("categories")?.optJSONObject("music")
+        val subscription = musicBlock?.let { MusicSubscription.parseBlock(it) }?.takeIf { it.sources.isNotEmpty() }
+        val array = musicBlock?.optJSONArray(FIELD_SCRIPTS) ?: root.optJSONArray(FIELD_SCRIPTS)
+        val scripts = if (array == null) emptyList() else (0 until array.length()).mapNotNull { i ->
+            val obj = array.optJSONObject(i) ?: return@mapNotNull null
             val url = obj.optString("url").trim()
             if (!url.startsWith("http")) return@mapNotNull null
             MusicScriptEntry(
@@ -32,12 +38,17 @@ object MusicWireParser : TieredWireParser<MusicRemotePayload> {
                 },
                 health = obj.optDouble("health", 0.0),)
         }
-        check(scripts.isNotEmpty()) { "$FIELD_SCRIPTS 为空" }
+        check(scripts.isNotEmpty() || subscription != null) { "$FIELD_SCRIPTS 与 categories.music.sources 均为空" }
+        val ver = musicBlock?.optString(FIELD_MUSIC_VERSION).orEmpty()
+            .ifBlank { root.optString(FIELD_MUSIC_VERSION) }
+            .ifBlank { root.optString("version") }
+            .ifBlank { subscription?.version?.takeIf { it > 0 }?.toString().orEmpty() }
         MusicRemotePayload(
-            version = root.optString(FIELD_MUSIC_VERSION).ifBlank { root.optString("version") },
+            version = ver,
             minClientVersion = root.optString("min_client_version").ifBlank { root.optString("min_client") }.trim(),
             scripts = scripts,
-            generatedAt = root.optLong("generatedAt", 0L),)
+            generatedAt = root.optLong("generatedAt", 0L),
+            subscription = subscription,)
     }
     override fun parseBuiltin(json: String?): MusicRemotePayload = MusicRemotePayload(version = "", minClientVersion = "", scripts = emptyList())
     private const val FIELD_SCRIPTS = "scripts"
@@ -46,18 +57,29 @@ object MusicWireParser : TieredWireParser<MusicRemotePayload> {
 class MusicRemoteDelivery(private val context: Context) {
     private val appContext = context.applicationContext
     private var fetcher: TieredFetcher<MusicRemotePayload>? = null
-    suspend fun refresh(store: LxSourceStore): Int = withContext(Dispatchers.IO) {
-        val loaded = runCatching { loader().load() }.getOrElse { error ->
-            Log.i(TAG, "MUSIC_DISPATCH_FAIL reason=${error.javaClass.simpleName}")
-            return@withContext 0
-        }
+    private var unifiedFetcher: TieredFetcher<MusicRemotePayload>? = null
+    suspend fun refresh(store: LxSourceStore): Int = refreshUnified(store).first
+    suspend fun refreshUnified(store: LxSourceStore): Pair<Int, MusicSubscription?> = withContext(Dispatchers.IO) {
+        val loaded = loadFromUnifiedOrDedicated() ?: return@withContext (0 to null)
         val payload = loaded.document
-        val applied = if (loaded.origin == SourceOrigin.NETWORK) apply(payload, store) else 0
+        val applied = if (loaded.origin != SourceOrigin.BUILTIN) apply(payload, store) else 0
+        val remoteSub = if (loaded.origin != SourceOrigin.BUILTIN) payload.subscription else null
         Log.i(
             TAG,
-            "MUSIC_DISPATCH_APPLY tier=${loaded.origin.wire} music_version=${payload.version} " + "scripts=${payload.scripts.size} applied=$applied reason=${loaded.reason}"
+            "MUSIC_DISPATCH_APPLY tier=${loaded.origin.wire} music_version=${payload.version} " +
+                "sources=${remoteSub?.sources?.size ?: 0} scripts=${payload.scripts.size} applied=$applied reason=${loaded.reason}"
         )
-        applied
+        applied to remoteSub
+    }
+    private suspend fun loadFromUnifiedOrDedicated(): TieredLoadResult<MusicRemotePayload>? {
+        val unified = runCatching { unifiedLoader().load() }.getOrNull()
+        if (unified != null && unified.origin != SourceOrigin.BUILTIN && unified.document.entryCount > 0) {
+            return unified
+        }
+        return runCatching { loader().load() }.getOrElse { error ->
+            Log.i(TAG, "MUSIC_DISPATCH_FAIL reason=${error.javaClass.simpleName}")
+            null
+        }
     }
     private suspend fun apply(payload: MusicRemotePayload, store: LxSourceStore): Int {
         val have = store.all().map { it.sha256 }.filter { it.isNotBlank() }.toSet()
@@ -73,6 +95,24 @@ class MusicRemoteDelivery(private val context: Context) {
                 }
             }
         return applied
+    }
+    private fun unifiedLoader(): TieredFetcher<MusicRemotePayload> {
+        unifiedFetcher?.let { return it }
+        return synchronized(this) {
+            unifiedFetcher ?: TieredFetcher(
+                config = SourceBuildConfig.current(),
+                consent = (appContext as? FanqieApp)?.consentStore ?: DenyConsent,
+                transport = LazyTransport(),
+                cache = FileSourceCache(appContext),
+                builtinJson = { null },
+                parser = MusicWireParser,
+                elapsedClock = { android.os.SystemClock.elapsedRealtime() },
+                bootMarker = { com.fanqie.media.source.BootMarker.current(appContext) },
+                logger = { line -> Log.i(TAG, line) },
+                logPrefix = "MUSIC_UNIFIED",
+                versionLabel = "music_version",
+            ).also { unifiedFetcher = it }
+        }
     }
     private fun loader(): TieredFetcher<MusicRemotePayload> {
         fetcher?.let { return it }

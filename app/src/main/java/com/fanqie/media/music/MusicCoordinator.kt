@@ -69,7 +69,20 @@ class MusicCoordinator(
     fun refreshDispatch() {
         scope.launch {
             delay(DISPATCH_DELAY_MS)
-            val applied = MusicRemoteDelivery(appContext).refresh(lxStore)
+            val (applied, remoteSub) = MusicRemoteDelivery(appContext).refreshUnified(lxStore)
+            if (remoteSub != null && remoteSub.sources.isNotEmpty()) {
+                val merged = sourceStore.merge(remoteSub.sources)
+                repository = MusicRepository(merged, transport)
+                val nextCharts = remoteSub.charts.ifEmpty { charts }
+                charts = nextCharts
+                _state.update {
+                    it.copy(
+                        charts = nextCharts,
+                        sources = merged.map { source -> source.id to source.name },
+                        lxScripts = lxScripts(),
+                    )
+                }
+            }
             if (applied > 0) {
                 lxEngine.release()
                 _state.update { it.copy(lxScripts = lxScripts()) }

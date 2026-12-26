@@ -67,6 +67,22 @@ DEFAULT_RULES_DICT: Dict[str, Any] = {
         "drop_dead_sources": False,
         "min_sources": 1,
     },
+    "music": {
+        "dedupe_by": ["id", "name"],
+        "merge_same_name_urls": True,
+        "max_urls_per_source": 5,
+        "dedupe_charts_by": ["id"],
+        "drop_dead_sources": False,
+        "min_sources": 1,
+        "min_scripts": 0,
+    },
+    "manga": {
+        "dedupe_by": ["id", "api_base", "name"],
+        "merge_same_name_urls": True,
+        "max_urls_per_source": 5,
+        "drop_dead_sources": False,
+        "min_sources": 1,
+    },
 }
 
 
@@ -759,6 +775,475 @@ def dedupe_vod(doc: Dict[str, Any], rules: Dict[str, Any]) -> Tuple[Dict[str, An
     return doc, report
 
 
+def _load_media_identity():
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import media_identity  # noqa: PLC0415
+
+    return media_identity
+
+
+def _extract_generic_urls(
+    src: Dict[str, Any], primary_field: str = "api_base", mirrors_are_hosts: bool = False
+) -> List[Dict[str, Any]]:
+    """抽取音乐/漫画源的统一 urls[]（兼容仅带 base/api_base + mirrors 的旧结构）。"""
+    src_state = "dead" if _vod_source_is_dead(src) else str(src.get("state") or "alive").strip().lower() or "alive"
+    src_name = str(src.get("name") or src.get("id") or "")
+    measured_ms = src.get("measured_ms")
+    measured_at = src.get("measured_at")
+    raw_entries: List[Dict[str, Any]] = []
+
+    explicit_norms: set = set()
+    if isinstance(src.get("urls"), list) and src["urls"]:
+        for idx, item in enumerate(src["urls"], start=1):
+            if isinstance(item, dict) and item.get("url"):
+                e = dict(item)
+                e["url"] = str(e["url"]).strip()
+                e.setdefault("state", src_state)
+                e.setdefault("rank", idx)
+                e.setdefault("source", src_name)
+                if measured_ms is not None and "latencyMs" not in e:
+                    e["latencyMs"] = measured_ms
+                raw_entries.append(e)
+                explicit_norms.add(normalize_url(e["url"]))
+            elif isinstance(item, str) and item.strip():
+                u_str = item.strip()
+                raw_entries.append({"url": u_str, "rank": idx, "state": src_state, "source": src_name})
+                explicit_norms.add(normalize_url(u_str))
+
+    primary = str(src.get(primary_field) or src.get("api_base") or src.get("base") or "").strip()
+    api_path = ""
+    if primary:
+        parts = urlsplit(primary)
+        api_path = parts.path
+        if normalize_url(primary) not in explicit_norms:
+            e0: Dict[str, Any] = {"url": primary, "rank": 1, "state": src_state, "source": src_name}
+            if measured_ms is not None:
+                e0["latencyMs"] = measured_ms
+            if measured_at:
+                e0["evidence"] = {"at": int(measured_at), "stage": "ok" if src_state == "alive" else "dead"}
+            raw_entries.insert(0, e0)
+
+    for idx, mirror in enumerate(src.get("mirrors") or [], start=2):
+        m = str(mirror or "").strip()
+        if not m:
+            continue
+        if mirrors_are_hosts and "://" not in m:
+            m_url = f"https://{m.rstrip('/')}{api_path}"
+        else:
+            m_url = m
+        if normalize_url(m_url) not in explicit_norms:
+            raw_entries.append({"url": m_url, "rank": idx, "state": src_state, "source": src_name})
+
+    by_norm: Dict[str, Dict[str, Any]] = {}
+    for entry in raw_entries:
+        u = str(entry.get("url") or "").strip()
+        if not u:
+            continue
+        nu = normalize_url(u)
+        prev = by_norm.get(nu)
+        if prev is None or _vod_url_sort_key(entry) < _vod_url_sort_key(prev):
+            by_norm[nu] = entry
+    return list(by_norm.values())
+
+
+# ------------------------------------------------------------ 音乐下发体
+
+def dedupe_music(doc: Dict[str, Any], rules: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """音乐去重闸门：
+    1) L1 sources[] 稳定 ID（src-music-*），同名多站合并 urls[]，剔死站；
+    2) charts[] 跟随合并重映射，若指向死站则改绑支持 chart 的最高优活源；
+    3) L2 scripts[] 稳定 ID（src-lx-*），同名去重并剔除死脚本/低健康度脚本。
+    """
+    mi = _load_media_identity()
+    music = doc.get("music") or (doc.get("categories") or {}).get("music") or doc
+    sources = list(music.get("sources") or [])
+    scripts = list(music.get("scripts") or [])
+    keys_enabled = [k for k in rules.get("dedupe_by", ["id", "name"]) if k]
+    merge_urls = bool(rules.get("merge_same_name_urls", True))
+    max_urls = int(rules.get("max_urls_per_source", 5) or 5)
+    drop_dead = bool(rules.get("drop_dead_sources", False))
+
+    report: Dict[str, Any] = {
+        "mode": "music",
+        "sources_in": len(sources),
+        "scripts_in": len(scripts),
+        "rules": keys_enabled,
+        "merge_same_name_urls": merge_urls,
+        "drop_dead_sources": drop_dead,
+        "merges": [],
+        "dropped_sources": [],
+        "dropped_dead_sources": [],
+        "dropped_scripts": [],
+        "repaired_charts": [],
+    }
+
+    # 1) L1 sources 并查集去重合并
+    uf = _Union(len(sources))
+    by_key: Dict[Tuple[str, str], int] = {}
+    extracted_urls: List[List[Dict[str, Any]]] = []
+    orig_ids: List[str] = []
+
+    for idx, src in enumerate(sources):
+        orig_id = str(src.get("id") or "").strip()
+        orig_ids.append(orig_id)
+        stable_id = mi.stable_music_source_id(str(src.get("name") or orig_id), orig_id)
+        urls = _extract_generic_urls(src, primary_field="base")
+        extracted_urls.append(urls)
+        if "id" in keys_enabled and stable_id:
+            k = ("id", stable_id.lower())
+            if k in by_key:
+                uf.union(idx, by_key[k])
+            else:
+                by_key[k] = idx
+        if "name" in keys_enabled:
+            norm_name = mi.normalize_music_source_name(str(src.get("name") or ""))
+            if norm_name:
+                k = ("name", norm_name)
+                if k in by_key:
+                    uf.union(idx, by_key[k])
+                else:
+                    by_key[k] = idx
+        if "base" in keys_enabled:
+            for u in urls:
+                nu = normalize_url(str(u.get("url") or ""))
+                if nu:
+                    k = ("base", nu)
+                    if k in by_key:
+                        uf.union(idx, by_key[k])
+                    else:
+                        by_key[k] = idx
+
+    groups: Dict[int, List[int]] = {}
+    for idx in range(len(sources)):
+        groups.setdefault(uf.find(idx), []).append(idx)
+
+    kept: List[Dict[str, Any]] = []
+    id_remap: Dict[str, str] = {}
+
+    for _root, members in sorted(groups.items(), key=lambda kv: min(kv[1])):
+        members_sorted = sorted(members, key=lambda i: _vod_keeper_sort_key(i, sources[i]))
+        keeper_idx = members_sorted[0]
+        keeper = json.loads(json.dumps(sources[keeper_idx]))
+        keeper_orig_id = orig_ids[keeper_idx]
+        keeper_stable_id = mi.stable_music_source_id(
+            str(keeper.get("name") or keeper_orig_id), keeper_orig_id
+        )
+        keeper["id"] = keeper_stable_id
+        if keeper_orig_id:
+            id_remap[keeper_orig_id] = keeper_stable_id
+
+        url_by_norm: Dict[str, Dict[str, Any]] = {}
+        for u in extracted_urls[keeper_idx]:
+            nu = normalize_url(str(u.get("url") or ""))
+            if nu and (nu not in url_by_norm or _vod_url_sort_key(u) < _vod_url_sort_key(url_by_norm[nu])):
+                url_by_norm[nu] = dict(u)
+
+        for other_idx in members_sorted[1:]:
+            other = sources[other_idx]
+            other_id = orig_ids[other_idx]
+            if other_id:
+                id_remap[other_id] = keeper_stable_id
+            added_urls = 0
+            if merge_urls:
+                for u in extracted_urls[other_idx]:
+                    nu = normalize_url(str(u.get("url") or ""))
+                    if not nu:
+                        continue
+                    if nu not in url_by_norm:
+                        url_by_norm[nu] = dict(u)
+                        added_urls += 1
+                    elif _vod_url_sort_key(u) < _vod_url_sort_key(url_by_norm[nu]):
+                        url_by_norm[nu] = dict(u)
+            report["merges"].append({
+                "kept_id": keeper_stable_id,
+                "kept_name": keeper.get("name"),
+                "merged_id": other_id or other.get("id"),
+                "merged_name": other.get("name"),
+                "added_urls": added_urls,
+            })
+            report["dropped_sources"].append({
+                "id": other_id or other.get("id"),
+                "name": other.get("name"),
+                "reason": f"merged_into:{keeper_stable_id}",
+            })
+
+        merged_urls = sorted(url_by_norm.values(), key=_vod_url_sort_key)
+        if drop_dead:
+            alive_only = [u for u in merged_urls if str(u.get("state") or "alive").strip().lower() != "dead"]
+            if alive_only:
+                merged_urls = alive_only
+        if max_urls > 0:
+            merged_urls = merged_urls[:max_urls]
+        for rank_i, u in enumerate(merged_urls, start=1):
+            u["rank"] = rank_i
+
+        if merged_urls:
+            keeper["urls"] = merged_urls
+            keeper["base"] = merged_urls[0]["url"]
+            keeper["mirrors"] = [u["url"] for u in merged_urls[1:]]
+            any_alive = any(str(u.get("state") or "alive").strip().lower() != "dead" for u in merged_urls)
+            keeper["state"] = "alive" if any_alive else "dead"
+            if any_alive and merged_urls[0].get("latencyMs") is not None:
+                keeper["measured_ms"] = merged_urls[0]["latencyMs"]
+        kept.append(keeper)
+
+    if drop_dead:
+        alive_kept: List[Dict[str, Any]] = []
+        for s in kept:
+            if _vod_source_is_dead(s):
+                item = {"id": s.get("id"), "name": s.get("name"), "base": s.get("base"), "reason": "dead"}
+                report["dropped_dead_sources"].append(item)
+                report["dropped_sources"].append(item)
+            else:
+                alive_kept.append(s)
+        kept = alive_kept
+
+    kept.sort(key=lambda s: (-(int(s.get("priority") or 0)), str(s.get("id") or "")))
+    music["sources"] = kept
+
+    # 2) charts[] 随合并/剔除自愈 + 去重
+    kept_ids = [str(s.get("id") or "") for s in kept]
+    kept_set = set(kept_ids)
+    kept_by_id = {str(s.get("id") or ""): s for s in kept}
+    charts = list(music.get("charts") or [])
+    report["charts_in"] = len(charts)
+    repaired_charts: List[Dict[str, Any]] = []
+    for ch in charts:
+        c = dict(ch)
+        ref = str(c.get("source") or "").strip()
+        if ref in id_remap and id_remap[ref] != ref:
+            c["source"] = id_remap[ref]
+            report["repaired_charts"].append({"chart_id": c.get("id"), "from": ref, "to": c["source"], "reason": "id_remap"})
+            ref = c["source"]
+        elif ref and ref not in kept_set:
+            mapped = mi.LEGACY_MUSIC_ID_MAP.get(ref.lower())
+            if mapped and mapped in kept_set:
+                c["source"] = mapped
+                report["repaired_charts"].append({"chart_id": c.get("id"), "from": ref, "to": mapped, "reason": "legacy_id_remap"})
+                ref = mapped
+        if ref and kept_set and ref not in kept_set:
+            chart_capable = [sid for sid in kept_ids if "chart" in (kept_by_id[sid].get("caps") or [])] or kept_ids
+            c["source"] = chart_capable[0]
+            report["repaired_charts"].append({"chart_id": c.get("id"), "from": ref, "to": c["source"], "reason": "dead_source_rebind"})
+        repaired_charts.append(c)
+
+    chart_keys = rules.get("dedupe_charts_by", ["id"])
+    if chart_keys:
+        seen_c: set = set()
+        kept_charts: List[Dict[str, Any]] = []
+        for c in repaired_charts:
+            k = tuple(str(c.get(ck, "")) for ck in chart_keys)
+            if k in seen_c:
+                continue
+            seen_c.add(k)
+            kept_charts.append(c)
+        music["charts"] = kept_charts
+    else:
+        music["charts"] = repaired_charts
+    report["charts_out"] = len(music.get("charts") or [])
+
+    # 3) L2 scripts[] 稳定 ID + 同名去重 + 剔除死脚本
+    seen_scripts: Dict[str, Dict[str, Any]] = {}
+    script_order: List[str] = []
+    for sc in scripts:
+        s_copy = dict(sc)
+        sid = mi.stable_lx_script_id(str(s_copy.get("name") or s_copy.get("id") or ""), s_copy.get("id"))
+        s_copy["id"] = sid
+        dead_script = (
+            str(s_copy.get("state") or "").lower() == "dead"
+            or s_copy.get("alive") is False
+            or (s_copy.get("health") is not None and float(s_copy.get("health") or 0) <= 0.0)
+        )
+        if drop_dead and dead_script:
+            report["dropped_scripts"].append({"id": sid, "name": s_copy.get("name"), "reason": "dead"})
+            continue
+        if sid in seen_scripts:
+            prev = seen_scripts[sid]
+            if float(s_copy.get("health") or 0) > float(prev.get("health") or 0):
+                seen_scripts[sid] = s_copy
+            report["dropped_scripts"].append({"id": sid, "name": s_copy.get("name"), "reason": "duplicate_script"})
+            continue
+        seen_scripts[sid] = s_copy
+        script_order.append(sid)
+
+    kept_scripts = [seen_scripts[sid] for sid in script_order]
+    kept_scripts.sort(key=lambda x: (-float(x.get("health") or 0.0), str(x.get("id") or "")))
+    if "scripts" in music or kept_scripts:
+        music["scripts"] = kept_scripts
+
+    report["merged_groups"] = len(report["merges"])
+    report["sources_out"] = len(kept)
+    report["scripts_out"] = len(kept_scripts)
+    problems = []
+    if len(kept) < int(rules.get("min_sources", 1)):
+        problems.append(f"music_sources_below_min:{len(kept)}")
+    if len(kept_scripts) < int(rules.get("min_scripts", 0)):
+        problems.append(f"music_scripts_below_min:{len(kept_scripts)}")
+    report["problems"] = problems
+    report["ok"] = not problems
+    return doc, report
+
+
+# ------------------------------------------------------------ 漫画下发体
+
+def dedupe_manga(doc: Dict[str, Any], rules: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """漫画去重闸门：
+    1) 稳定 ID 归一化（src-manga-*，不绑 URL/域名）；
+    2) 同名/同 id/同 api_base 站点并查集合并 urls[] 与 mirrors[]（不新建重复条目）；
+    3) 剔除死站及失效镜像，保证主 api_base 与 mirrors[0] 为最快存活地址。
+    """
+    mi = _load_media_identity()
+    manga = doc.get("manga") or (doc.get("categories") or {}).get("manga") or doc
+    sources = list(manga.get("sources") or [])
+    keys_enabled = [k for k in rules.get("dedupe_by", ["id", "api_base", "name"]) if k]
+    merge_urls = bool(rules.get("merge_same_name_urls", True))
+    max_urls = int(rules.get("max_urls_per_source", 5) or 5)
+    drop_dead = bool(rules.get("drop_dead_sources", False))
+
+    report: Dict[str, Any] = {
+        "mode": "manga",
+        "sources_in": len(sources),
+        "rules": keys_enabled,
+        "merge_same_name_urls": merge_urls,
+        "drop_dead_sources": drop_dead,
+        "merges": [],
+        "dropped_sources": [],
+        "dropped_dead_sources": [],
+    }
+
+    uf = _Union(len(sources))
+    by_key: Dict[Tuple[str, str], int] = {}
+    extracted_urls: List[List[Dict[str, Any]]] = []
+    orig_ids: List[str] = []
+
+    for idx, src in enumerate(sources):
+        orig_id = str(src.get("id") or "").strip()
+        orig_ids.append(orig_id)
+        stable_id = mi.stable_manga_source_id(str(src.get("name") or orig_id), orig_id)
+        urls = _extract_generic_urls(src, primary_field="api_base", mirrors_are_hosts=True)
+        extracted_urls.append(urls)
+        if "id" in keys_enabled and stable_id:
+            k = ("id", stable_id.lower())
+            if k in by_key:
+                uf.union(idx, by_key[k])
+            else:
+                by_key[k] = idx
+        if "name" in keys_enabled:
+            norm_name = mi.normalize_manga_source_name(str(src.get("name") or ""))
+            if norm_name:
+                k = ("name", norm_name)
+                if k in by_key:
+                    uf.union(idx, by_key[k])
+                else:
+                    by_key[k] = idx
+        if "api_base" in keys_enabled:
+            for u in urls:
+                nu = normalize_url(str(u.get("url") or ""))
+                if nu:
+                    k = ("api_base", nu)
+                    if k in by_key:
+                        uf.union(idx, by_key[k])
+                    else:
+                        by_key[k] = idx
+
+    groups: Dict[int, List[int]] = {}
+    for idx in range(len(sources)):
+        groups.setdefault(uf.find(idx), []).append(idx)
+
+    kept: List[Dict[str, Any]] = []
+    for _root, members in sorted(groups.items(), key=lambda kv: min(kv[1])):
+        members_sorted = sorted(members, key=lambda i: _vod_keeper_sort_key(i, sources[i]))
+        keeper_idx = members_sorted[0]
+        keeper = json.loads(json.dumps(sources[keeper_idx]))
+        keeper_orig_id = orig_ids[keeper_idx]
+        keeper_stable_id = mi.stable_manga_source_id(
+            str(keeper.get("name") or keeper_orig_id), keeper_orig_id
+        )
+        keeper["id"] = keeper_stable_id
+
+        url_by_norm: Dict[str, Dict[str, Any]] = {}
+        for u in extracted_urls[keeper_idx]:
+            nu = normalize_url(str(u.get("url") or ""))
+            if nu and (nu not in url_by_norm or _vod_url_sort_key(u) < _vod_url_sort_key(url_by_norm[nu])):
+                url_by_norm[nu] = dict(u)
+
+        for other_idx in members_sorted[1:]:
+            other = sources[other_idx]
+            other_id = orig_ids[other_idx]
+            added_urls = 0
+            if merge_urls:
+                for u in extracted_urls[other_idx]:
+                    nu = normalize_url(str(u.get("url") or ""))
+                    if not nu:
+                        continue
+                    if nu not in url_by_norm:
+                        url_by_norm[nu] = dict(u)
+                        added_urls += 1
+                    elif _vod_url_sort_key(u) < _vod_url_sort_key(url_by_norm[nu]):
+                        url_by_norm[nu] = dict(u)
+            report["merges"].append({
+                "kept_id": keeper_stable_id,
+                "kept_name": keeper.get("name"),
+                "merged_id": other_id or other.get("id"),
+                "merged_name": other.get("name"),
+                "added_urls": added_urls,
+            })
+            report["dropped_sources"].append({
+                "id": other_id or other.get("id"),
+                "name": other.get("name"),
+                "reason": f"merged_into:{keeper_stable_id}",
+            })
+
+        merged_urls = sorted(url_by_norm.values(), key=_vod_url_sort_key)
+        if drop_dead:
+            alive_only = [u for u in merged_urls if str(u.get("state") or "alive").strip().lower() != "dead"]
+            if alive_only:
+                merged_urls = alive_only
+        if max_urls > 0:
+            merged_urls = merged_urls[:max_urls]
+        for rank_i, u in enumerate(merged_urls, start=1):
+            u["rank"] = rank_i
+
+        if merged_urls:
+            keeper["urls"] = merged_urls
+            keeper["api_base"] = merged_urls[0]["url"]
+            # MangaSourceConfig.mirrors 存裸域名列表（去重保序）
+            hosts: List[str] = []
+            for u in merged_urls:
+                h = (urlsplit(str(u["url"])).hostname or "").lower()
+                if h and h not in hosts:
+                    hosts.append(h)
+            keeper["mirrors"] = hosts
+            any_alive = any(str(u.get("state") or "alive").strip().lower() != "dead" for u in merged_urls)
+            keeper["state"] = "alive" if any_alive else "dead"
+            if any_alive and merged_urls[0].get("latencyMs") is not None:
+                keeper["measured_ms"] = merged_urls[0]["latencyMs"]
+        kept.append(keeper)
+
+    if drop_dead:
+        alive_kept: List[Dict[str, Any]] = []
+        for s in kept:
+            if _vod_source_is_dead(s):
+                item = {"id": s.get("id"), "name": s.get("name"), "api_base": s.get("api_base"), "reason": "dead"}
+                report["dropped_dead_sources"].append(item)
+                report["dropped_sources"].append(item)
+            else:
+                alive_kept.append(s)
+        kept = alive_kept
+
+    kept.sort(key=lambda s: (-(int(s.get("priority") or 0)), str(s.get("id") or "")))
+    manga["sources"] = kept
+
+    report["merged_groups"] = len(report["merges"])
+    report["sources_out"] = len(kept)
+    report["ok"] = len(kept) >= int(rules.get("min_sources", 1))
+    if not report["ok"]:
+        report["problems"] = [f"manga_sources_below_min:{len(kept)}"]
+    return doc, report
+
+
 # ------------------------------------------------- 推完之后的线上回读审计
 
 def audit_vod_json(doc: Dict[str, Any], rules: Dict[str, Any]) -> Dict[str, Any]:
@@ -848,14 +1333,170 @@ def audit_vod_json(doc: Dict[str, Any], rules: Dict[str, Any]) -> Dict[str, Any]
     }
 
 
-def audit_unified_json(doc: Dict[str, Any], rules: Dict[str, Any]) -> Dict[str, Any]:
-    """统一清单 `/v1/sources` 审计：同时核对 categories.iptv 与 categories.vod。"""
+def audit_music_json(doc: Dict[str, Any], rules: Dict[str, Any]) -> Dict[str, Any]:
+    """线上回读审计：核对 categories.music 存在、多源、稳定 ID、无重复、无死站、榜单无悬空。"""
+    mi = _load_media_identity()
+    music = (doc.get("categories") or {}).get("music")
+    if music is None:
+        music = doc.get("music")
+    if not isinstance(music, dict):
+        return {
+            "mode": "music-json-audit",
+            "present": False,
+            "music_sources": 0,
+            "problems": ["categories.music missing"],
+            "ok": False,
+        }
+    sources = music.get("sources") or []
+    scripts = music.get("scripts") or []
+    ids: Dict[str, List[str]] = {}
+    names: Dict[str, List[str]] = {}
+    url_bound_ids: List[str] = []
+    dead_sources: List[str] = []
+    for src in sources:
+        sid = str(src.get("id") or "").strip()
+        name = str(src.get("name") or "").strip()
+        ids.setdefault(sid.lower(), []).append(name or sid)
+        norm_name = mi.normalize_music_source_name(name)
+        if norm_name:
+            names.setdefault(norm_name, []).append(name)
+        if mi.is_url_or_domain_bound_id(sid):
+            url_bound_ids.append(sid)
+        if _vod_source_is_dead(src):
+            dead_sources.append(sid)
+
+    script_ids: Dict[str, int] = {}
+    for sc in scripts:
+        scid = str(sc.get("id") or "").strip().lower()
+        if scid:
+            script_ids[scid] = script_ids.get(scid, 0) + 1
+            if mi.is_url_or_domain_bound_id(scid):
+                url_bound_ids.append(scid)
+
+    dup_ids = {k: v for k, v in ids.items() if len(v) > 1}
+    dup_names = {k: v for k, v in names.items() if len(v) > 1}
+    dup_scripts = [k for k, c in script_ids.items() if c > 1]
+
+    valid_ids = set(ids.keys())
+    dangling_charts = []
+    for ch in music.get("charts") or []:
+        ref = str(ch.get("source") or "").strip().lower()
+        if ref and ref not in valid_ids:
+            dangling_charts.append(f"{ch.get('id')}->{ref}")
+
+    problems: List[str] = []
+    min_sources = int(rules.get("min_sources", 1))
+    if len(sources) < min_sources:
+        problems.append(f"music_sources_below_min:{len(sources)}<{min_sources}")
+    if dup_ids or dup_names or dup_scripts:
+        problems.append(
+            f"music_duplicates ids={len(dup_ids)} names={len(dup_names)} scripts={len(dup_scripts)}"
+        )
+    if url_bound_ids:
+        problems.append(f"music_url_bound_ids={url_bound_ids}")
+    if rules.get("drop_dead_sources", False) and dead_sources:
+        problems.append(f"music_dead_sources_present={dead_sources}")
+    if dangling_charts:
+        problems.append(f"music_dangling_charts={dangling_charts}")
+
+    return {
+        "mode": "music-json-audit",
+        "present": True,
+        "music_sources": len(sources),
+        "music_scripts": len(scripts),
+        "music_duplicate_ids": len(dup_ids),
+        "music_duplicate_names": len(dup_names),
+        "music_url_bound_ids": len(url_bound_ids),
+        "music_dead_sources": len(dead_sources),
+        "music_dangling_charts": len(dangling_charts),
+        "problems": problems,
+        "ok": not problems,
+    }
+
+
+def audit_manga_json(doc: Dict[str, Any], rules: Dict[str, Any]) -> Dict[str, Any]:
+    """线上回读审计：核对 categories.manga 存在、多源、稳定 ID、无重复、无死站。"""
+    mi = _load_media_identity()
+    manga = (doc.get("categories") or {}).get("manga")
+    if manga is None:
+        manga = doc.get("manga")
+    if not isinstance(manga, dict):
+        return {
+            "mode": "manga-json-audit",
+            "present": False,
+            "manga_sources": 0,
+            "problems": ["categories.manga missing"],
+            "ok": False,
+        }
+    sources = manga.get("sources") or []
+    ids: Dict[str, List[str]] = {}
+    names: Dict[str, List[str]] = {}
+    url_owners: Dict[str, set] = {}
+    url_bound_ids: List[str] = []
+    dead_sources: List[str] = []
+    for src in sources:
+        sid = str(src.get("id") or "").strip()
+        name = str(src.get("name") or "").strip()
+        ids.setdefault(sid.lower(), []).append(name or sid)
+        norm_name = mi.normalize_manga_source_name(name)
+        if norm_name:
+            names.setdefault(norm_name, []).append(name)
+        if mi.is_url_or_domain_bound_id(sid):
+            url_bound_ids.append(sid)
+        if _vod_source_is_dead(src):
+            dead_sources.append(sid)
+        for u in _extract_generic_urls(src, primary_field="api_base", mirrors_are_hosts=True):
+            nu = normalize_url(str(u.get("url") or ""))
+            if nu:
+                url_owners.setdefault(nu, set()).add(sid)
+
+    dup_ids = {k: v for k, v in ids.items() if len(v) > 1}
+    dup_names = {k: v for k, v in names.items() if len(v) > 1}
+    dup_urls = {k: sorted(v) for k, v in url_owners.items() if len(v) > 1}
+
+    problems: List[str] = []
+    min_sources = int(rules.get("min_sources", 1))
+    if len(sources) < min_sources:
+        problems.append(f"manga_sources_below_min:{len(sources)}<{min_sources}")
+    if dup_ids or dup_names or dup_urls:
+        problems.append(
+            f"manga_duplicates ids={len(dup_ids)} names={len(dup_names)} urls={len(dup_urls)}"
+        )
+    if url_bound_ids:
+        problems.append(f"manga_url_bound_ids={url_bound_ids}")
+    if rules.get("drop_dead_sources", False) and dead_sources:
+        problems.append(f"manga_dead_sources_present={dead_sources}")
+
+    return {
+        "mode": "manga-json-audit",
+        "present": True,
+        "manga_sources": len(sources),
+        "manga_duplicate_ids": len(dup_ids),
+        "manga_duplicate_names": len(dup_names),
+        "manga_duplicate_urls": len(dup_urls),
+        "manga_url_bound_ids": len(url_bound_ids),
+        "manga_dead_sources": len(dead_sources),
+        "problems": problems,
+        "ok": not problems,
+    }
+
+
+def audit_unified_json(
+    doc: Dict[str, Any],
+    rules: Dict[str, Any],
+    require_categories: Optional[Iterable[str]] = None,
+) -> Dict[str, Any]:
+    """统一清单 `/v1/sources` 审计：核对 categories.iptv / vod / music / manga。"""
+    cats = doc.get("categories") or {}
+    req = set(require_categories or ())
     live_report = audit_live_json(doc, rules.get("live", {}))
     vod_report = audit_vod_json(doc, rules.get("vod", {}))
     problems = list(live_report.get("problems") or []) + list(vod_report.get("problems") or [])
-    return {
+    ok = bool(live_report.get("ok")) and bool(vod_report.get("ok"))
+
+    out: Dict[str, Any] = {
         "mode": "unified-json-audit",
-        "categories": sorted((doc.get("categories") or {}).keys()),
+        "categories": sorted(cats.keys()),
         "channels": live_report.get("channels", 0),
         "duplicate_names": live_report.get("duplicate_names", 0),
         "duplicate_tvg_ids": live_report.get("duplicate_tvg_ids", 0),
@@ -867,9 +1508,32 @@ def audit_unified_json(doc: Dict[str, Any], rules: Dict[str, Any]) -> Dict[str, 
         "vod_url_bound_ids": vod_report.get("vod_url_bound_ids", 0),
         "live": live_report,
         "vod": vod_report,
-        "problems": problems,
-        "ok": bool(live_report.get("ok")) and bool(vod_report.get("ok")),
     }
+
+    if "music" in cats or "music" in req:
+        music_report = audit_music_json(doc, rules.get("music", {}))
+        out["music"] = music_report
+        out["music_sources"] = music_report.get("music_sources", 0)
+        out["music_scripts"] = music_report.get("music_scripts", 0)
+        out["music_duplicate_names"] = music_report.get("music_duplicate_names", 0)
+        out["music_dead_sources"] = music_report.get("music_dead_sources", 0)
+        out["music_url_bound_ids"] = music_report.get("music_url_bound_ids", 0)
+        problems += list(music_report.get("problems") or [])
+        ok = ok and bool(music_report.get("ok"))
+
+    if "manga" in cats or "manga" in req:
+        manga_report = audit_manga_json(doc, rules.get("manga", {}))
+        out["manga"] = manga_report
+        out["manga_sources"] = manga_report.get("manga_sources", 0)
+        out["manga_duplicate_names"] = manga_report.get("manga_duplicate_names", 0)
+        out["manga_dead_sources"] = manga_report.get("manga_dead_sources", 0)
+        out["manga_url_bound_ids"] = manga_report.get("manga_url_bound_ids", 0)
+        problems += list(manga_report.get("problems") or [])
+        ok = ok and bool(manga_report.get("ok"))
+
+    out["problems"] = problems
+    out["ok"] = ok
+    return out
 
 def audit_live_json(doc: Dict[str, Any], rules: Dict[str, Any]) -> Dict[str, Any]:
     """线上 /v1/sources 那份必须没有重复频道（同名/同台标/同流地址）。"""
@@ -953,10 +1617,15 @@ def _dump_report(report: Dict[str, Any], path: Optional[str]) -> None:
                      ("extinf_in", "channels_in", "channels_out", "urls_in", "urls_out",
                       "duplicate_entries_removed", "merged_groups",
                       "dropped_url_count", "dropped_channel_count", "sources_in", "sources_out",
+                      "scripts_in", "scripts_out", "charts_in", "charts_out",
                       "home_sections_in", "home_sections_out", "duplicate_names",
                       "duplicate_tvg_ids", "duplicate_urls", "channels_without_alive", "dead_urls",
                       "vod_sources", "vod_duplicate_names", "vod_duplicate_ids",
-                      "vod_dead_sources", "vod_url_bound_ids")
+                      "vod_dead_sources", "vod_url_bound_ids",
+                      "music_sources", "music_scripts", "music_duplicate_names",
+                      "music_dead_sources", "music_url_bound_ids",
+                      "manga_sources", "manga_duplicate_names",
+                      "manga_dead_sources", "manga_url_bound_ids")
                      if k in report))
     if report.get("problems"):
         print(f"GATE_PROBLEMS {report['problems']}")
@@ -969,12 +1638,17 @@ def main() -> int:
     ap.add_argument(
         "--mode",
         required=True,
-        choices=["live-m3u", "vod-doc", "live-json-audit", "vod-json-audit", "unified-json-audit"],
+        choices=[
+            "live-m3u", "vod-doc", "music-doc", "manga-doc",
+            "live-json-audit", "vod-json-audit", "music-json-audit",
+            "manga-json-audit", "unified-json-audit",
+        ],
     )
     ap.add_argument("--in", dest="src", required=True)
-    ap.add_argument("--out", default="", help="去重后的产物（live-m3u / vod-doc 必填）")
+    ap.add_argument("--out", default="", help="去重后的产物（live-m3u / *-doc 必填）")
     ap.add_argument("--rules", default=DEFAULT_RULES)
     ap.add_argument("--report", default="", help="把报告写成 json")
+    ap.add_argument("--require-categories", default="", help="unified-json-audit 必检类别，逗号分隔")
     args = ap.parse_args()
 
     rules = load_rules(args.rules)
@@ -994,9 +1668,14 @@ def main() -> int:
                          report["merged_groups"], report["dropped_url_count"])),
             ))
         print(f"GATE_OUT -> {out}")
-    elif args.mode == "vod-doc":
+    elif args.mode in ("vod-doc", "music-doc", "manga-doc"):
         doc = json.loads(raw)
-        doc, report = dedupe_vod(doc, rules["vod"])
+        if args.mode == "vod-doc":
+            doc, report = dedupe_vod(doc, rules["vod"])
+        elif args.mode == "music-doc":
+            doc, report = dedupe_music(doc, rules["music"])
+        else:
+            doc, report = dedupe_manga(doc, rules["manga"])
         out = args.out or args.src
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w", encoding="utf-8") as fh:
@@ -1006,9 +1685,16 @@ def main() -> int:
     elif args.mode == "vod-json-audit":
         doc = json.loads(raw)
         report = audit_vod_json(doc, rules["vod"])
+    elif args.mode == "music-json-audit":
+        doc = json.loads(raw)
+        report = audit_music_json(doc, rules["music"])
+    elif args.mode == "manga-json-audit":
+        doc = json.loads(raw)
+        report = audit_manga_json(doc, rules["manga"])
     elif args.mode == "unified-json-audit":
         doc = json.loads(raw)
-        report = audit_unified_json(doc, rules)
+        req = [x.strip() for x in args.require_categories.split(",") if x.strip()]
+        report = audit_unified_json(doc, rules, require_categories=req or None)
     else:
         doc = json.loads(raw)
         _, report = None, audit_live_json(doc, rules["live"])

@@ -42,6 +42,12 @@ class ShortDramaSubscriptionTest {
         "src-xigua" to setOf(39, 43, 41, 44, 45, 42),
         "src-baofeng" to setOf(58, 61, 62, 66, 60, 65),
         "src-guangsu" to setOf(45, 44, 47, 49, 50, 46, 48),
+        "src-360" to setOf(46, 28),
+        "src-ffzy" to setOf(36),
+        "src-liangzi" to setOf(46, 49, 52),
+        "src-duboku" to setOf(6),
+        "src-keke" to setOf(6),
+        "src-nnyy" to setOf(6),
     )
 
     /** 实测出来的「擦边短剧」叶子，拍板不收。 */

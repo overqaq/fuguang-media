@@ -210,7 +210,7 @@ object SourceParser {
         while (names.hasNext()) { val name = names.next(); if (name !in known) onUnknownField(scope, name) }
     }
     private val ROOT_FIELDS = setOf("version", "min_client_version", "min_client", "categories", "sources", "channels", "generatedAt", "expiresAt", "region", "alive", "deadCount")
-    private val CATEGORY_FIELDS = setOf("iptv", "vod")
+    private val CATEGORY_FIELDS = setOf("iptv", "vod", "music", "manga")
     private val IPTV_FIELDS = setOf("url", "epg", "mirrors", "sources", "channels", "max_channels_per_group")
     private val CHANNEL_FIELDS = setOf("id", "urls", "hot", "group", "name", "logo")
     private val URL_FIELDS = setOf(

@@ -1,4 +1,5 @@
 {
+  "generated_at": 1798229124,
   "min_client_version": "0.4.3",
   "vod": {
     "cache_hours": 6,
@@ -37,7 +38,7 @@
           "n": 20,
           "pg": 2,
           "sort": "time",
-          "source": "src-hongniu",
+          "source": "src-baidu",
           "title": "更多电影"
         },
         {
@@ -73,7 +74,7 @@
           "n": 20,
           "pg": 2,
           "sort": "time",
-          "source": "src-hongniu",
+          "source": "src-baidu",
           "title": "更多剧集"
         },
         {
@@ -132,21 +133,21 @@
         },
         {
           "category": "shortdrama",
+          "id": "episode-short",
+          "n": 20,
+          "pg": 1,
+          "sort": "hits",
+          "source": "src-xigua",
+          "title": "分集短剧"
+        },
+        {
+          "category": "shortdrama",
           "id": "urban-short",
           "n": 20,
           "pg": 1,
           "sort": "hits",
           "source": "src-wujin",
           "title": "都市短剧"
-        },
-        {
-          "category": "shortdrama",
-          "id": "score-short",
-          "n": 20,
-          "pg": 1,
-          "sort": "score",
-          "source": "src-hongniu",
-          "title": "高分短剧"
         }
       ]
     },
@@ -161,79 +162,87 @@
     "search_fanout": "all_enabled",
     "sources": [
       {
-        "api_base": "https://www.mdzyapi.com/api.php/provide/vod/",
+        "api_base": "https://xgzy.tv/api.php/provide/vod/",
+        "has_ad": false,
         "headers": {
           "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
         },
-        "id": "src-modu",
+        "id": "src-xigua",
+        "measured_at": 1798229124,
+        "measured_ms": 413,
         "mirrors": [],
-        "name": "魔都资源",
+        "name": "西瓜资源",
         "needs_referer": false,
         "priority": 100,
         "proxy_default": false,
         "shortdrama_types": [
-          38
+          39,
+          43,
+          41,
+          44,
+          45,
+          42
         ],
+        "state": "alive",
+        "total": 8734,
         "type_map": {
-          "anime": 1,
-          "movie": 10,
-          "shortdrama": 38,
-          "tv": 26
-        }
+          "anime": 30,
+          "movie": 11,
+          "shortdrama": 39,
+          "tv": 13
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 413,
+            "rank": 1,
+            "source": "西瓜资源",
+            "state": "alive",
+            "url": "https://xgzy.tv/api.php/provide/vod/"
+          }
+        ]
       },
       {
-        "api_base": "https://jinyingzy.com/api.php/provide/vod/",
+        "api_base": "https://api.ffzyapi.com/api.php/provide/vod/",
+        "has_ad": false,
         "headers": {
           "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
         },
-        "id": "src-jinying",
+        "id": "src-ffzy",
+        "measured_at": 1798229124,
+        "measured_ms": 790,
         "mirrors": [],
-        "name": "金鹰资源",
+        "name": "非凡资源",
         "needs_referer": false,
         "priority": 95,
         "proxy_default": false,
         "shortdrama_types": [
-          41,
-          40,
-          43,
-          45,
-          46,
-          42,
-          44
+          36
         ],
+        "state": "alive",
+        "total": 4640,
         "type_map": {
-          "anime": 24,
-          "movie": 9,
-          "shortdrama": 41,
-          "tv": 3
-        }
-      },
-      {
-        "api_base": "https://www.hongniuzy2.com/api.php/provide/vod/",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
-        },
-        "id": "src-hongniu",
-        "mirrors": [],
-        "name": "红牛资源",
-        "needs_referer": false,
-        "priority": 90,
-        "proxy_default": false,
-        "shortdrama_types": [
-          44,
-          43,
-          46,
-          48,
-          49,
-          45,
-          47
-        ],
-        "type_map": {
-          "anime": 36,
+          "anime": 25,
           "movie": 6,
-          "shortdrama": 44,
-          "tv": 12
-        }
+          "shortdrama": 36,
+          "tv": 13
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 790,
+            "rank": 1,
+            "source": "非凡资源",
+            "state": "alive",
+            "url": "https://api.ffzyapi.com/api.php/provide/vod/"
+          }
+        ]
       },
       {
         "api_base": "https://api.wujinapi.com/api.php/provide/vod/",
@@ -241,10 +250,12 @@
           "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
         },
         "id": "src-wujin",
+        "measured_at": 1798229124,
+        "measured_ms": 823,
         "mirrors": [],
         "name": "无尽资源",
         "needs_referer": false,
-        "priority": 85,
+        "priority": 90,
         "proxy_default": false,
         "search": false,
         "shortdrama_types": [
@@ -256,35 +267,485 @@
           56,
           41
         ],
+        "state": "alive",
+        "total": 7519,
         "type_map": {
           "anime": 30,
           "movie": 7,
           "shortdrama": 59,
           "tv": 13
-        }
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 823,
+            "rank": 1,
+            "source": "无尽资源",
+            "state": "alive",
+            "url": "https://api.wujinapi.com/api.php/provide/vod/"
+          }
+        ]
       },
       {
-        "api_base": "https://api.apibdzy.com/api.php/provide/vod/",
+        "api_base": "https://api.guangsuapi.com/api.php/provide/vod/",
+        "has_ad": true,
         "headers": {
           "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
         },
-        "id": "src-baidu",
+        "id": "src-guangsu",
+        "measured_at": 1798229124,
+        "measured_ms": 882,
         "mirrors": [],
-        "name": "百度云资源",
+        "name": "光速资源",
+        "needs_referer": false,
+        "priority": 85,
+        "proxy_default": false,
+        "shortdrama_types": [
+          45,
+          44,
+          47,
+          49,
+          50,
+          46,
+          48
+        ],
+        "state": "alive",
+        "total": 20418,
+        "type_map": {
+          "anime": 41,
+          "movie": 10,
+          "shortdrama": 45,
+          "tv": 13
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 882,
+            "rank": 1,
+            "source": "光速资源",
+            "state": "alive",
+            "url": "https://api.guangsuapi.com/api.php/provide/vod/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://jinyingzy.com/api.php/provide/vod/",
+        "has_ad": true,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-jinying",
+        "measured_at": 1798229124,
+        "measured_ms": 916,
+        "mirrors": [],
+        "name": "金鹰资源",
         "needs_referer": false,
         "priority": 80,
         "proxy_default": false,
         "shortdrama_types": [
+          41,
+          40,
+          43,
+          45,
+          46,
+          42,
+          44
+        ],
+        "state": "alive",
+        "total": 5361,
+        "type_map": {
+          "anime": 24,
+          "movie": 9,
+          "shortdrama": 41,
+          "tv": 3
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 916,
+            "rank": 1,
+            "source": "金鹰资源",
+            "state": "alive",
+            "url": "https://jinyingzy.com/api.php/provide/vod/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://lzzyapi.com/api.php/provide/vod/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-liangzi",
+        "measured_at": 1798229124,
+        "measured_ms": 929,
+        "mirrors": [],
+        "name": "量子资源",
+        "needs_referer": false,
+        "priority": 75,
+        "proxy_default": false,
+        "shortdrama_types": [
+          46,
+          49,
+          52
+        ],
+        "state": "alive",
+        "total": 5012,
+        "type_map": {
+          "anime": 25,
+          "movie": 6,
+          "shortdrama": 46,
+          "tv": 13
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 929,
+            "rank": 1,
+            "source": "量子资源",
+            "state": "alive",
+            "url": "https://lzzyapi.com/api.php/provide/vod/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://www.hongniuzy2.com/api.php/provide/vod/",
+        "has_ad": true,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-hongniu",
+        "measured_at": 1798229124,
+        "measured_ms": 936,
+        "mirrors": [],
+        "name": "红牛资源",
+        "needs_referer": false,
+        "priority": 70,
+        "proxy_default": false,
+        "shortdrama_types": [
+          44,
+          43,
+          46,
+          48,
+          49,
+          45,
+          47
+        ],
+        "state": "alive",
+        "total": 5878,
+        "type_map": {
+          "anime": 36,
+          "movie": 6,
+          "shortdrama": 44,
+          "tv": 12
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 936,
+            "rank": 1,
+            "source": "红牛资源",
+            "state": "alive",
+            "url": "https://www.hongniuzy2.com/api.php/provide/vod/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://api.apibdzy.com/api.php/provide/vod/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-baidu",
+        "measured_at": 1798229124,
+        "measured_ms": 972,
+        "mirrors": [],
+        "name": "百度云资源",
+        "needs_referer": false,
+        "priority": 65,
+        "proxy_default": false,
+        "shortdrama_types": [
           54
         ],
+        "state": "alive",
+        "total": 20517,
         "type_map": {
           "anime": 29,
           "movie": 11,
           "shortdrama": 54,
           "tv": 13
-        }
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 972,
+            "rank": 1,
+            "source": "百度云资源",
+            "state": "alive",
+            "url": "https://api.apibdzy.com/api.php/provide/vod/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://api.fuguang.tv/v1/vod/site/keke/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-keke",
+        "measured_at": 1798229124,
+        "measured_ms": 974,
+        "mirrors": [],
+        "name": "可可影视",
+        "needs_referer": false,
+        "priority": 60,
+        "proxy_default": false,
+        "shortdrama_types": [
+          6
+        ],
+        "state": "alive",
+        "total": 480,
+        "type_map": {
+          "anime": 4,
+          "movie": 1,
+          "shortdrama": 6,
+          "tv": 2
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 974,
+            "rank": 1,
+            "source": "可可影视",
+            "state": "alive",
+            "url": "https://api.fuguang.tv/v1/vod/site/keke/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://jisuzy.com/api.php/provide/vod/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-jisu",
+        "measured_at": 1798229124,
+        "measured_ms": 1166,
+        "mirrors": [],
+        "name": "极速资源",
+        "needs_referer": false,
+        "priority": 55,
+        "proxy_default": false,
+        "shortdrama_types": [
+          46,
+          45,
+          48,
+          50,
+          52,
+          47,
+          49
+        ],
+        "state": "alive",
+        "total": 15063,
+        "type_map": {
+          "anime": 24,
+          "movie": 14,
+          "shortdrama": 46,
+          "tv": 20
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 1166,
+            "rank": 1,
+            "source": "极速资源",
+            "state": "alive",
+            "url": "https://jisuzy.com/api.php/provide/vod/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://www.mdzyapi.com/api.php/provide/vod/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-modu",
+        "measured_at": 1798229124,
+        "measured_ms": 1342,
+        "mirrors": [],
+        "name": "魔都资源",
+        "needs_referer": false,
+        "priority": 50,
+        "proxy_default": false,
+        "shortdrama_types": [
+          38
+        ],
+        "state": "alive",
+        "total": 3124,
+        "type_map": {
+          "anime": 1,
+          "movie": 10,
+          "shortdrama": 38,
+          "tv": 26
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 1342,
+            "rank": 1,
+            "source": "魔都资源",
+            "state": "alive",
+            "url": "https://www.mdzyapi.com/api.php/provide/vod/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://api.fuguang.tv/v1/vod/site/nnyy/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-nnyy",
+        "measured_at": 1798229124,
+        "measured_ms": 1361,
+        "mirrors": [],
+        "name": "努努影院",
+        "needs_referer": false,
+        "priority": 45,
+        "proxy_default": false,
+        "shortdrama_types": [
+          6
+        ],
+        "state": "alive",
+        "total": 480,
+        "type_map": {
+          "anime": 4,
+          "movie": 1,
+          "shortdrama": 6,
+          "tv": 2
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 1361,
+            "rank": 1,
+            "source": "努努影院",
+            "state": "alive",
+            "url": "https://api.fuguang.tv/v1/vod/site/nnyy/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://api.fuguang.tv/v1/vod/site/duboku/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-duboku",
+        "measured_at": 1798229124,
+        "measured_ms": 1591,
+        "mirrors": [],
+        "name": "独播库",
+        "needs_referer": false,
+        "priority": 40,
+        "proxy_default": false,
+        "shortdrama_types": [
+          6
+        ],
+        "state": "alive",
+        "total": 960,
+        "type_map": {
+          "anime": 4,
+          "movie": 1,
+          "shortdrama": 6,
+          "tv": 2
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 1591,
+            "rank": 1,
+            "source": "独播库",
+            "state": "alive",
+            "url": "https://api.fuguang.tv/v1/vod/site/duboku/"
+          }
+        ]
+      },
+      {
+        "api_base": "https://360zy.com/api.php/provide/vod/",
+        "has_ad": false,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+        },
+        "id": "src-360",
+        "measured_at": 1798229124,
+        "measured_ms": 4608,
+        "mirrors": [],
+        "name": "360资源",
+        "needs_referer": false,
+        "priority": 35,
+        "proxy_default": false,
+        "shortdrama_types": [
+          46,
+          28
+        ],
+        "state": "alive",
+        "total": 3878,
+        "type_map": {
+          "anime": 29,
+          "movie": 6,
+          "shortdrama": 46,
+          "tv": 13
+        },
+        "urls": [
+          {
+            "evidence": {
+              "at": 1798229124,
+              "stage": "ok"
+            },
+            "latencyMs": 4608,
+            "rank": 1,
+            "source": "360资源",
+            "state": "alive",
+            "url": "https://360zy.com/api.php/provide/vod/"
+          }
+        ]
       }
     ]
   },
-  "vod_version": 20270039
+  "vod_version": 20270049
 }

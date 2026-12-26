@@ -1,5 +1,5 @@
 {
-  "version": 20261225,
+  "version": 20261226,
   "min_client": "0.5.0",
   "categories": {
     "iptv": {
@@ -125,6 +125,84 @@
           "type_map": { "movie": 10, "tv": 13, "anime": 41, "shortdrama": 45 },
           "shortdrama_types": [45, 44, 47, 49, 50, 46, 48],
           "priority": 60,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-360",
+          "name": "360资源",
+          "has_ad": false,
+          "api_base": "https://360zy.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 6, "tv": 13, "anime": 29, "shortdrama": 46 },
+          "shortdrama_types": [46, 28],
+          "priority": 90,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-ffzy",
+          "name": "非凡资源",
+          "has_ad": false,
+          "api_base": "https://api.ffzyapi.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 6, "tv": 13, "anime": 25, "shortdrama": 36 },
+          "shortdrama_types": [36],
+          "priority": 88,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-liangzi",
+          "name": "量子资源",
+          "has_ad": false,
+          "api_base": "https://lzzyapi.com/api.php/provide/vod/",
+          "mirrors": [],
+          "type_map": { "movie": 6, "tv": 13, "anime": 25, "shortdrama": 46 },
+          "shortdrama_types": [46, 49, 52],
+          "priority": 82,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-duboku",
+          "name": "独播库",
+          "has_ad": false,
+          "api_base": "https://api.fuguang.tv/v1/vod/site/duboku/",
+          "mirrors": [],
+          "type_map": { "movie": 1, "tv": 2, "anime": 4, "shortdrama": 6 },
+          "shortdrama_types": [6],
+          "priority": 78,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-keke",
+          "name": "可可影视",
+          "has_ad": false,
+          "api_base": "https://api.fuguang.tv/v1/vod/site/keke/",
+          "mirrors": [],
+          "type_map": { "movie": 1, "tv": 2, "anime": 4, "shortdrama": 6 },
+          "shortdrama_types": [6],
+          "priority": 76,
+          "needs_referer": false,
+          "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
+          "proxy_default": false
+        },
+        {
+          "id": "src-nnyy",
+          "name": "努努影院",
+          "has_ad": false,
+          "api_base": "https://api.fuguang.tv/v1/vod/site/nnyy/",
+          "mirrors": [],
+          "type_map": { "movie": 1, "tv": 2, "anime": 4, "shortdrama": 6 },
+          "shortdrama_types": [6],
+          "priority": 74,
           "needs_referer": false,
           "headers": { "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5" },
           "proxy_default": false

@@ -225,6 +225,31 @@ def test_composite_cache_key_maps_to_url(tmp_path):
     assert sla.content_reject("http://h/live/cctv9hd.m3u8", "CCTV-9", v).startswith("content:ad_loop")
 
 
+
+# ---- 雷831：no_audio 不是确定性结论，24h 照抄会把好线冻成一整天假缺口 ----
+
+def test_no_audio_cache_expires_fast(tmp_path):
+    """no_audio 一半是「当时那次没取到流」，缓存寿命必须短；
+    编码不支持（mp2）和可用结论仍按默认 24h，别把音频预算烧光。"""
+    import json
+    import time
+    now = time.time()
+    cache = {
+        "http://flip/live.m3u8": {"ok": False, "note": "no_audio", "at": now - 3 * 3600},
+        "http://fresh/live.m3u8": {"ok": False, "note": "no_audio", "at": now - 60},
+        "http://mp2/live.m3u8": {"ok": False, "note": "bad_audio_codec:mp2", "at": now - 3 * 3600},
+        "http://ok/live.m3u8": {"ok": True, "note": "audio_ok:aac", "at": now - 3 * 3600},
+    }
+    p = str(tmp_path / "audio_cache.json")
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump(cache, fh)
+    got = sla.load_cache(p, 24.0)
+    assert "http://flip/live.m3u8" not in got, "no_audio 过期必须重探，不能照抄旧判死"
+    assert "http://fresh/live.m3u8" in got, "短寿命内还是复用，别每条都重探"
+    assert "http://mp2/live.m3u8" in got, "编码不在白名单是确定性结论，照旧 24h"
+    assert "http://ok/live.m3u8" in got
+
+
 def test_repo_verdict_file_is_loadable():
     """种子位的判定文件必须能被 SLA 读到，否则雷778 这层形同虚设。"""
     paths = sla.default_verdict_paths()

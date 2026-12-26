@@ -33,6 +33,15 @@ CANONICAL_VOD_SOURCE_SLUGS: Dict[str, str] = {
     "西瓜": "src-xigua",
     "暴风": "src-baofeng",
     "光速": "src-guangsu",
+    # 12-26 网站打包成源一期（Mac 国内直连实测入选，见 outputs/evidence/vod_pipeline_20261226/）
+    "非凡": "src-ffzy",
+    "量子": "src-liangzi",
+    "360": "src-360",
+    # 12-26 网站 API 化解析器一期（HTML 影视站网关 /v1/vod/site/<slug>/）
+    "独播库": "src-duboku",
+    "可可": "src-keke",
+    "努努": "src-nnyy",
+    "努努影院": "src-nnyy",
 }
 
 _TRAD_TO_SIMP = str.maketrans({

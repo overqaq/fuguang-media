@@ -100,3 +100,40 @@ http://122.136.195.178:8085/hls/8/index.m3u8
 http://122.136.195.178:8085/hls/15/index.m3u8
 #EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-2
 http://122.136.195.178:8085/hls/2/index.m3u8
+
+# ---- 12-26 源线专岗（hc:t38）第二轮：CCTV-2 / CCTV-4 各缺 1 ----
+# 两条老规律这轮又挖到新线：①`122.136.195.178:8085/hls/<台号>/index.m3u8` 编号族
+# （hls/2、8、15 昨天中，hls/4 今天中，台标 OCR 全对上）；②`116.77.33.98:44330/tsfile/live/00NN_1`
+# 编号族（0002_1/0004_1 都是同号台）。都过了三道闸：可达（含二轮）+ aac 有声音 + verify_live_content confirmed。
+# 仍写在文件末尾（雷823：越靠后的种子条目最终排名越前，cap=5 砍的是尾巴）。
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-2
+http://107.150.60.122/live/cctv2hd.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-4
+http://122.136.195.178:8085/hls/4/index.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-4
+http://104.152.209.49:8181/720p/cctv4.m3u8
+
+# ---- 12-26 找回：公开发布快照（v0.0.1 squash）把种子正本裁短了 10 条 ----
+# 这 10 条是 12-25 补源轮验过并只长在**镜像**（~/fanqie-source-cycle）那份种子上的：
+# `install_cycle.sh install` 是仓 → 镜像 `rsync --delete` 单向同步，正本缺它们，
+# 下次 install 就会把线上正在承重的线抹掉（雷832）。逐条核过：全部可达、aac、当前都在线上。
+#EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-12
+http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="sdws" tvg-name="山东卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",山东卫视
+http://116.77.33.98:44330/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-16
+http://38.75.136.137:98/gslb/dsdqpub/cctv16hd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="anhui" tvg-name="安徽卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",安徽卫视
+http://38.75.136.137:98/gslb/dsdqpub/ahwshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="szws" tvg-name="深圳卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",深圳卫视
+http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="jsws" tvg-name="江苏卫视" group-title="卫视" x-source="sla_confirmed" x-rank="1",江苏卫视
+http://38.75.136.137:98/gslb/dsdqpub/jswshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-2
+http://116.77.33.98:44330/tsfile/live/0002_1.m3u8?key=txiptv&playlive=
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-13
+http://38.75.136.137:98/gslb/dsdqpub/cctv13hd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-17
+http://38.75.136.137:98/gslb/dsdqpub/cctv17hd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视" x-source="sla_confirmed" x-rank="1",CCTV-15
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv15hd

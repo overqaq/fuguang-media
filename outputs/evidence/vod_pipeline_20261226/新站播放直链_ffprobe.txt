@@ -1,0 +1,38 @@
+# 新站真实播放直链 · Mac 国内直连 ffprobe · 2026-12-26 03:39:05
+# 取法：线上清单里的 api_base -> ac=videolist 取第一条 -> 播放直链 -> DoH 真IP 拉 m3u8 + 分片 + ffprobe
+
+== src-360 无名火之歃血同盟粤语
+   接口 https://360zy.com/api.php/provide/vod  (DoH 360zy.com:443:222.167.34.131)
+   播放直链 https://vod1.maowushi.com/20261225/fZ53jTEH/index.m3u8
+   m3u8 TTFB 497ms 分片数 1 首片速度 278 KB/s 取法 ok
+   ffprobe {"format": "hls", "duration_s": "5565.068000", "streams": ["video:h264", "audio:aac"]}
+
+== src-ffzy 无名火之歃血同盟
+   接口 https://api.ffzyapi.com/api.php/provide/vod  (DoH api.ffzyapi.com:443:23.225.147.246)
+   播放直链 https://setup.ffzy-ting.com/share/47cd9b242ad7a8e2ebc41a4ea69d2ca9
+   m3u8 TTFB 530ms 分片数 1 首片速度 76 KB/s 取法 ok
+   ffprobe {"format": "hls", "duration_s": "5551.341763", "streams": ["video:h264", "audio:aac"]}
+
+== src-liangzi 地下拳手
+   接口 https://lzzyapi.com/api.php/provide/vod  (DoH lzzyapi.com:443:172.67.200.116)
+   播放直链 https://v.lfthirtytwo.com/share/232362afef787e622e4d148d7630445a
+   m3u8 TTFB 615ms 分片数 1 首片速度 44 KB/s 取法 ok
+   ffprobe {"format": "hls", "duration_s": "5450.600000", "streams": ["video:h264", "audio:aac"]}
+
+
+== src-nnyy 贝奥武夫（主管 04:1x 独立补测，网关直链）
+   接口 https://api.fuguang.tv/v1/vod/site/nnyy/  搜索「战狼」total=19
+   播放直链 https://play.modujx10.com/20230728/ViEum1vj/index.m3u8
+   ffprobe 本机无代理直连: video+audio, duration_s=7303.925000
+
+== src-duboku 狂飙（主管 04:1x 独立补测，网关直链）
+   接口 https://api.fuguang.tv/v1/vod/site/duboku/  搜索「狂飙」命中
+   播放直链 https://vid.dbokutv.com/20230114/mNzg011o/index.m3u8
+   m3u8 TTFB 0.651524s
+   ffprobe 本机无代理直连: {"format": "hls", "duration_s": "2613.143000", "streams": ["video:h264", "audio:aac"]}
+
+== src-keke 狂飙2023（主管 04:1x 独立补测，网关直链）
+   接口 https://api.fuguang.tv/v1/vod/site/keke/  搜索「狂飙」命中
+   播放直链 https://64.112.77.75:21306/data6/jvods/hls/dhz/1/781/24120910/2_32154_27956/1920/index.m3u8?appId=kkdy&sign=84900a698709a1c49cbe035b2f378227&timestamp=1798228746&ref=0
+   m3u8 TTFB 0.564672s
+   ffprobe 本机无代理直连: {"format": "hls", "duration_s": "2759.075549", "streams": ["video:h264", "audio:aac"]}

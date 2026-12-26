@@ -76,6 +76,8 @@ ANDROID_AUDIO = {
     "pcm_s24le", "pcm_f32le", "amrnb", "amrwb", "evrc", "qcelp", "alac",
 }
 SILENCE_DB = -60.0
+# 雷831：`no_audio` 的缓存寿命单独缩短（其余结论按 --cache-hours 默认 24h）。
+NO_AUDIO_TTL_HOURS = 2.0
 MIN_HOT = 3
 MIN_OTHER = 1
 # 达标分母口径正本（老板 2026-12-23 14:25 收窄、12-23 再收窄：只算央视主频道 + 热门卫视）。
@@ -379,13 +381,30 @@ def fetch_online(url: str, timeout: int = 25) -> list[dict]:
     return chans
 
 
+def cache_ttl_hours(note: str, default_h: float) -> float:
+    """音频结论的缓存寿命按结论类型分（雷831）。
+
+    `bad_audio_codec` / `silent_audio` 是确定性结论，按默认 24h 存；
+    `no_audio` 不是——`_audio_once` 里「拉不通和真没音轨分不清时宁可判坏」，
+    它一半是「当时那一次没取到流」。24h 照抄会把一条好线冻结一整天
+    （实测 `107.150.60.122/live/cctv4md.m3u8` 12-25 22:56 判 no_audio，
+    12-26 01:1x 串行复探 `audio_ok:aac`，CCTV-4 因此整天缺 1）。
+    """
+    return min(default_h, NO_AUDIO_TTL_HOURS) if str(note).startswith("no_audio") else default_h
+
+
 def load_cache(path: str, ttl_h: float) -> dict:
     try:
         raw = json.load(open(path, encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return {}
-    cut = time.time() - ttl_h * 3600
-    return {k: v for k, v in raw.items() if v.get("at", 0) > cut}
+    now = time.time()
+    out = {}
+    for k, v in raw.items():
+        ttl = cache_ttl_hours(v.get("note", ""), ttl_h) * 3600
+        if v.get("at", 0) > now - ttl:
+            out[k] = v
+    return out
 
 
 def audio_ok(url: str, timeout: int = 45, attempts: int = 2) -> tuple[bool, str]:

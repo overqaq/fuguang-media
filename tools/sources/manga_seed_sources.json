@@ -1,0 +1,101 @@
+{
+  "_comment": "漫画多源种子池正本：主源来自 app/src/main/assets/subscription.json（拷贝漫画），扩展中文可达非 NSFW 源全部提炼自仓内 outputs/evidence/manga_sources_20261224/candidates.json（collect_manga_sources.py 实测），绝不凭空造站。每 6 小时由 probe_manga_round.py 全量实测，死站自动剔除、复活自动回池。",
+  "sources": [
+    {
+      "id": "src-manga-zaimanhua",
+      "name": "再漫画",
+      "protocol": "mihon_web",
+      "api_base": "https://manhua.zaimanhua.com",
+      "mirrors": ["manhua.zaimanhua.com"],
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+      },
+      "rate_interval_ms": 600,
+      "image_resolution": "1500",
+      "priority": 90,
+      "nsfw": false,
+      "enabled_by_default": true,
+      "origin_ref": "outputs/evidence/manga_sources_20261224/candidates.json"
+    },
+    {
+      "id": "src-manga-manben",
+      "name": "漫本",
+      "protocol": "mihon_web",
+      "api_base": "https://www.manben.com",
+      "mirrors": ["www.manben.com"],
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+      },
+      "rate_interval_ms": 600,
+      "image_resolution": "1500",
+      "priority": 85,
+      "nsfw": false,
+      "enabled_by_default": true,
+      "origin_ref": "outputs/evidence/manga_sources_20261224/candidates.json"
+    },
+    {
+      "id": "src-manga-dm5",
+      "name": "动漫屋",
+      "protocol": "mihon_web",
+      "api_base": "https://www.dm5.com",
+      "mirrors": ["www.dm5.com"],
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+      },
+      "rate_interval_ms": 600,
+      "image_resolution": "1500",
+      "priority": 80,
+      "nsfw": false,
+      "enabled_by_default": true,
+      "origin_ref": "outputs/evidence/manga_sources_20261224/candidates.json"
+    },
+    {
+      "id": "src-manga-woimh",
+      "name": "我爱漫画",
+      "protocol": "mihon_web",
+      "api_base": "https://www.woimh.com",
+      "mirrors": ["www.woimh.com"],
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+      },
+      "rate_interval_ms": 600,
+      "image_resolution": "1500",
+      "priority": 75,
+      "nsfw": false,
+      "enabled_by_default": true,
+      "origin_ref": "outputs/evidence/manga_sources_20261224/candidates.json"
+    },
+    {
+      "id": "src-manga-1kkk",
+      "name": "极速漫画",
+      "protocol": "mihon_web",
+      "api_base": "https://www.1kkk.com",
+      "mirrors": ["www.1kkk.com"],
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+      },
+      "rate_interval_ms": 600,
+      "image_resolution": "1500",
+      "priority": 70,
+      "nsfw": false,
+      "enabled_by_default": true,
+      "origin_ref": "outputs/evidence/manga_sources_20261224/candidates.json"
+    },
+    {
+      "id": "src-manga-goda",
+      "name": "GoDa漫画",
+      "protocol": "mihon_web",
+      "api_base": "https://baozimh.org",
+      "mirrors": ["baozimh.org"],
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14) Fuguang/0.5"
+      },
+      "rate_interval_ms": 600,
+      "image_resolution": "1500",
+      "priority": 65,
+      "nsfw": false,
+      "enabled_by_default": true,
+      "origin_ref": "outputs/evidence/manga_sources_20261224/candidates.json"
+    }
+  ]
+}

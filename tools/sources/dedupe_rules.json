@@ -40,5 +40,32 @@
     ],
     "drop_dead_sources": true,
     "min_sources": 3
+  },
+  "music": {
+    "_comment": "音乐下发体闸门（二期）：L1 聚合API源按稳定 id/归一化站名去重并合并 urls[]（注意 Meting 网易/酷狗共用域名但平台不同，不按 base 盲合）；L2 洛雪脚本按稳定 id/归一化脚本名去重；死站/低健康度脚本自动剔除；榜单 charts[].source 随合并/剔除自愈。",
+    "dedupe_by": [
+      "id",
+      "name"
+    ],
+    "merge_same_name_urls": true,
+    "max_urls_per_source": 5,
+    "dedupe_charts_by": [
+      "id"
+    ],
+    "drop_dead_sources": true,
+    "min_sources": 2,
+    "min_scripts": 0
+  },
+  "manga": {
+    "_comment": "漫画下发体闸门（二期）：按稳定 id/归一化站名/api_base 去重，同名多站合并 urls[] 与 mirrors[]（不新建重复条目）；死站与失效镜像自动剔除。",
+    "dedupe_by": [
+      "id",
+      "api_base",
+      "name"
+    ],
+    "merge_same_name_urls": true,
+    "max_urls_per_source": 5,
+    "drop_dead_sources": true,
+    "min_sources": 2
   }
 }

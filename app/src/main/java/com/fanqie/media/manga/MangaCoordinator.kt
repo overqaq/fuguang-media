@@ -187,9 +187,10 @@ class MangaCoordinator(
             resolveSource()
             val detail = runCatching { withTimeoutOrNull(ROW_BUDGET_MS * 2) { source.detail(ref) } }.getOrNull()
             ensureActive()
-            val inShelf = shelfDao.find(ref.sourceId, ref.path) != null
-            val progress = progressDao.latest(ref.sourceId, ref.path)
-            val history = if (progress == null) historyDao.find(ref.sourceId, ref.path) else null
+            val sid = MangaSourceIds.storageId(ref.sourceId)
+            val inShelf = shelfDao.find(sid, ref.path) != null
+            val progress = progressDao.latest(sid, ref.path)
+            val history = if (progress == null) historyDao.find(sid, ref.path) else null
             val path = progress?.chapterPath ?: history?.chapterPath
             val chapters = detail?.chapters.orEmpty()
             val index = chapters.indexOfFirst { it.path == path }.takeIf { it >= 0 }
@@ -215,15 +216,16 @@ class MangaCoordinator(
         val manga = _state.value.detail.manga ?: return
         val ref = MangaRef(manga.sourceId, manga.path)
         scope.launch {
-            val existed = shelfDao.find(ref.sourceId, ref.path) != null
+            val sid = MangaSourceIds.storageId(ref.sourceId)
+            val existed = shelfDao.find(sid, ref.path) != null
             if (existed) {
-                shelfDao.remove(ref.sourceId, ref.path)
+                shelfDao.remove(sid, ref.path)
             } else {
-                val progress = progressDao.latest(ref.sourceId, ref.path)
-                val history = historyDao.find(ref.sourceId, ref.path)
+                val progress = progressDao.latest(sid, ref.path)
+                val history = historyDao.find(sid, ref.path)
                 shelfDao.upsert(
                     MangaShelfEntity(
-                        sourceId = ref.sourceId, path = ref.path, title = manga.title, cover = manga.cover, author = manga.author,
+                        sourceId = sid, path = ref.path, title = manga.title, cover = manga.cover, author = manga.author,
                         status = manga.status, addedAt = System.currentTimeMillis(),
                         lastChapterIndex = progress?.chapterIndex ?: history?.chapterIndex ?: 0, lastChapterTitle = history?.chapterTitle,
                         lastPageIndex = progress?.pageIndex ?: history?.pageIndex ?: 0, lastReadAt = progress?.updatedAt ?: history?.readAt ?: 0L),)
@@ -323,13 +325,14 @@ class MangaCoordinator(
         val now = System.currentTimeMillis()
         lastProgressWriteAt = now
         val read = MangaProgressPolicy.isFinished(pageIndex, pageCount)
+        val sid = MangaSourceIds.storageId(ref.sourceId)
         progressDao.upsert(
             MangaProgressEntity(
-                sourceId = ref.sourceId, mangaPath = ref.path, chapterPath = chapter.path, chapterIndex = chapter.index, pageIndex = pageIndex,
+                sourceId = sid, mangaPath = ref.path, chapterPath = chapter.path, chapterIndex = chapter.index, pageIndex = pageIndex,
                 pageCount = pageCount, read = read, updatedAt = now),)
         historyDao.upsert(
             MangaHistoryEntity(
-                sourceId = ref.sourceId,
+                sourceId = sid,
                 mangaPath = ref.path,
                 title = reader.title,
                 cover = reader.cover,
@@ -338,7 +341,7 @@ class MangaCoordinator(
                 chapterTitle = chapter.title,
                 pageIndex = pageIndex,
                 readAt = now,),)
-        shelfDao.touch(ref.sourceId, ref.path, chapter.index, chapter.title, pageIndex, now)
+        shelfDao.touch(sid, ref.path, chapter.index, chapter.title, pageIndex, now)
         _state.update {
             it.copy(
                 home = it.home.copy(
@@ -398,7 +401,7 @@ class MangaCoordinator(
     }
     fun removeFromShelf(ref: MangaRef) {
         scope.launch {
-            shelfDao.remove(ref.sourceId, ref.path)
+            shelfDao.remove(MangaSourceIds.storageId(ref.sourceId), ref.path)
             _state.update { it.copy(detail = it.detail.copy(inShelf = false)) }
             refreshShelf()
         }

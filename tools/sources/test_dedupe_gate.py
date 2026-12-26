@@ -450,3 +450,108 @@ def test_audit_unified_json_checks_both_iptv_and_vod():
     assert bad_rep["ok"] is False
     assert bad_rep["vod_dead_sources"] == 1
 
+
+# ------------------------------------ 二期：音乐 + 漫画去重/合并/死站剔除/稳定ID
+
+def test_music_same_name_merges_urls_evicts_dead_and_rebinds_charts():
+    rules = copy.deepcopy(RULES["music"])
+    rules["drop_dead_sources"] = True
+    doc = {"music": {
+        "sources": [
+            {"id": "m-kugou", "name": "酷狗音乐直连", "base": "https://m.kugou.com", "priority": 110, "state": "alive", "measured_ms": 200, "caps": ["search", "url"]},
+            {"id": "m-kugou-bak", "name": "酷狗音乐(备用)", "base": "https://m2.kugou.com", "priority": 90, "state": "alive", "measured_ms": 120, "caps": ["search", "url"]},
+            {"id": "m-netease", "name": "网易云直连", "base": "https://music.163.com", "priority": 105, "state": "dead", "measured_ms": None, "caps": ["search", "chart"]},
+            {"id": "m-gdstudio", "name": "GD音乐台", "base": "https://music-api.gdstudio.xyz/api.php", "priority": 95, "state": "alive", "measured_ms": 800, "caps": ["search", "url", "chart"]},
+        ],
+        "charts": [{"id": "hot", "name": "热歌榜", "source": "m-netease", "chart_id": "3778678"}],
+        "scripts": [
+            {"id": "doubao", "name": "豆包定制[聚合音源]", "url": "https://a/doubao.js", "health": 0.85},
+            {"id": "doubao-dup", "name": "豆包定制", "url": "https://b/doubao.js", "health": 0.40},
+            {"id": "juhe", "name": "聚合API接口 (CF)", "url": "https://a/juhe.js", "health": 0.0, "state": "dead"},
+        ],
+    }}
+    out, rep = gate.dedupe_music(doc, rules)
+    srcs = out["music"]["sources"]
+    assert rep["ok"] is True
+    assert rep["sources_in"] == 4
+    assert rep["sources_out"] == 2
+    assert [d["id"] for d in rep["dropped_dead_sources"]] == ["src-music-netease"]
+    kg = next(s for s in srcs if s["id"] == "src-music-kugou")
+    assert len(kg["urls"]) == 2
+    assert kg["base"] == "https://m2.kugou.com"
+    assert kg["mirrors"] == ["https://m.kugou.com"]
+    # 死站网易云绑定的榜单自动改绑到支持 chart 的存活源 src-music-gdstudio
+    assert out["music"]["charts"][0]["source"] == "src-music-gdstudio"
+    # 脚本同名去重 + 剔死脚本
+    assert [sc["id"] for sc in out["music"]["scripts"]] == ["src-lx-doubao"]
+
+
+def test_manga_same_name_merges_mirrors_and_evicts_dead_sites_and_dead_mirrors():
+    rules = copy.deepcopy(RULES["manga"])
+    rules["drop_dead_sources"] = True
+    doc = {"manga": {"sources": [
+        {
+            "id": "manga-copymanga", "name": "拷贝漫画", "protocol": "copymanga_v3",
+            "api_base": "https://api.mangacopy.com/api/v3", "priority": 100, "state": "alive",
+            "urls": [
+                {"url": "https://api.mangacopy.com/api/v3", "rank": 1, "state": "dead"},
+                {"url": "https://mapi.copy20.com/api/v3", "rank": 2, "state": "alive", "latencyMs": 500},
+            ],
+        },
+        {
+            "id": "src-copy-alt", "name": "拷貝漫畫(备用)", "protocol": "copymanga_v3",
+            "api_base": "https://api.copy3000.com/api/v3", "priority": 90, "state": "alive", "measured_ms": 300,
+        },
+        {
+            "id": "src-manga-dead", "name": "测试死漫画站", "protocol": "mihon_web",
+            "api_base": "https://dead-manga.invalid", "priority": 10, "state": "dead",
+        },
+    ]}}
+    out, rep = gate.dedupe_manga(doc, rules)
+    assert rep["ok"] is True
+    assert rep["sources_in"] == 3
+    assert rep["sources_out"] == 1
+    assert [d["id"] for d in rep["dropped_dead_sources"]] == ["src-manga-dead"]
+    cm = out["manga"]["sources"][0]
+    assert cm["id"] == "src-manga-copymanga"
+    # 失效镜像 api.mangacopy.com 已剔除，最快存活镜像 api.copy3000.com 升为 rank 1
+    assert cm["api_base"] == "https://api.copy3000.com/api/v3"
+    assert cm["mirrors"] == ["api.copy3000.com", "mapi.copy20.com"]
+
+
+def test_music_and_manga_stable_ids_and_progress_invariant_under_domain_rotation():
+    import media_identity as mi
+
+    # 音乐：换域名/加后缀，源稳定 ID 不变；歌曲进度键不绑任何源 ID 或 URL
+    assert mi.stable_music_source_id("酷狗音乐直连", "https://m.kugou.com") == "src-music-kugou"
+    assert mi.stable_music_source_id("酷狗音乐(备用)", "https://m9.kugou.net") == "src-music-kugou"
+    assert mi.music_track_stable_key("晴天", "周杰伦") == mi.music_track_stable_key(" 晴天 ", "周杰伦")
+    assert "kugou" not in mi.music_track_stable_key("晴天", "周杰伦")
+
+    # 漫画：繁简/换域名，源稳定 ID 不变；进度存储 ID 兼容存量 manga-copymanga <-> src-manga-copymanga
+    assert mi.stable_manga_source_id("拷贝漫画", "https://api.mangacopy.com/api/v3") == "src-manga-copymanga"
+    assert mi.stable_manga_source_id("拷貝漫畫(镜像2)", "https://mapi.copy20.com/api/v3") == "src-manga-copymanga"
+    assert mi.manga_storage_source_id("src-manga-copymanga") == mi.manga_storage_source_id("manga-copymanga")
+
+    # 4 类统一审计全绿
+    rules = copy.deepcopy(RULES)
+    for k in ("vod", "music", "manga"):
+        rules[k]["drop_dead_sources"] = True
+    full_doc = {
+        "version": 20260400,
+        "categories": {
+            "iptv": {"channels": [{"id": "cctv1", "name": "CCTV-1", "urls": [{"url": "http://x/1.m3u8", "state": "alive"}]}]},
+            "vod": {"sources": [{"id": "src-modu", "name": "魔都资源", "state": "alive", "api_base": "https://md/api"}]},
+            "music": {
+                "sources": [{"id": "src-music-kugou", "name": "酷狗音乐直连", "state": "alive", "base": "https://m.kugou.com"}],
+                "charts": [{"id": "hot", "source": "src-music-kugou"}],
+                "scripts": [{"id": "src-lx-doubao", "name": "豆包定制", "health": 0.8}],
+            },
+            "manga": {"sources": [{"id": "src-manga-copymanga", "name": "拷贝漫画", "state": "alive", "api_base": "https://api.mangacopy.com/api/v3"}]},
+        },
+    }
+    rep = gate.audit_unified_json(full_doc, rules, require_categories=("iptv", "vod", "music", "manga"))
+    assert rep["ok"] is True
+    assert rep["categories"] == ["iptv", "manga", "music", "vod"]
+
+

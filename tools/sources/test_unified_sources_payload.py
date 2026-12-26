@@ -109,6 +109,8 @@ def test_unified_payload_includes_iptv_and_vod_and_reserves_music_manga(tmp_path
         ],
     )
     monkeypatch.setenv("CROWD_VOD_SOURCES_PATH", str(vod_file))
+    monkeypatch.setenv("CROWD_MUSIC_SOURCES_PATH", str(tmp_path / "no_music.json"))
+    monkeypatch.setenv("CROWD_MANGA_SOURCES_PATH", str(tmp_path / "no_manga.json"))
     sources_mod.SIGN_KEY = "test-secret-key"
 
     # build_payload 保持 3-tuple 向后兼容
@@ -121,9 +123,9 @@ def test_unified_payload_includes_iptv_and_vod_and_reserves_music_manga(tmp_path
     assert meta["categories"] == ["iptv", "vod"]
     assert meta["vod_sources"] == 1
 
-    # 架构位声明含 music / manga，但一期只启用 vod
+    # 架构位声明含四类，二期全部启用
     assert sources_mod.CATEGORY_SLOTS == ("iptv", "vod", "music", "manga")
-    assert sources_mod.ENABLED_EXTRA_CATEGORIES == ("vod",)
+    assert sources_mod.ENABLED_EXTRA_CATEGORIES == ("vod", "music", "manga")
 
     doc = json.loads(body.decode("utf-8"))
     assert list(doc["categories"].keys()) == ["iptv", "vod"]
@@ -185,6 +187,8 @@ def test_unified_payload_includes_iptv_and_vod_and_reserves_music_manga(tmp_path
 def test_missing_vod_file_degrades_gracefully_without_breaking_iptv(tmp_path, monkeypatch):
     sources_mod = _load_sources_module(monkeypatch, str(tmp_path / "reports.db"))
     monkeypatch.setenv("CROWD_VOD_SOURCES_PATH", str(tmp_path / "nonexistent.json"))
+    monkeypatch.setenv("CROWD_MUSIC_SOURCES_PATH", str(tmp_path / "nonexistent_music.json"))
+    monkeypatch.setenv("CROWD_MANGA_SOURCES_PATH", str(tmp_path / "nonexistent_manga.json"))
     body, version, ch_count, meta = sources_mod.build_payload_with_meta("unknown", "unknown")
     doc = json.loads(body.decode("utf-8"))
     assert ch_count == 1
@@ -192,3 +196,58 @@ def test_missing_vod_file_degrades_gracefully_without_breaking_iptv(tmp_path, mo
     assert list(doc["categories"].keys()) == ["iptv"]
     assert meta["categories"] == ["iptv"]
     assert meta["vod_sources"] == 0
+
+
+def test_four_categories_unified_payload_and_hmac(tmp_path, monkeypatch):
+    """二期验收：categories 四并列（iptv/vod/music/manga）+ HMAC 覆盖整包 + version 在合法窗口。"""
+    sources_mod = _load_sources_module(monkeypatch, str(tmp_path / "reports.db"))
+    vod_file = tmp_path / "vod_sources.json"
+    music_file = tmp_path / "music_sources.json"
+    manga_file = tmp_path / "manga_sources.json"
+    _write_vod_json(
+        vod_file,
+        [{"id": "src-modu", "name": "魔都资源", "api_base": "https://md.example/vod/", "priority": 100, "state": "alive"}],
+        generated_at=1798200000,
+    )
+    music_file.write_text(json.dumps({
+        "music_version": 20290001,
+        "generated_at": 1798250000,
+        "music": {
+            "protocol": "fanqie_music_v1",
+            "version": 20290001,
+            "sources": [
+                {"id": "src-music-kugou", "name": "酷狗音乐直连", "base": "https://m.kugou.com", "priority": 110, "state": "alive"},
+                {"id": "src-music-netease", "name": "网易云直连", "base": "https://music.163.com", "priority": 105, "state": "alive"},
+            ],
+            "scripts": [{"id": "src-lx-doubao", "name": "豆包定制", "url": "https://api.fuguang.tv/music/doubao.js", "health": 0.85}],
+        },
+    }, ensure_ascii=False), encoding="utf-8")
+    manga_file.write_text(json.dumps({
+        "manga_version": 20280001,
+        "generated_at": 1798260000,
+        "manga": {
+            "protocol": "fanqie_manga_v1",
+            "version": 20280001,
+            "sources": [
+                {"id": "src-manga-copymanga", "name": "拷贝漫画", "protocol": "copymanga_v3", "api_base": "https://api.mangacopy.com/api/v3", "mirrors": ["api.mangacopy.com"], "priority": 100, "state": "alive"},
+                {"id": "src-manga-zaimanhua", "name": "再漫画", "protocol": "mihon_web", "api_base": "https://manhua.zaimanhua.com", "mirrors": ["manhua.zaimanhua.com"], "priority": 95, "state": "alive"},
+            ],
+        },
+    }, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setenv("CROWD_VOD_SOURCES_PATH", str(vod_file))
+    monkeypatch.setenv("CROWD_MUSIC_SOURCES_PATH", str(music_file))
+    monkeypatch.setenv("CROWD_MANGA_SOURCES_PATH", str(manga_file))
+    sources_mod.SIGN_KEY = "phase2-secret"
+
+    body, version, ch_count, meta = sources_mod.build_payload_with_meta("unknown", "unknown")
+    assert ch_count == 1
+    assert 20260001 <= version <= 20261231
+    assert meta["categories"] == ["iptv", "vod", "music", "manga"]
+    assert meta["music_sources"] == 2
+    assert meta["music_scripts"] == 1
+    assert meta["manga_sources"] == 2
+    doc = json.loads(body.decode("utf-8"))
+    assert sorted(doc["categories"].keys()) == ["iptv", "manga", "music", "vod"]
+    assert doc["generatedAt"] == 1798260000
+    sig = sources_mod.sign_body(body)
+    assert sig == "hmac-sha256=" + hmac.new(b"phase2-secret", body, hashlib.sha256).hexdigest()
