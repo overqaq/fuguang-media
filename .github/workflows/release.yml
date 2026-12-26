@@ -142,7 +142,8 @@ jobs:
             fi
           } > notes.md
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release edit "${TAG}" --notes-file notes.md
+            # 同名 Release 可能是上一次失败留下的草稿，必须顺手转正
+            gh release edit "${TAG}" --notes-file notes.md --draft=false --latest
             gh release upload "${TAG}" "out/${ASSET}" --clobber
           else
             gh release create "${TAG}" \
