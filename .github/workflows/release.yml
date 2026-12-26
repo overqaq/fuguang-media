@@ -56,7 +56,8 @@ jobs:
             echo "mode=release" >> "${GITHUB_OUTPUT}"
           else
             echo "mode=debug" >> "${GITHUB_OUTPUT}"
-            echo "::notice::没配 FUGUANG_KEYSTORE_BASE64，本轮出 debug 签名包"
+            echo "::warning::没配 FUGUANG_KEYSTORE_BASE64（或配套密码），本轮退回 debug 签名；"\
+"debug 钥匙每次构建都不一样，装过这包的用户下次会被签名冲突挡住（雷873）"
           fi
 
       - name: 构建 APK
@@ -65,43 +66,42 @@ jobs:
           HMAC_KEY: ${{ secrets.FUGUANG_SOURCES_HMAC_KEY }}
           # runner 在美国：阿里云镜像从那边会 502，直接走 google()/mavenCentral()
           FUGUANG_CN_MIRRORS: "false"
+          # 正式签名走 build.gradle.kts 的 signingConfigs.release（雷873）
+          FUGUANG_KEYSTORE_BASE64: ${{ secrets.FUGUANG_KEYSTORE_BASE64 }}
+          FUGUANG_KEYSTORE_PASSWORD: ${{ secrets.FUGUANG_KEYSTORE_PASSWORD }}
+          FUGUANG_KEY_ALIAS: ${{ secrets.FUGUANG_KEY_ALIAS }}
+          FUGUANG_KEY_PASSWORD: ${{ secrets.FUGUANG_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ARGS=""
           [ -n "${SOURCES_URL}" ] && ARGS="$ARGS -PfanqieSourcesBaseUrl=${SOURCES_URL}"
           [ -n "${HMAC_KEY}" ] && ARGS="$ARGS -PfanqieSourcesHmacKey=${HMAC_KEY}"
           if [ "${{ steps.sign.outputs.mode }}" = "release" ]; then
+            # 把 base64 钥匙落盘成文件（只给 gradle 用），跑完即删
+            KS_FILE="$RUNNER_TEMP/release.keystore"
+            printf '%s' "${FUGUANG_KEYSTORE_BASE64}" | base64 -d > "${KS_FILE}"
+            export FUGUANG_KEYSTORE="${KS_FILE}"
             ./gradlew :app:assembleRelease --no-daemon $ARGS
+            rm -f "${KS_FILE}"
           else
             ./gradlew :app:assembleDebug --no-daemon $ARGS
           fi
 
-      - name: 规整产物名并算 sha256
+      - name: 规整产物名、验签名、算 sha256
         id: apk
-        env:
-          KEYSTORE_B64: ${{ secrets.FUGUANG_KEYSTORE_BASE64 }}
-          KS_PASSWORD: ${{ secrets.FUGUANG_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.FUGUANG_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.FUGUANG_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
           mkdir -p out
           if [ "${{ steps.sign.outputs.mode }}" = "release" ]; then
-            SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
-            echo "${KEYSTORE_B64}" | base64 -d > out/release.keystore
-            BT=$(ls -d "${ANDROID_HOME}"/build-tools/* | sort -V | tail -1)
-            "${BT}/zipalign" -f 4 "${SRC}" out/aligned.apk
-            "${BT}/apksigner" sign \
-              --ks out/release.keystore \
-              --ks-key-alias "${KEY_ALIAS}" \
-              --ks-pass "env:KS_PASSWORD" \
-              --key-pass "env:KEY_PASSWORD" \
-              --out "out/fuguang-${VERSION}.apk" out/aligned.apk
-            rm -f out/release.keystore out/aligned.apk
+            SRC="app/build/outputs/apk/release/app-release.apk"
           else
-            cp app/build/outputs/apk/debug/app-debug.apk "out/fuguang-${VERSION}.apk"
+            SRC="app/build/outputs/apk/debug/app-debug.apk"
           fi
+          cp "${SRC}" "out/fuguang-${VERSION}.apk"
+          BT=$(ls -d "${ANDROID_HOME}"/build-tools/* | sort -V | tail -1)
+          # 签名指纹进日志，验收时跟钥匙库 SHA256 对得上（证书指纹，不是 APK 哈希）
+          "${BT}/apksigner" verify --print-certs "out/fuguang-${VERSION}.apk" | grep -E "Signer #1 (certificate )?(SHA-256|SHA-1) digest" || true
           SHA=$(sha256sum "out/fuguang-${VERSION}.apk" | awk '{print $1}')
           SIZE=$(stat -c%s "out/fuguang-${VERSION}.apk")
           echo "asset=fuguang-${VERSION}.apk" >> "${GITHUB_OUTPUT}"
@@ -135,7 +135,7 @@ jobs:
             echo "- 文件：\`${ASSET}\`（${SIZE} 字节）"
             echo "- SHA-256：\`${SHA}\`"
             if [ "${MODE}" = "release" ]; then
-              echo "- 签名：release key（GitHub Secrets）"
+              echo "- 签名：**release key**（alias=fuguang，正式钥匙，老用户可覆盖升级）"
             else
               echo "- 签名：**debug**（还没配 \`FUGUANG_KEYSTORE_BASE64\` Secret，"
               echo "  配好后本 workflow 自动切真 release 签名；debug 包只能覆盖装 debug 版的设备）"

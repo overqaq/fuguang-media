@@ -1,3 +1,15 @@
+// 正式签名（2026-12-26 老板拍板）：四个环境变量齐全才走 release 签名，缺任何一个退回 debug 并打警告。
+// CI 从 GitHub Secrets 注入；本机从 ~/.config/alma/secrets/ 读（见 docs/发版流程.md「正式签名」）。
+// 钥匙丢了 = 老用户再也无法覆盖升级，必须异地备份。
+fun envSecret(name: String): String? = System.getenv(name)?.trim()?.ifEmpty { null }
+
+val releaseKeystore = envSecret("FUGUANG_KEYSTORE")
+val releaseKeystorePassword = envSecret("FUGUANG_KEYSTORE_PASSWORD")
+val releaseKeyAlias = envSecret("FUGUANG_KEY_ALIAS")
+val releaseKeyPassword = envSecret("FUGUANG_KEY_PASSWORD")
+val releaseSigningReady =
+    listOf(releaseKeystore, releaseKeystorePassword, releaseKeyAlias, releaseKeyPassword).all { it != null }
+
 fun Project.buildConfigString(property: String, default: String = ""): String {
     val raw = (findProperty(property) as String?)?.trim()?.ifEmpty { default } ?: default
     return "\"" + raw.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
@@ -100,6 +112,17 @@ android {
         )
     }
 
+    signingConfigs {
+        if (releaseSigningReady) {
+            create("release") {
+                storeFile = file(releaseKeystore!!)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -107,6 +130,15 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            signingConfig = if (releaseSigningReady) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn(
+                    "浮光签名：没配 FUGUANG_KEYSTORE / FUGUANG_KEYSTORE_PASSWORD / " +
+                        "FUGUANG_KEY_ALIAS / FUGUANG_KEY_PASSWORD，release 包退回 debug 签名（只能覆盖装 debug 版的设备）",
+                )
+                signingConfigs.getByName("debug")
+            }
         }
     }
 

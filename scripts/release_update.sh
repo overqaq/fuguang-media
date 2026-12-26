@@ -30,6 +30,16 @@ VPS_HTTP="${FUGUANG_VPS_HTTP:-https://api.example.com}"
 VPS_UPDATE_PATH="${FUGUANG_UPDATE_PATH:-/opt/crowd-latency/data/app_update.json}"
 PUSH_REF="${FUGUANG_PUSH_REF:-HEAD:main}"
 
+# 正式签名：本机要出 release 包（--local-apk 或本地自验）就从密钥目录把钥匙挂上。
+# 文件不存在就什么都不做，build.gradle.kts 会退回 debug 签名并打警告（雷873）。
+SECRETS_DIR="${FUGUANG_SECRETS_DIR:-$HOME/.config/alma/secrets}"
+if [ -z "${FUGUANG_KEYSTORE:-}" ] && [ -f "$SECRETS_DIR/fuguang-release.keystore" ]; then
+    export FUGUANG_KEYSTORE="$SECRETS_DIR/fuguang-release.keystore"
+    export FUGUANG_KEYSTORE_PASSWORD="$(cat "$SECRETS_DIR/fuguang-release.keystore.password")"
+    export FUGUANG_KEY_ALIAS="$(cat "$SECRETS_DIR/fuguang-release.key.alias" 2>/dev/null || echo fuguang)"
+    export FUGUANG_KEY_PASSWORD="$(cat "$SECRETS_DIR/fuguang-release.key.password")"
+fi
+
 BUMP="patch"
 DRY="0"
 NO_PUSH="0"
