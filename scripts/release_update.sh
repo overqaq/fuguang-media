@@ -156,6 +156,25 @@ fi
 APK_PATH="$OUT_DIR/$APK_NAME"
 [ -f "$APK_PATH" ] || { echo "拿不到 APK：$APK_PATH" >&2; exit 1; }
 
+# ---------- 5.5) Release 正文以本地日志为准 ----------
+# CI 那边 tag 注释可能被 checkout 过程 peel 掉（实测 v0.0.2 正文变成了提交信息），
+# 所以这里用本地生成的更新日志 + 本地算出的 sha256 权威覆盖一次。
+if [ "$NO_PUSH" = "0" ] && [ -z "$LOCAL_APK" ]; then
+    say "5.5) 回写 Release 正文（中文日志 + 本地校验的 sha256）"
+    SHA256="$(shasum -a 256 "$APK_PATH" | awk '{print $1}')"
+    SIZE_BYTES="$(wc -c < "$APK_PATH" | tr -d ' ')"
+    FINAL_NOTES="$(mktemp)"
+    {
+        cat "$NOTES_OUT"
+        echo
+        echo "---"
+        echo "- 文件：\`$APK_NAME\`（$SIZE_BYTES 字节）"
+        echo "- SHA-256：\`$SHA256\`"
+    } > "$FINAL_NOTES"
+    run gh release edit "$TAG" --repo "$GITHUB_REPO" --notes-file "$FINAL_NOTES"
+    rm -f "$FINAL_NOTES"
+fi
+
 # ---------- 6) update.json ----------
 say "6) 生成 update.json"
 DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/releases/download/${TAG}/${APK_NAME}"
