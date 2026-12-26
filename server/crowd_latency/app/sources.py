@@ -106,7 +106,7 @@ _MANGA_META_KEYS = frozenset(("manga_version", "min_client_version", "generated_
 
 # Client build that ships the item 18 loader.  The gate compares dotted
 # versions, so a build with 0.4.3 accepts this document.
-MIN_CLIENT_VERSION = os.environ.get("CROWD_SOURCES_MIN_CLIENT", "0.4.3")
+MIN_CLIENT_VERSION = os.environ.get("CROWD_SOURCES_MIN_CLIENT", "")
 
 # Empty means "phase two not delivered yet": no signature header.
 SIGN_KEY = os.environ.get("CROWD_SOURCES_SIGN_KEY", "")
