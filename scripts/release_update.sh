@@ -1,120 +1,190 @@
 #!/usr/bin/env bash
-# 一键生成「浮光」OTA 更新清单（默认指向 GitHub Releases 大文件 + VPS 仅托管 <1KB update.json）
+# 浮光一键发版：版本号+1 → 中文更新日志 → commit+tag → GitHub Actions 出包挂 Release
+#                 → 生成 update.json 传 VPS → App 冷启动能弹更新
 #
 # 用法：
-#   bash scripts/release_update.sh [APK路径] [更新说明] [--force] [--mirror https://dl.example.com/]
+#   bash scripts/release_update.sh                    # 全流程发一个补丁版（默认）
+#   bash scripts/release_update.sh --bump minor       # 次版本号 +1（0.0.2 -> 0.1.0）
+#   bash scripts/release_update.sh --dry-run          # 只试算：看版本号和日志，不写不推不传
+#   bash scripts/release_update.sh --no-push          # 本地 commit+tag 完就停（先看看）
+#   bash scripts/release_update.sh --local-apk dist/update/fuguang-0.0.2.apk   # 不等 CI，用本地包
+#   bash scripts/release_update.sh --force            # update.json 里 force=true（强更）
 #
-# 示例：
-#   bash scripts/release_update.sh app/build/outputs/apk/release/app-release.apk "1. 新增画中画小窗\n2. 新增私密建议回复"
+# 需要的环境（仓里只放占位符，真值在机器上）：
+#   FUGUANG_VPS        VPS 的 ssh 别名（默认 your-vps）
+#   FUGUANG_VPS_HTTP   VPS 的 http 前缀（默认 https://api.example.com）
+#   FUGUANG_GITHUB_REPO owner/repo（默认 overqaq/fuguang-media）
+#   FUGUANG_PUSH_REF   推送到远端的分支 refspec（默认 HEAD:main）
+#   gh 已登录（gh auth status）、ssh 别名可达
 #
-# 生成产物（位于 dist/update/）：
-#   - fuguang-<versionName>.apk  （上传到 GitHub Releases，不占 VPS 流量！）
-#   - update.json                （不到 1KB，上传到 VPS /v1/app/update.json，附带 SHA-256 与动态加速镜像列表）
-
+# 旧用法仍可用：bash scripts/release_update.sh <APK路径> [更新说明]（等价 --local-apk + 手写说明）
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GRADLE_FILE="$ROOT/app/build.gradle.kts"
+LIB="$ROOT/tools/release/release_lib.py"
+OUT_DIR="$ROOT/dist/update"
 GITHUB_REPO="${FUGUANG_GITHUB_REPO:-overqaq/fuguang-media}"
+VPS="${FUGUANG_VPS:-your-vps}"
+VPS_HTTP="${FUGUANG_VPS_HTTP:-https://api.example.com}"
+VPS_UPDATE_PATH="${FUGUANG_UPDATE_PATH:-/opt/crowd-latency/data/app_update.json}"
+PUSH_REF="${FUGUANG_PUSH_REF:-HEAD:main}"
 
-APK_PATH=""
-NOTES="优化播放体验与稳定性，建议更新至最新版本。"
-FORCE="false"
-CUSTOM_MIRROR=""
+BUMP="patch"
+DRY="0"
+NO_PUSH="0"
+LOCAL_APK=""
+NOTES_FILE=""
+FORCE=""
+MIRROR_ARGS=()
 
 while [ $# -gt 0 ]; do
     case "$1" in
-        --force)
-            FORCE="true"
-            shift
-            ;;
-        --mirror)
-            CUSTOM_MIRROR="${2:-}"
-            shift 2
-            ;;
+        --bump) BUMP="${2:-patch}"; shift 2 ;;
+        --dry-run) DRY="1"; shift ;;
+        --no-push) NO_PUSH="1"; shift ;;
+        --local-apk) LOCAL_APK="${2:-}"; shift 2 ;;
+        --notes-file) NOTES_FILE="${2:-}"; shift 2 ;;
+        --force) FORCE="--force"; shift ;;
+        --mirror) MIRROR_ARGS+=(--mirror "${2:-}"); shift 2 ;;
+        --help|-h) sed -n '2,26p' "$0"; exit 0 ;;
         *)
-            if [ -z "$APK_PATH" ]; then
-                APK_PATH="$1"
-            else
-                NOTES="$1"
+            # 兼容旧用法：第一个位置参数是 APK，第二个是说明
+            if [ -z "$LOCAL_APK" ] && [ -f "$1" ]; then LOCAL_APK="$1"
+            elif [ -z "$NOTES_FILE" ]; then
+                NOTES_FILE="$(mktemp)"; printf '%s\n' "$1" > "$NOTES_FILE"
             fi
-            shift
-            ;;
+            shift ;;
     esac
 done
 
-if [ -z "$APK_PATH" ]; then
-    if [ -f "$ROOT/app/build/outputs/apk/release/app-release.apk" ]; then
-        APK_PATH="$ROOT/app/build/outputs/apk/release/app-release.apk"
-    elif [ -f "$ROOT/app/build/outputs/apk/debug/app-debug.apk" ]; then
-        APK_PATH="$ROOT/app/build/outputs/apk/debug/app-debug.apk"
-    else
-        echo "错误：未找到 APK，请先构建或在第一个参数传入 APK 路径。" >&2
-        exit 1
-    fi
-fi
+say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
+run() { if [ "$DRY" = "1" ]; then printf '   (dry-run) %s\n' "$*"; else "$@"; fi; }
 
-if [ ! -f "$APK_PATH" ]; then
-    echo "错误：APK 文件不存在：$APK_PATH" >&2
+cd "$ROOT"
+
+# ---------- 0) 发车前检查 ----------
+say "0) 发车前检查"
+[ -f "$GRADLE_FILE" ] || { echo "找不到 $GRADLE_FILE" >&2; exit 1; }
+git rev-parse --verify HEAD >/dev/null
+if [ -n "$(git status --porcelain)" ] && [ "$DRY" = "0" ]; then
+    echo "工作区不干净，先提交或 stash（发版提交必须只带版本号那一处改动）：" >&2
+    git status --short | head -10 >&2
     exit 1
 fi
+command -v gh >/dev/null || { echo "没装 gh CLI（发版要它建 Release）" >&2; exit 1; }
+gh auth status >/dev/null 2>&1 || { echo "gh 没登录：gh auth login" >&2; exit 1; }
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+echo "   分支 $BRANCH @ $(git rev-parse --short HEAD)  远端 $GITHUB_REPO  推送 $PUSH_REF"
+echo "   VPS $VPS ($VPS_HTTP)  清单落 $VPS_UPDATE_PATH"
 
-VERSION_CODE=$(grep -E 'versionCode\s*=' "$GRADLE_FILE" | head -n 1 | sed -E 's/.*=[[:space:]]*([0-9]+).*/\1/')
-VERSION_NAME=$(grep -E 'versionName\s*=' "$GRADLE_FILE" | head -n 1 | sed -E 's/.*"(.*)".*/\1/')
-
-if [ -z "$VERSION_CODE" ] || [ -z "$VERSION_NAME" ]; then
-    echo "错误：无法从 $GRADLE_FILE 读取 versionCode / versionName" >&2
-    exit 1
+# ---------- 1) 版本号 +1 ----------
+say "1) 版本号 +1（--bump ${BUMP}）"
+WRITE_FLAG=""
+[ "$DRY" = "0" ] && WRITE_FLAG="--write"
+BUMP_OUT="$(python3 "$LIB" bump --gradle "$GRADLE_FILE" --bump "$BUMP" $WRITE_FLAG | head -1)"
+# release_lib 打印 "0.0.1(1) -> 0.0.2(2)"；dry-run 没写盘也能算出下一版
+NEW_PART="${BUMP_OUT##*-> }"
+VERSION_NAME="${NEW_PART%%(*}"
+VERSION_CODE="${NEW_PART##*(}"
+VERSION_CODE="${VERSION_CODE%%)*}"
+TAG="v${VERSION_NAME}"
+echo "   ${BUMP_OUT}  tag=${TAG}"
+if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+    echo "tag $TAG 已存在，先删掉或换个版本号" >&2; exit 1
 fi
 
-OUT_DIR="$ROOT/dist/update"
-mkdir -p "$OUT_DIR"
+# ---------- 2) 中文更新日志（上次 tag 以来的提交，分新增/修复/优化） ----------
+say "2) 生成中文更新日志"
+LAST_TAG="$(git for-each-ref --sort=-creatordate --format='%(refname:lstrip=2)' refs/tags | head -1)"
+echo "   上次 tag：${LAST_TAG:-（没有）}"
+NOTES_OUT="${NOTES_FILE:-$(mktemp)}"
+if [ -n "$NOTES_FILE" ]; then
+    echo "   用外部说明文件 $NOTES_FILE"
+else
+    python3 "$LIB" changelog --repo "$ROOT" --since "${LAST_TAG:-}" --out "$NOTES_OUT" >/dev/null
+fi
+printf '   ---- 更新日志 ----\n'; sed 's/^/   /' "$NOTES_OUT"; printf '   ----------------\n'
 
+if [ "$DRY" = "1" ]; then
+    printf "\n(dry-run) 到此为止：没写版本号、没提交、没推、没传。"
+    exit 0
+fi
+
+# ---------- 3) commit + tag ----------
+say "3) 提交版本号并打 tag $TAG"
+git add "$GRADLE_FILE"
+git commit -q -m "chore(release): v${VERSION_NAME} (versionCode ${VERSION_CODE})
+
+$(cat "$NOTES_OUT")"
+git tag -a "$TAG" -F "$NOTES_OUT"
+echo "   commit $(git rev-parse --short HEAD)  tag $TAG"
+
+# ---------- 4) 推 main + tag（普通 push，历史已脱敏） ----------
+if [ "$NO_PUSH" = "1" ]; then
+    say "4) --no-push：不推远端，本地停在这"
+else
+    say "4) 推 $PUSH_REF + tag"
+    run git push origin "$PUSH_REF"
+    run git push origin "refs/tags/${TAG}"
+fi
+
+# ---------- 5) 拿到 APK（CI 出包，或 --local-apk 本地包） ----------
 APK_NAME="fuguang-${VERSION_NAME}.apk"
-OUT_APK="$OUT_DIR/$APK_NAME"
-cp "$APK_PATH" "$OUT_APK"
+mkdir -p "$OUT_DIR"
+if [ -n "$LOCAL_APK" ]; then
+    say "5) 用本地 APK：$LOCAL_APK"
+    [ -f "$LOCAL_APK" ] || { echo "本地 APK 不存在：$LOCAL_APK" >&2; exit 1; }
+    cp "$LOCAL_APK" "$OUT_DIR/$APK_NAME"
+else
+    say "5) 等 GitHub Actions 出包（release.yml）"
+    SHA_COMMIT="$(git rev-parse HEAD)"
+    for i in $(seq 1 60); do
+        STATUS="$(gh run list --repo "$GITHUB_REPO" --workflow release.yml --commit "$SHA_COMMIT" \
+                  --json status,conclusion --jq '.[0] | "\(.status) \(.conclusion)"' 2>/dev/null || true)"
+        case "$STATUS" in
+            *success*) echo "   CI 出包完成（第 ${i} 次轮询）"; break ;;
+            *failure*) echo "   CI 失败：gh run view --log 看细节" >&2; exit 1 ;;
+            *) printf '   等 CI... %s (%s/60)\n' "${STATUS:-排队中}" "$i" ;;
+        esac
+        [ "$i" = "60" ] && { echo "等 CI 超时（20 分钟）" >&2; exit 1; }
+        sleep 20
+    done
+    run gh release download "$TAG" --repo "$GITHUB_REPO" -p "$APK_NAME" -D "$OUT_DIR" --clobber
+fi
 
-SHA256=$(shasum -a 256 "$OUT_APK" | awk '{print $1}')
-SIZE_BYTES=$(wc -c < "$OUT_APK" | tr -d ' ')
-PUBLISHED_AT=$(date +%Y-%m-%d)
-TAG_NAME="v${VERSION_NAME}+${VERSION_CODE}"
-GITHUB_DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/releases/download/${TAG_NAME}/${APK_NAME}"
+APK_PATH="$OUT_DIR/$APK_NAME"
+[ -f "$APK_PATH" ] || { echo "拿不到 APK：$APK_PATH" >&2; exit 1; }
 
-python3 - "$OUT_DIR/update.json" "$VERSION_CODE" "$VERSION_NAME" "$GITHUB_DOWNLOAD_URL" "$SHA256" "$SIZE_BYTES" "$FORCE" "$NOTES" "$PUBLISHED_AT" "$CUSTOM_MIRROR" <<'PY'
-import json, sys
-out_path, code, name, url, sha, size, force, notes, published, custom_mirror = sys.argv[1:]
-mirrors = []
-if custom_mirror:
-    mirrors.append(custom_mirror)
-mirrors.extend([
-    "https://ghfast.top/",
-    "https://gh-proxy.com/",
-    "https://ghproxy.net/",
-])
-payload = {
-    "versionCode": int(code),
-    "versionName": name,
-    "downloadUrl": url,
-    "mirrors": mirrors,
-    "sha256": sha,
-    "sizeBytes": int(size),
-    "force": force == "true",
-    "releaseNotes": notes.replace("\\n", "\n"),
-    "publishedAt": published,
-}
-with open(out_path, "w", encoding="utf-8") as f:
-    json.dump(payload, f, ensure_ascii=False, indent=2)
-    f.write("\n")
-PY
+# ---------- 6) update.json ----------
+say "6) 生成 update.json"
+DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/releases/download/${TAG}/${APK_NAME}"
+python3 "$LIB" manifest \
+    --apk "$APK_PATH" --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+    --notes-file "$NOTES_OUT" --download-url "$DOWNLOAD_URL" \
+    --mirror "https://ghfast.top/" --mirror "https://gh-proxy.com/" --mirror "https://ghproxy.net/" \
+    ${FORCE:+$FORCE} --out "$OUT_DIR/update.json"
+cat "$OUT_DIR/update.json"
 
-echo "=========================================="
-echo "已生成 GitHub 加速版 OTA 更新包："
-echo "  1) 上传 APK 到 GitHub Release (Tag: ${TAG_NAME}):"
-echo "     $OUT_APK"
-echo "     （可在 Release 说明中附带：SHA256: ${SHA256}）"
-echo "  2) 仅上传 <1KB 的 update.json 到你的 VPS（不消耗 APK 下载流量）："
-echo "     scp \"$OUT_DIR/update.json\" root@your-server:/var/www/v1/app/update.json"
-echo "=========================================="
-echo "  版本: v${VERSION_NAME} (versionCode=${VERSION_CODE})"
-echo "  大小: ${SIZE_BYTES} bytes"
-echo "  SHA : ${SHA256}"
+# ---------- 7) 传 VPS + 线上验证 ----------
+if [ "$NO_PUSH" = "1" ]; then
+    say "7) --no-push：跳过上传 VPS"
+    exit 0
+fi
+say "7) 上传 VPS 并验证 App 能拉到"
+STAMP="$(date +%Y%m%d_%H%M%S)"
+run scp -q "$OUT_DIR/update.json" "${VPS}:/tmp/app_update_${STAMP}.json"
+run ssh "$VPS" "if [ -f '$VPS_UPDATE_PATH' ]; then cp -a '$VPS_UPDATE_PATH' '${VPS_UPDATE_PATH}.bak_${STAMP}'; fi \
+  && install -o crowdlatency -g crowdlatency -m 0644 /tmp/app_update_${STAMP}.json '$VPS_UPDATE_PATH' \
+  && rm -f /tmp/app_update_${STAMP}.json"
+for URL in "${VPS_HTTP}/v1/app/update.json" "https://api.fuguang.tv/v1/app/update.json"; do
+    echo "   curl $URL"
+    curl -s --noproxy '*' --max-time 20 "$URL" | head -c 400; echo
+done
+
+say "发版完成"
+echo "  版本   v${VERSION_NAME} (versionCode ${VERSION_CODE})"
+echo "  Release https://github.com/${GITHUB_REPO}/releases/tag/${TAG}"
+echo "  APK     $APK_PATH"
+echo "  清单    $OUT_DIR/update.json -> ${VPS}:${VPS_UPDATE_PATH}"
+echo "  App 端  冷启动或「设置-检查更新」应弹 v${VERSION_NAME}"

@@ -63,3 +63,4 @@ outputs/evidence/vod_pipeline_20261226/*
 !outputs/evidence/vod_pipeline_20261226/vod_sources_gated.json
 !outputs/evidence/vod_pipeline_20261226/实测表_20261226.txt
 !outputs/evidence/vod_pipeline_20261226/新站播放直链_ffprobe.txt
+!docs/发版流程.md

@@ -21,7 +21,7 @@ from typing import Any, Dict, Optional, Tuple
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 
-from . import aggregate, geoip, store, vod_sites, vod_sources
+from . import aggregate, app_update, geoip, store, vod_sites, vod_sources
 
 MAX_BATCH = int(os.environ.get("CROWD_MAX_BATCH", "100"))
 MIN_LATENCY_MS = 1
@@ -181,3 +181,4 @@ def get_ranking(
 
 app.include_router(vod_sources.router)
 app.include_router(vod_sites.router)
+app.include_router(app_update.router)
