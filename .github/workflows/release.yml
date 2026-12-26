@@ -63,6 +63,8 @@ jobs:
         env:
           SOURCES_URL: ${{ vars.FUGUANG_SOURCES_BASE_URL }}
           HMAC_KEY: ${{ secrets.FUGUANG_SOURCES_HMAC_KEY }}
+          # runner 在美国：阿里云镜像从那边会 502，直接走 google()/mavenCentral()
+          FUGUANG_CN_MIRRORS: "false"
         run: |
           chmod +x gradlew
           ARGS=""
