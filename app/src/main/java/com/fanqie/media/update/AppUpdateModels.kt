@@ -27,6 +27,16 @@ data class AppUpdateInfo(
 )
 
 sealed interface AppUpdateUiState {
+    /** Whether the modal update dialog/overlay should remain mounted on screen. */
+    val isDialogVisible: Boolean
+        get() = when (this) {
+            is Available,
+            is Downloading,
+            is ReadyToInstall -> true
+            is Error -> info != null
+            Idle, Checking, is UpToDate -> false
+        }
+
     data object Idle : AppUpdateUiState
     data object Checking : AppUpdateUiState
     data class UpToDate(val checkedAtMs: Long) : AppUpdateUiState
@@ -38,9 +48,15 @@ sealed interface AppUpdateUiState {
         val routeLabel: String = "",
         val routeIndex: Int = 0,
         val totalRoutes: Int = 1,
+        val switchingRoute: Boolean = false,
+        val switchNotice: String = "",
     ) : AppUpdateUiState {
         val progress: Float?
-            get() = if (totalBytes > 0L) (downloadedBytes.toFloat() / totalBytes.toFloat()).coerceIn(0f, 1f) else null
+            get() = if (!switchingRoute && totalBytes > 0L) {
+                (downloadedBytes.toFloat() / totalBytes.toFloat()).coerceIn(0f, 1f)
+            } else {
+                null
+            }
     }
 
     data class ReadyToInstall(

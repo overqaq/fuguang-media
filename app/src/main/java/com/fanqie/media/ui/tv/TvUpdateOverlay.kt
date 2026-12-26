@@ -6,6 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -39,11 +41,7 @@ fun TvUpdateOverlay(
     onDismiss: () -> Unit,
     onResumePermissionCheck: () -> Unit,
 ) {
-    val visible = state is AppUpdateUiState.Available ||
-        state is AppUpdateUiState.Downloading ||
-        state is AppUpdateUiState.ReadyToInstall ||
-        (state is AppUpdateUiState.Error && state.info != null)
-    if (!visible) return
+    if (!state.isDialogVisible) return
 
     val context = LocalContext.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -52,7 +50,11 @@ fun TvUpdateOverlay(
 
     val buttonLabels = when (state) {
         is AppUpdateUiState.Available -> if (state.info.force) listOf("立即更新") else listOf("立即更新", "稍后再说", "忽略此版")
-        is AppUpdateUiState.Downloading -> if (state.totalRoutes > 1) listOf("切换加速线路", "取消下载") else listOf("取消下载")
+        is AppUpdateUiState.Downloading -> if (state.totalRoutes > 1) {
+            listOf(if (state.switchingRoute) "切换中…" else "切换加速线路", "取消下载")
+        } else {
+            listOf("取消下载")
+        }
         is AppUpdateUiState.ReadyToInstall -> {
             val primary = if (state.needsInstallPermission) "去授权安装" else "立即安装"
             if (state.info.force) listOf(primary) else listOf(primary, "稍后安装")
@@ -90,9 +92,7 @@ fun TvUpdateOverlay(
     fun handleBack() {
         when (state) {
             is AppUpdateUiState.Available -> if (!state.info.force) onDismiss()
-            is AppUpdateUiState.Downloading -> {
-                if (state.totalRoutes > 1 && cursor == 0) onSwitchRoute() else onCancelDownload()
-            }
+            is AppUpdateUiState.Downloading -> onCancelDownload()
             is AppUpdateUiState.ReadyToInstall -> if (!state.info.force) onDismiss()
             is AppUpdateUiState.Error -> onDismiss()
             else -> Unit
@@ -151,7 +151,25 @@ fun TvUpdateOverlay(
                 is AppUpdateUiState.Downloading -> {
                     val pct = state.progress
                     Text(text = "正在下载新版本 v${state.info.versionName}", style = TvType.PageTitle, color = TvPalette.OnSurface)
-                    if (state.routeLabel.isNotBlank()) {
+                    if (state.switchingRoute) {
+                        Spacer(Modifier.height(TvDimens.SpaceXs))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(TvDimens.SpaceS),
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(TvDimens.ButtonIconSize),
+                                strokeWidth = TvDimens.FocusStrokeB1,
+                                color = TvPalette.Primary,
+                            )
+                            val target = if (state.routeLabel.isNotBlank()) {
+                                "正在切换中…（${state.routeLabel} ${state.routeIndex + 1}/${state.totalRoutes}）"
+                            } else {
+                                "正在切换中…"
+                            }
+                            Text(text = target, style = TvType.Aux, color = TvPalette.Primary)
+                        }
+                    } else if (state.routeLabel.isNotBlank()) {
                         Spacer(Modifier.height(TvDimens.SpaceXs))
                         Text(
                             text = "当前线路：${state.routeLabel} (${state.routeIndex + 1}/${state.totalRoutes})",
@@ -160,20 +178,34 @@ fun TvUpdateOverlay(
                         )
                     }
                     Spacer(Modifier.height(TvDimens.SpaceL))
-                    Box(
-                        modifier = Modifier.fillMaxWidth().height(TvDimens.SpaceS).clip(TvShapes.Pill).background(TvPalette.Surface3),
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxHeight().fillMaxWidth(pct ?: 0.35f).clip(TvShapes.Pill).background(TvPalette.Primary),
+                    if (state.switchingRoute) {
+                        LinearProgressIndicator(
+                            modifier = Modifier.fillMaxWidth().height(TvDimens.SpaceS).clip(TvShapes.Pill),
+                            color = TvPalette.Primary,
+                            trackColor = TvPalette.Surface3,
                         )
-                    }
-                    Spacer(Modifier.height(TvDimens.SpaceM))
-                    val statusText = if (pct != null) {
-                        "${(pct * 100f).toInt()}%  ·  ${AppCacheStore.formatBytes(state.downloadedBytes)} / ${AppCacheStore.formatBytes(state.totalBytes)}"
+                        Spacer(Modifier.height(TvDimens.SpaceM))
+                        Text(text = "正在切换中，正在连接新加速线路…", style = TvType.Label, color = TvPalette.OnSurfaceVariant)
                     } else {
-                        "已下载 ${AppCacheStore.formatBytes(state.downloadedBytes)}"
+                        Box(
+                            modifier = Modifier.fillMaxWidth().height(TvDimens.SpaceS).clip(TvShapes.Pill).background(TvPalette.Surface3),
+                        ) {
+                            Box(
+                                modifier = Modifier.fillMaxHeight().fillMaxWidth(pct ?: 0.35f).clip(TvShapes.Pill).background(TvPalette.Primary),
+                            )
+                        }
+                        Spacer(Modifier.height(TvDimens.SpaceM))
+                        val statusText = if (pct != null) {
+                            "${(pct * 100f).toInt()}%  ·  ${AppCacheStore.formatBytes(state.downloadedBytes)} / ${AppCacheStore.formatBytes(state.totalBytes)}"
+                        } else {
+                            "已下载 ${AppCacheStore.formatBytes(state.downloadedBytes)}"
+                        }
+                        Text(text = statusText, style = TvType.Label, color = TvPalette.Primary)
                     }
-                    Text(text = statusText, style = TvType.Label, color = TvPalette.Primary)
+                    if (state.switchNotice.isNotBlank()) {
+                        Spacer(Modifier.height(TvDimens.SpaceS))
+                        Text(text = state.switchNotice, style = TvType.Aux, color = TvPalette.Warning)
+                    }
                 }
                 is AppUpdateUiState.ReadyToInstall -> {
                     Text(text = "新版本 v${state.info.versionName} 已下载完成", style = TvType.PageTitle, color = TvPalette.OnSurface)

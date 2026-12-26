@@ -17,12 +17,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 class AppUpdateManager(
     context: Context,
@@ -38,9 +40,31 @@ class AppUpdateManager(
     private val _state = MutableStateFlow<AppUpdateUiState>(AppUpdateUiState.Idle)
     val state: StateFlow<AppUpdateUiState> = _state
 
-    private var activeJob: Job? = null
-    private var activeDownloadInfo: AppUpdateInfo? = null
-    private var activeRouteStartIndex: Int = 0
+    private var activeCheckJob: Job? = null
+    private val activeDownloadCall = AtomicReference<Call?>(null)
+
+    private val routeController: AppUpdateRouteController = AppUpdateRouteController(
+        scope = scope,
+        stateFlow = _state,
+        routeDownloader = { info, route, onConnected, onProgress ->
+            downloadSingleRoute(info, route, onConnected, onProgress)
+        },
+        onDownloadSuccess = { info, apkFile ->
+            val needsPerm = needsUnknownSourcesPermission(appContext)
+            _state.value = AppUpdateUiState.ReadyToInstall(
+                info = info,
+                filePath = apkFile.absolutePath,
+                needsInstallPermission = needsPerm,
+            )
+            if (!needsPerm) {
+                launchInstall(appContext, apkFile.absolutePath)
+            }
+        },
+        onAbortActiveTransport = {
+            activeDownloadCall.getAndSet(null)?.cancel()
+        },
+        onLog = { msg -> Log.i(TAG, msg) },
+    )
 
     private val client: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -63,8 +87,8 @@ class AppUpdateManager(
         val last = prefs.getLong(KEY_LAST_CHECK_MS, 0L)
         if (!AppUpdateThrottle.shouldAutoCheck(last, now)) return
         if (_state.value !is AppUpdateUiState.Idle) return
-        activeJob?.cancel()
-        activeJob = scope.launch {
+        activeCheckJob?.cancel()
+        activeCheckJob = scope.launch {
             val outcome = fetchLatestUpdate()
             prefs.edit().putLong(KEY_LAST_CHECK_MS, System.currentTimeMillis()).apply()
             val candidate = outcome.info ?: return@launch
@@ -79,9 +103,9 @@ class AppUpdateManager(
 
     fun checkManually() {
         if (_state.value is AppUpdateUiState.Downloading) return
-        activeJob?.cancel()
+        activeCheckJob?.cancel()
         _state.value = AppUpdateUiState.Checking
-        activeJob = scope.launch {
+        activeCheckJob = scope.launch {
             val outcome = fetchLatestUpdate()
             val now = System.currentTimeMillis()
             prefs.edit().putLong(KEY_LAST_CHECK_MS, now).apply()
@@ -101,61 +125,18 @@ class AppUpdateManager(
     }
 
     fun startDownload(info: AppUpdateInfo, startRouteIndex: Int = 0) {
-        activeJob?.cancel()
-        activeDownloadInfo = info
-        val routes = GithubMirrorPool.buildDownloadRoutes(info.downloadUrl, info.mirrors)
-        if (routes.isEmpty()) {
-            _state.value = AppUpdateUiState.Error("更新下载地址无效", info)
-            return
-        }
-        val normalizedStart = ((startRouteIndex % routes.size) + routes.size) % routes.size
-        activeRouteStartIndex = normalizedStart
-        _state.value = AppUpdateUiState.Downloading(
-            info = info,
-            downloadedBytes = 0L,
-            totalBytes = info.sizeBytes,
-            routeLabel = routes[normalizedStart].label,
-            routeIndex = normalizedStart,
-            totalRoutes = routes.size,
-        )
-        activeJob = scope.launch {
-            val result = runCatching { downloadWithRouteFailover(info, routes, normalizedStart) }
-            result.onSuccess { apkFile ->
-                val needsPerm = needsUnknownSourcesPermission(appContext)
-                _state.value = AppUpdateUiState.ReadyToInstall(
-                    info = info,
-                    filePath = apkFile.absolutePath,
-                    needsInstallPermission = needsPerm,
-                )
-                if (!needsPerm) {
-                    launchInstall(appContext, apkFile.absolutePath)
-                }
-            }.onFailure { err ->
-                if (err is CancellationException) {
-                    if (_state.value is AppUpdateUiState.Downloading) _state.value = AppUpdateUiState.Idle
-                } else {
-                    Log.w(TAG, "UPDATE_DOWNLOAD_FAIL err=${err.message}")
-                    _state.value = AppUpdateUiState.Error(err.message ?: "所有下载线路均失败，请稍后重试", info)
-                }
-            }
-        }
+        activeCheckJob?.cancel()
+        routeController.startDownload(info, startRouteIndex = startRouteIndex, isSwitching = false)
     }
 
     /** Manually switches to the next accelerator mirror route during an active download. */
     fun switchDownloadRoute() {
-        val current = _state.value as? AppUpdateUiState.Downloading ?: return
-        if (current.totalRoutes <= 1) return
-        val info = activeDownloadInfo ?: current.info
-        val nextIndex = (current.routeIndex + 1) % current.totalRoutes
-        Log.i(TAG, "UPDATE_SWITCH_ROUTE from=${current.routeIndex} to=$nextIndex total=${current.totalRoutes}")
-        startDownload(info, startRouteIndex = nextIndex)
+        routeController.switchDownloadRoute()
     }
 
     fun cancelDownload() {
-        activeJob?.cancel()
-        activeJob = null
-        activeDownloadInfo = null
-        _state.value = AppUpdateUiState.Idle
+        activeCheckJob?.cancel()
+        routeController.cancelDownload()
     }
 
     fun ignoreVersion(info: AppUpdateInfo) {
@@ -198,7 +179,14 @@ class AppUpdateManager(
         var serverMirrors: List<String> = emptyList()
 
         // 1) Self-hosted tiny manifest (<1KB) first: gives latest version, SHA-256, and live dynamic GitHub mirrors.
-        val serverUrl = AppUpdateParser.resolveManifestUrl(manifestUrlOverride, sourcesBaseUrl)
+        val debugOverride = if (BuildConfig.DEBUG) {
+            runCatching { Settings.Global.getString(appContext.contentResolver, DEBUG_MANIFEST_URL_KEY) }
+                .getOrNull()?.trim().orEmpty()
+        } else {
+            ""
+        }
+        val effectiveOverride = debugOverride.ifEmpty { manifestUrlOverride }
+        val serverUrl = AppUpdateParser.resolveManifestUrl(effectiveOverride, sourcesBaseUrl)
         if (serverUrl.isNotEmpty()) {
             val serverBody = runCatching { fetchText(serverUrl, githubApi = false) }
             serverBody.onSuccess { body ->
@@ -252,40 +240,11 @@ class AppUpdateManager(
         }
     }
 
-    private suspend fun downloadWithRouteFailover(
-        info: AppUpdateInfo,
-        routes: List<UpdateDownloadRoute>,
-        startIndex: Int,
-    ): File = withContext(Dispatchers.IO) {
-        var lastError: Throwable? = null
-        for (offset in routes.indices) {
-            if (!isActive) throw CancellationException("download cancelled")
-            val idx = (startIndex + offset) % routes.size
-            val route = routes[idx]
-            _state.value = AppUpdateUiState.Downloading(
-                info = info,
-                downloadedBytes = 0L,
-                totalBytes = info.sizeBytes,
-                routeLabel = route.label,
-                routeIndex = idx,
-                totalRoutes = routes.size,
-            )
-            Log.i(TAG, "UPDATE_DOWNLOAD_TRY route=${route.label} idx=$idx/${routes.size} url=${route.url}")
-            val attempt = runCatching { downloadSingleRoute(info, route, idx, routes.size) }
-            if (attempt.isSuccess) return@withContext attempt.getOrThrow()
-            val err = attempt.exceptionOrNull()
-            if (err is CancellationException) throw err
-            lastError = err
-            Log.w(TAG, "UPDATE_ROUTE_FAIL route=${route.label} err=${err?.message}")
-        }
-        throw IllegalStateException(lastError?.message ?: "所有加速线路均下载失败，请稍后重试")
-    }
-
     private suspend fun downloadSingleRoute(
         info: AppUpdateInfo,
         route: UpdateDownloadRoute,
-        routeIndex: Int,
-        totalRoutes: Int,
+        onConnected: (totalBytes: Long) -> Unit,
+        onProgress: (downloadedBytes: Long, totalBytes: Long) -> Unit,
     ): File = withContext(Dispatchers.IO) {
         val dir = File(appContext.cacheDir, "updates").apply { mkdirs() }
         dir.listFiles()?.forEach { runCatching { it.delete() } }
@@ -298,56 +257,56 @@ class AppUpdateManager(
             .header("User-Agent", "Fuguang/$currentVersionName")
             .build()
 
-        downloadClient.newCall(request).execute().use { resp ->
-            if (!resp.isSuccessful) error("${route.label}返回 HTTP ${resp.code}")
-            val body = resp.body ?: error("${route.label}响应为空")
-            val total = body.contentLength().takeIf { it > 0L } ?: info.sizeBytes
-            val digest = if (info.sha256.isNotBlank()) MessageDigest.getInstance("SHA-256") else null
-            var downloaded = 0L
-            var lastEmitAt = 0L
+        val call = downloadClient.newCall(request)
+        activeDownloadCall.set(call)
+        try {
+            call.execute().use { resp ->
+                if (!resp.isSuccessful) error("${route.label}返回 HTTP ${resp.code}")
+                val body = resp.body ?: error("${route.label}响应为空")
+                val total = body.contentLength().takeIf { it > 0L } ?: info.sizeBytes
+                onConnected(total)
+                val digest = if (info.sha256.isNotBlank()) MessageDigest.getInstance("SHA-256") else null
+                var downloaded = 0L
+                var lastEmitAt = 0L
 
-            body.byteStream().use { input ->
-                FileOutputStream(partFile).use { output ->
-                    val buffer = ByteArray(16 * 1024)
-                    while (true) {
-                        if (!isActive) {
-                            runCatching { partFile.delete() }
-                            throw CancellationException("download cancelled")
+                body.byteStream().use { input ->
+                    FileOutputStream(partFile).use { output ->
+                        val buffer = ByteArray(16 * 1024)
+                        while (true) {
+                            if (!isActive || call.isCanceled()) {
+                                runCatching { partFile.delete() }
+                                throw CancellationException("download cancelled")
+                            }
+                            val read = input.read(buffer)
+                            if (read <= 0) break
+                            output.write(buffer, 0, read)
+                            digest?.update(buffer, 0, read)
+                            downloaded += read
+                            val now = System.currentTimeMillis()
+                            if (now - lastEmitAt >= PROGRESS_THROTTLE_MS || (total > 0L && downloaded >= total)) {
+                                lastEmitAt = now
+                                onProgress(downloaded, total)
+                            }
                         }
-                        val read = input.read(buffer)
-                        if (read <= 0) break
-                        output.write(buffer, 0, read)
-                        digest?.update(buffer, 0, read)
-                        downloaded += read
-                        val now = System.currentTimeMillis()
-                        if (now - lastEmitAt >= PROGRESS_THROTTLE_MS || (total > 0L && downloaded >= total)) {
-                            lastEmitAt = now
-                            _state.value = AppUpdateUiState.Downloading(
-                                info = info,
-                                downloadedBytes = downloaded,
-                                totalBytes = total,
-                                routeLabel = route.label,
-                                routeIndex = routeIndex,
-                                totalRoutes = totalRoutes,
-                            )
-                        }
+                        output.flush()
                     }
-                    output.flush()
                 }
-            }
 
-            if (downloaded < MIN_VALID_APK_BYTES) {
-                runCatching { partFile.delete() }
-                error("${route.label}下载文件不完整")
-            }
-
-            if (digest != null) {
-                val actual = digest.digest().joinToString("") { "%02x".format(it) }
-                if (!actual.equals(info.sha256, ignoreCase = true)) {
+                if (downloaded < MIN_VALID_APK_BYTES) {
                     runCatching { partFile.delete() }
-                    error("${route.label}安装包 SHA-256 校验未通过")
+                    error("${route.label}下载文件不完整")
+                }
+
+                if (digest != null) {
+                    val actual = digest.digest().joinToString("") { "%02x".format(it) }
+                    if (!actual.equals(info.sha256, ignoreCase = true)) {
+                        runCatching { partFile.delete() }
+                        error("${route.label}安装包 SHA-256 校验未通过")
+                    }
                 }
             }
+        } finally {
+            activeDownloadCall.compareAndSet(call, null)
         }
 
         if (finalFile.exists()) finalFile.delete()
@@ -361,6 +320,7 @@ class AppUpdateManager(
     companion object {
         private const val TAG = "FanqieUpdate"
         private const val PREFS_NAME = "fanqie_app_update"
+        private const val DEBUG_MANIFEST_URL_KEY = "fanqie_debug_update_url"
         private const val KEY_LAST_CHECK_MS = "last_check_ms"
         private const val KEY_IGNORED_CODE = "ignored_version_code"
         private const val KEY_IGNORED_NAME = "ignored_version_name"
