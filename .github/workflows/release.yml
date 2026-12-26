@@ -56,8 +56,7 @@ jobs:
             echo "mode=release" >> "${GITHUB_OUTPUT}"
           else
             echo "mode=debug" >> "${GITHUB_OUTPUT}"
-            echo "::warning::没配 FUGUANG_KEYSTORE_BASE64（或配套密码），本轮退回 debug 签名；"\
-"debug 钥匙每次构建都不一样，装过这包的用户下次会被签名冲突挡住（雷873）"
+            echo "::warning::没配 FUGUANG_KEYSTORE_BASE64（或配套密码），本轮退回 debug 签名；debug 钥匙每次构建都可能不同，装过这包的用户下次会被签名冲突挡住（雷873）"
           fi
 
       - name: 构建 APK
